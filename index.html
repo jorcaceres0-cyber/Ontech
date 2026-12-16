@@ -29,8 +29,6 @@
       --line: #dde4ee;
       --ok-bg: #e8f7ee;
       --ok-text: #156d39;
-      --warn-bg: #fff6e5;
-      --warn-text: #9a5500;
       --danger: #b91c1c;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --radius: 12px;
@@ -68,7 +66,6 @@
       animation: fadeSlideUp 0.38s var(--ease) both;
     }
 
-    /* Encabezado comercial técnico en degradado azul */
     .topbar {
       background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
       color: #ffffff;
@@ -143,7 +140,6 @@
       border-color: #22c55e;
     }
 
-    /* Franja de beneficio de cuenta */
     .promo-strip {
       background: var(--card-bg);
       border: 1px solid var(--line);
@@ -178,7 +174,6 @@
       border: 1px solid var(--line);
     }
 
-    /* Buscador y filtros tipo retail */
     .search-box {
       background: var(--card-bg);
       border: 1px solid var(--line);
@@ -266,7 +261,6 @@
       gap: 8px;
     }
 
-    /* Grilla comercial de repuestos */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -377,7 +371,6 @@
       transform: scale(0.96);
     }
 
-    /* Barra flotante de pedido */
     .cart-dock {
       position: fixed;
       left: 0;
@@ -578,7 +571,6 @@
       margin-bottom: 12px;
     }
 
-    /* Modales */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -664,7 +656,6 @@
 </head>
 <body>
 
-  <!-- ENCABEZADO -->
   <header class="topbar">
     <div class="wrap topbar-inner">
       <div class="brand-trigger" id="brandLogo">
@@ -680,7 +671,6 @@
   </header>
 
   <main class="wrap">
-    <!-- PROMO CUENTA ONTECH -->
     <section class="promo-strip anim-enter">
       <div class="promo-copy" id="promoBannerText">
         <strong>Cuenta ONTECH:</strong> Comprando <strong>$60.000 o más</strong> en tu primera compra, activás tu cuenta con clave personal y obtenés <strong>descuentos exclusivos en cualquier producto a partir de tu segunda compra</strong> (hasta <strong>$2.000</strong> de descuento en productos seleccionados).
@@ -877,7 +867,6 @@
       </div>
     </section>
 
-    <!-- BUSCADOR Y FILTROS -->
     <section class="search-box anim-enter">
       <div class="search-main">
         <input
@@ -899,11 +888,9 @@
       <span>2ª compra con clave: descuentos exclusivos activos</span>
     </div>
 
-    <!-- GRILLA -->
     <section class="grid" id="catalogGrid"></section>
   </main>
 
-  <!-- BARRA INFERIOR DE PEDIDO -->
   <div class="cart-dock">
     <div class="cart-dock-inner">
       <div style="font-size: 0.94rem;">
@@ -948,7 +935,12 @@
       </div>
       <div class="field" style="margin-bottom: 12px;">
         <label for="pinField">Contraseña</label>
-        <input type="password" id="pinField" placeholder="Ingresá la clave" />
+        <input
+          type="password"
+          id="pinField"
+          placeholder="Ingresá la clave"
+          onkeydown="if(event.key==='Enter') checkPin();"
+        />
       </div>
       <div id="pinErr" style="font-size: 0.84rem; color: var(--danger); margin-bottom: 10px;"></div>
       <button type="button" class="btn-primary" onclick="checkPin()">Entrar</button>
@@ -978,11 +970,11 @@
   </div>
 
   <script>
-    // Conexión oficial con Firebase Realtime Database
     firebase.initializeApp({
       databaseURL: "https://ontech-75b6a-default-rtdb.firebaseio.com"
     });
     const db = firebase.database();
+    const cloudRef = db.ref("ontech_catalog_v1");
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -1073,7 +1065,6 @@
       { id: "m-sam-64", name: "Módulo Samsung S24 Ultra Original", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 533985.60, stock: "Disponible" },
       { id: "m-sam-65", name: "Módulo Samsung S25 Ultra OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 232091.87, stock: "Disponible" },
       { id: "m-sam-66", name: "Módulo Samsung S25 Ultra Original", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 442342.98, stock: "Disponible" },
-
       { id: "m-mot-1", name: "Módulo Moto E5 / G6 Play Negro", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23183.88, stock: "Disponible" },
       { id: "m-mot-2", name: "Módulo Moto E6 Play", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22832.60, stock: "Disponible" },
       { id: "m-mot-3", name: "Módulo Moto E6 Plus Negro", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22956.58, stock: "Disponible" },
@@ -1140,7 +1131,6 @@
       { id: "m-mot-64", name: "Módulo Moto G200 5G", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 35375.35, stock: "Disponible" },
       { id: "m-mot-65", name: "Módulo Moto One Fusion", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23597.15, stock: "Disponible" },
       { id: "m-mot-66", name: "Módulo Moto One Hyper", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23803.79, stock: "Disponible" },
-
       { id: "m-ip-1", name: "Módulo iPhone 6G Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23390.52, stock: "Disponible" },
       { id: "m-ip-2", name: "Módulo iPhone 6G Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 21324.16, stock: "Disponible" },
       { id: "m-ip-3", name: "Módulo iPhone 6G Plus Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 24630.33, stock: "Disponible" },
@@ -1188,7 +1178,6 @@
       { id: "m-ip-45", name: "Módulo iPhone 16 Pro OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 128981.00, stock: "Disponible" },
       { id: "m-ip-46", name: "Módulo iPhone 16 Pro Max Incell", brand: "iPhone", category: "Módulos de Pantalla", quality: "Incell", price: 86184.00, stock: "Disponible" },
       { id: "m-ip-47", name: "Módulo iPhone 16 Pro Max OLED Gold Edition IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 211635.00, stock: "Disponible" },
-
       { id: "m-xia-1", name: "Módulo Xiaomi Incell Note 12 Pro 5G / Note 12 Pro Plus / X5 Pro", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 31862.55, stock: "Disponible" },
       { id: "m-xia-2", name: "Módulo Xiaomi Incell Redmi Note 11 4G / Note 11S 4G / Poco M4 Pro 4G / Note 12S", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 26696.68, stock: "Disponible" },
       { id: "m-xia-3", name: "Módulo Incell Xiaomi Redmi Note 14 Pro 4G", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 40437.90, stock: "Disponible" },
@@ -1224,7 +1213,6 @@
       { id: "m-xia-33", name: "Módulo Xiaomi Redmi Note 12 Pro 4G / Note 10 Pro 4G", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 28246.44, stock: "Disponible" },
       { id: "m-xia-34", name: "Módulo Xiaomi Redmi Note 13 Pro 5G / Poco X6 Original", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Original", price: 33722.27, stock: "Disponible" },
       { id: "m-xia-35", name: "Módulo Xiaomi X4 GT / Redmi Note 11T Pro", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 43330.79, stock: "Disponible" },
-
       { id: "m-taz-1", name: "Módulo Alcatel 1 / 1 Plus 5033", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 24022.41, stock: "Disponible" },
       { id: "m-taz-2", name: "Módulo Alcatel 1B / TCL L7 Plus", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 34962.07, stock: "Disponible" },
       { id: "m-taz-3", name: "Módulo Alcatel 1L", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 30168.14, stock: "Disponible" },
@@ -1253,7 +1241,6 @@
       { id: "m-taz-26", name: "Módulo ZTE Blade V50 Desing", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 28246.44, stock: "Disponible" },
       { id: "m-taz-27", name: "Módulo ZTE Blade V50 Vita", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 31690.63, stock: "Disponible" },
       { id: "m-taz-28", name: "Módulo ZTE V30 Vita / V20 Smart", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 26696.68, stock: "Disponible" },
-
       { id: "m-ti-1", name: "Módulo Infinix Hot 40 Pro", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 28349.76, stock: "Disponible" },
       { id: "m-ti-2", name: "Módulo Infinix Hot 50 5G / 50i", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 28229.91, stock: "Disponible" },
       { id: "m-ti-3", name: "Módulo Infinix Hot 50 Pro", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 30209.47, stock: "Disponible" },
@@ -1282,7 +1269,6 @@
       { id: "m-nr-7", name: "Módulo Incell Realme Note 60", brand: "Realme", category: "Módulos de Pantalla", quality: "Incell", price: 30863.68, stock: "Disponible" },
       { id: "m-nr-8", name: "Módulo Noblex N62", brand: "Noblex", category: "Módulos de Pantalla", quality: "", price: 36908.58, stock: "Disponible" },
       { id: "m-nr-9", name: "Módulos Varios a Liquidar", brand: "Varios", category: "Módulos de Pantalla", quality: "Liquidación", price: 4893.38, stock: "Disponible" },
-
       { id: "b-ip-1", name: "Bateria iPhone 6G Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 18014.82, stock: "Disponible" },
       { id: "b-ip-2", name: "Bateria iPhone 6G Plus", brand: "iPhone", category: "Baterías", quality: "", price: 19040.05, stock: "Disponible" },
       { id: "b-ip-3", name: "Bateria iPhone 6S Original Foxcom", brand: "iPhone", category: "Baterías", quality: "Original", price: 13938.24, stock: "Disponible" },
@@ -1427,7 +1413,6 @@
       { id: "b-esp-3", name: "Bateria Litio Lini 18650 3.7V Recargable", brand: "Especiales", category: "Baterías", quality: "", price: 3920.13, stock: "Disponible" },
       { id: "b-esp-4", name: "Mini Bateria Universal 220 mAh", brand: "Especiales", category: "Baterías", quality: "", price: 6206.59, stock: "Disponible" },
       { id: "b-esp-5", name: "Mini Bateria Universal 250 mAh", brand: "Especiales", category: "Baterías", quality: "", price: 6533.83, stock: "Disponible" },
-
       { id: "p-alc-1", name: "Placa de Carga Alcatel 1 Plus 5033", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 8485.13, stock: "Disponible" },
       { id: "p-alc-2", name: "Placa de Carga Alcatel 1V", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 7353.78, stock: "Disponible" },
       { id: "p-alc-3", name: "Placa de Carga Alcatel 3H / 5H / TCL 20Y", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 7353.78, stock: "Disponible" },
@@ -1590,7 +1575,6 @@
       { id: "p-sam-43", name: "Placa de Carga Samsung A71", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6222.43, stock: "Disponible" },
       { id: "p-sam-44", name: "Placa de Carga Samsung A72", brand: "Samsung", category: "Placas de Carga", quality: "", price: 7574.39, stock: "Disponible" },
       { id: "p-sam-45", name: "Placa de Carga Samsung M20", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6222.43, stock: "Disponible" },
-
       { id: "fm-hua-1", name: "Flex Main de Coneccion Interplaca Huawei P20 Lite", brand: "Huawei", category: "Flex Main", quality: "", price: 3394.05, stock: "Disponible" },
       { id: "fm-hua-2", name: "Flex Main de Coneccion Interplaca Huawei P30 Lite", brand: "Huawei", category: "Flex Main", quality: "", price: 3394.05, stock: "Disponible" },
       { id: "fm-lg-1", name: "Flex Main de Coneccion Interplaca LG K42 / K52 / K62", brand: "LG", category: "Flex Main", quality: "", price: 3394.05, stock: "Disponible" },
@@ -1667,7 +1651,6 @@
       { id: "fm-xia-3", name: "Flex Main de Coneccion Interplaca Xiaomi Redmi 9T", brand: "Xiaomi", category: "Flex Main", quality: "", price: 4044.58, stock: "Disponible" },
       { id: "fm-zte-1", name: "Flex Main ZTE A5 2020", brand: "ZTE", category: "Flex Main", quality: "", price: 5656.75, stock: "Disponible" },
       { id: "fm-zte-2", name: "Flex Main de Coneccion Interplaca ZTE A51", brand: "ZTE", category: "Flex Main", quality: "", price: 3394.05, stock: "Disponible" },
-
       { id: "fp-alc-1", name: "Flex Power Alcatel 6039 Idol 3 4.7\"", brand: "Alcatel", category: "Flex Power, Volumen y Flash", quality: "", price: 1613.03, stock: "Disponible" },
       { id: "fp-alc-2", name: "Flex Power Alcatel Pop 2 5042", brand: "Alcatel", category: "Flex Power, Volumen y Flash", quality: "", price: 1615.00, stock: "Disponible" },
       { id: "fp-alc-3", name: "Flex Power Alcatel Pop C9", brand: "Alcatel", category: "Flex Power, Volumen y Flash", quality: "", price: 1613.03, stock: "Disponible" },
@@ -1819,7 +1802,6 @@
       { id: "fp-xia-13", name: "Flex Power Xiaomi Redmi 15C", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 4242.56, stock: "Disponible" },
       { id: "fp-zte-1", name: "Flex Power ZTE A52", brand: "ZTE", category: "Flex Power, Volumen y Flash", quality: "", price: 2300.89, stock: "Disponible" },
       { id: "fp-uni-1", name: "Flex Power Universal de Tablet", brand: "Universal", category: "Flex Power, Volumen y Flash", quality: "", price: 3327.86, stock: "Disponible" },
-
       { id: "fx-ip-1", name: "Flex de Proximidad + Speaker iPhone X", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 20046.96, stock: "Disponible" },
       { id: "fx-ip-2", name: "Flex de Proximidad + Speaker iPhone XR", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 19967.76, stock: "Disponible" },
       { id: "fx-ip-3", name: "Flex de Proximidad + Speaker iPhone XS Max", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 20680.51, stock: "Disponible" },
@@ -1842,7 +1824,6 @@
       { id: "fx-ip-20", name: "Flex NFC Carga Inalambrica iPhone 13 + Power", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 18576.20, stock: "Disponible" },
       { id: "fx-ip-21", name: "Flex NFC Carga Inalambrica iPhone 15 + Flash", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 21970.25, stock: "Disponible" },
       { id: "fx-ip-22", name: "Flex NFC Carga Inalambrica iPhone 15 Pro + Flash", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 27627.00, stock: "Disponible" },
-
       { id: "fh-ip-1", name: "Flex Huella Digital Original iPhone 6G / 6G Plus Blanco", brand: "iPhone", category: "Flex Huella Digital y Home", quality: "Original", price: 4242.56, stock: "Disponible" },
       { id: "fh-ip-2", name: "Flex Huella Digital Original iPhone 6G / 6G Plus Negro", brand: "iPhone", category: "Flex Huella Digital y Home", quality: "Original", price: 4242.56, stock: "Disponible" },
       { id: "fh-ip-3", name: "Flex Huella Digital Original iPhone 7G / 7 Plus / 8G / 8 Plus Blanco", brand: "iPhone", category: "Flex Huella Digital y Home", quality: "Original", price: 6731.54, stock: "Disponible" },
@@ -1868,11 +1849,9 @@
       { id: "fh-sam-11", name: "Flex Huella Digital Samsung J8", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8485.13, stock: "Disponible" },
       { id: "fh-sam-12", name: "Flex Huella Digital Samsung S8 Plus", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8485.13, stock: "Disponible" },
       { id: "fh-sam-13", name: "Flex Huella Digital Samsung S9 Plus", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 7070.94, stock: "Disponible" },
-
       { id: "va-1", name: "Pin de Carga c/Placa Moto G3", brand: "Motorola", category: "Pines de Carga, Audio y Varios", quality: "", price: 1449.26, stock: "Disponible" },
       { id: "va-2", name: "Flex Microfono Jack J6 / J8 / A6 / A6 Plus", brand: "Samsung", category: "Pines de Carga, Audio y Varios", quality: "", price: 3494.18, stock: "Disponible" },
-      { id: "va-3", name: "Cable Flex 12 o 14 Pines para Joystick PS4", brand: "PlayStation", category: "Pines de Carga, Audio y Varios", quality: "", price: 3325.04, stock: "Disponible" },
-      { id: "va-4", name: "Balde de Albañil 8,5", brand: "Varios", category: "Pines de Carga, Audio y Varios", quality: "", price: 5373.91, stock: "Disponible" }
+      { id: "va-3", name: "Cable Flex 12 o 14 Pines para Joystick PS4", brand: "PlayStation", category: "Pines de Carga, Audio y Varios", quality: "", price: 3325.04, stock: "Disponible" }
     ];
 
     let state = {
@@ -1887,6 +1866,33 @@
 
     let taps = 0;
     let tapTimer = null;
+    let isSavingToCloud = false;
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escJs(s) {
+      return String(s ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove("open");
+    }
+
+    document.querySelectorAll(".backdrop").forEach((bd) => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
 
     function money(v) {
       return new Intl.NumberFormat("es-AR", {
@@ -1910,7 +1916,7 @@
     function hasValidAccount() {
       if (!state.activeKey) return false;
       return state.accounts.some(
-        (a) => a.active !== false && String(a.key).trim() === String(state.activeKey).trim()
+        (a) => a && a.active !== false && String(a.key).trim() === String(state.activeKey).trim()
       );
     }
 
@@ -2017,8 +2023,7 @@
         return bOk && cOk && matchQuery(p, q);
       });
 
-      document.getElementById("countText").textContent =
-        `${list.length} repuestos disponibles`;
+      document.getElementById("countText").textContent = `${list.length} repuestos disponibles`;
 
       const grid = document.getElementById("catalogGrid");
       if (!list.length) {
@@ -2034,12 +2039,12 @@
             <article class="card">
               <div>
                 <div class="tags">
-                  <span class="tag tag-cat">${esc(p.category)}</span>
-                  <span class="tag tag-brand">${esc(p.brand)}</span>
+                  <span class="tag tag-cat">${esc(p.category || "Repuesto")}</span>
+                  <span class="tag tag-brand">${esc(p.brand || "General")}</span>
                   ${p.quality ? `<span class="tag tag-qual">${esc(p.quality)}</span>` : ""}
                   <span class="tag tag-stock">${esc(p.stock || "Disponible")}</span>
                 </div>
-                <div class="card-title">${esc(p.name)}</div>
+                <h3 class="card-title">${esc(p.name)}</h3>
               </div>
               <div class="card-foot">
                 <div>
@@ -2055,16 +2060,16 @@
     }
 
     function addToCart(id) {
-      const prod = state.products.find((p) => p.id === id);
+      const prod = state.products.find((x) => x.id === id);
       if (!prod) return;
-      const item = state.cart.find((c) => c.id === id);
-      if (item) item.qty += 1;
+      const found = state.cart.find((x) => x.id === id);
+      if (found) found.qty += 1;
       else state.cart.push({ id: prod.id, qty: 1 });
       renderDock();
     }
 
     function changeQty(id, delta) {
-      const idx = state.cart.findIndex((c) => c.id === id);
+      const idx = state.cart.findIndex((x) => x.id === id);
       if (idx === -1) return;
       state.cart[idx].qty += delta;
       if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
@@ -2074,30 +2079,35 @@
 
     function cartSummary() {
       let count = 0;
-      let rawTotal = 0;
-      let finalTotal = 0;
+      let subtotal = 0;
+      let total = 0;
       const lines = [];
-
-      state.cart.forEach((c) => {
-        const p = state.products.find((x) => x.id === c.id);
-        if (!p) return;
-        const uRaw = Number(p.price) || 0;
-        const uFin = unitFinal(p);
-        count += c.qty;
-        rawTotal += uRaw * c.qty;
-        finalTotal += uFin * c.qty;
-        lines.push({ prod: p, qty: c.qty, uRaw, uFin, sub: uFin * c.qty });
-      });
-
-      return { count, rawTotal, finalTotal, saved: Math.max(0, rawTotal - finalTotal), lines };
+      for (const item of state.cart) {
+        const p = state.products.find((x) => x.id === item.id);
+        if (!p) continue;
+        const unit = unitFinal(p);
+        const lineTot = unit * item.qty;
+        count += item.qty;
+        subtotal += (Number(p.price) || 0) * item.qty;
+        total += lineTot;
+        lines.push({ prod: p, qty: item.qty, unit, lineTot });
+      }
+      return {
+        count,
+        subtotal,
+        total,
+        saving: Math.max(0, subtotal - total),
+        lines
+      };
     }
 
     function renderDock() {
       const s = cartSummary();
-      document.getElementById("dockCount").textContent = `${s.count} ${s.count === 1 ? "repuesto" : "repuestos"}`;
-      document.getElementById("dockTotal").textContent = money(s.finalTotal);
+      document.getElementById("dockCount").textContent =
+        `${s.count} ${s.count === 1 ? "repuesto" : "repuestos"}`;
+      document.getElementById("dockTotal").textContent = money(s.total);
       document.getElementById("dockSaving").textContent =
-        s.saved > 0 ? `(Ahorrás ${money(s.saved)} con tu cuenta)` : "";
+        s.saving > 0 ? `(Ahorrás ${money(s.saving)})` : "";
     }
 
     function openCartModal() {
@@ -2108,11 +2118,8 @@
     function renderCartModal() {
       const s = cartSummary();
       const box = document.getElementById("cartList");
-      const banner = document.getElementById("firstBuyBanner");
-
       if (!s.lines.length) {
-        box.innerHTML = `<p style="color: var(--muted); padding: 14px 0;">Todavía no agregaste repuestos al pedido.</p>`;
-        banner.style.display = "none";
+        box.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 18px 0;">Todavía no agregaste repuestos al pedido.</p>`;
       } else {
         box.innerHTML = s.lines
           .map(
@@ -2120,51 +2127,43 @@
               <div class="cart-item">
                 <div>
                   <div style="font-weight: 700; font-size: 0.9rem;">${esc(l.prod.name)}</div>
-                  <div style="font-size: 0.82rem; color: var(--muted);">${money(l.uFin)} c/u · Subtotal: <strong>${money(l.sub)}</strong></div>
+                  <div style="font-size: 0.8rem; color: var(--muted);">${money(l.unit)} c/u · Subtotal: ${money(l.lineTot)}</div>
                 </div>
                 <div class="qty-box">
-                  <button type="button" class="qty-b" onclick="changeQty('${escJs(l.prod.id)}', -1)">-</button>
-                  <span style="min-width: 18px; text-align: center; font-weight: 700;">${l.qty}</span>
+                  <button type="button" class="qty-b" onclick="changeQty('${escJs(l.prod.id)}', -1)">−</button>
+                  <span style="font-weight: 800; min-width: 18px; text-align: center;">${l.qty}</span>
                   <button type="button" class="qty-b" onclick="changeQty('${escJs(l.prod.id)}', 1)">+</button>
                 </div>
               </div>
             `
           )
           .join("");
-
-        const minBuy = Number(state.settings.minFirstBuy) || 60000;
-        if (!hasValidAccount()) {
-          if (s.finalTotal >= minBuy) {
-            banner.style.display = "block";
-            banner.innerHTML = `¡Este pedido supera los <strong>${money(minBuy)}</strong>! Al confirmar por WhatsApp te asignamos tu <strong>clave personal</strong> para descuentos en tu 2ª compra.`;
-          } else {
-            banner.style.display = "block";
-            banner.innerHTML = `Te faltan <strong>${money(minBuy - s.finalTotal)}</strong> para desbloquear tu clave de 2ª compra (mínimo ${money(minBuy)}).`;
-          }
-        } else {
-          banner.style.display = "none";
-        }
       }
 
-      document.getElementById("modalTotal").textContent = money(s.finalTotal);
+      const banner = document.getElementById("firstBuyBanner");
+      const minBuy = Number(state.settings.minFirstBuy) || 60000;
+      if (!hasValidAccount() && s.total > 0) {
+        banner.style.display = "block";
+        if (s.total >= minBuy) {
+          banner.innerHTML = `¡Superaste los <strong>${money(minBuy)}</strong>! Al confirmar este pedido te asignamos tu <strong>clave personal</strong> para descuentos desde tu segunda compra.`;
+        } else {
+          const faltan = minBuy - s.total;
+          banner.innerHTML = `Si tu primera compra alcanza <strong>${money(minBuy)}</strong> (te faltan <strong>${money(faltan)}</strong>), activás tu clave para descuentos en compras siguientes.`;
+        }
+      } else {
+        banner.style.display = "none";
+      }
+
+      document.getElementById("modalTotal").textContent = money(s.total);
     }
 
     function buildOrderText() {
       const s = cartSummary();
       if (!s.lines.length) return "";
-      const minBuy = Number(state.settings.minFirstBuy) || 60000;
-      const out = ["Hola ONTECH, quiero consultar/encargar estos repuestos:", ""];
-      s.lines.forEach((l) => {
-        out.push(`• ${l.qty}x ${l.prod.name} (${money(l.uFin)} c/u) = ${money(l.sub)}`);
-      });
-      out.push("");
-      out.push(`Total: ${money(s.finalTotal)}`);
-      if (hasValidAccount()) {
-        out.push(`Cuenta cliente activa: #${state.activeKey} (ahorro: ${money(s.saved)})`);
-      } else if (s.finalTotal >= minBuy) {
-        out.push(`Primera compra >= ${money(minBuy)}: solicito mi clave de cliente para 2ª compra.`);
-      }
-      return out.join("\n");
+      const rows = s.lines.map((l) => `• ${l.qty}x ${l.prod.name} (${money(l.lineTot)})`);
+      if (hasValidAccount()) rows.push(`Clave de cliente activa: #${state.activeKey}`);
+      rows.push(`Total estimado: ${money(s.total)}`);
+      return `Hola ONTECH, quiero consultar/encargar este pedido:\n${rows.join("\n")}`;
     }
 
     function copyOrder() {
@@ -2177,9 +2176,9 @@
     function sendOrderWhatsApp() {
       const txt = buildOrderText();
       if (!txt) return alert("Agregá al menos un repuesto primero.");
-      const phone = (state.settings.whatsapp || "").replace(/\D/g, "");
-      const url = phone
-        ? `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`
+      const cleanPhone = (state.settings.whatsapp || "").replace(/\D/g, "");
+      const url = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(txt)}`
         : `https://wa.me/?text=${encodeURIComponent(txt)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
@@ -2193,7 +2192,7 @@
     function loginClientKey() {
       const code = document.getElementById("clientCodeInput").value.trim();
       const found = state.accounts.find(
-        (a) => a.active !== false && String(a.key).trim() === code
+        (a) => a && a.active !== false && String(a.key).trim() === code
       );
       if (!found) {
         document.getElementById("accountMsg").innerHTML =
@@ -2217,13 +2216,12 @@
       closeModal("accountModal");
     }
 
-    // Disparador discreto en ONTECH (6 toques rápidos)
     document.getElementById("brandLogo").addEventListener("click", () => {
       taps += 1;
       clearTimeout(tapTimer);
       tapTimer = setTimeout(() => {
         taps = 0;
-      }, 1500);
+      }, 1600);
       if (taps >= 6) {
         taps = 0;
         openPinModal();
@@ -2238,16 +2236,17 @@
     }
 
     function checkPin() {
-      const val = document.getElementById("pinField").value.trim();
+      const entered = document.getElementById("pinField").value.trim();
       const expected = String(state.settings.pin || "2009").trim();
-      if (val === expected) {
-        closeModal("pinModal");
-        document.getElementById("adminPanel").style.display = "block";
-        renderKeysTable();
-        renderAdminProdTable();
-      } else {
+      if (entered !== expected) {
         document.getElementById("pinErr").textContent = "Clave incorrecta.";
+        return;
       }
+      closeModal("pinModal");
+      document.getElementById("adminPanel").style.display = "block";
+      renderKeysTable();
+      renderAdminProdTable();
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
     }
 
     function closeAdminPanel() {
@@ -2256,26 +2255,23 @@
 
     function showAdminTab(id) {
       document.querySelectorAll(".a-tab").forEach((el) => {
-        el.style.display = el.id === id ? "block" : "none";
+        el.style.display = "none";
       });
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === id);
-      });
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById(id).style.display = "block";
+      document.querySelector(`.tab-btn[data-tab="${id}"]`)?.classList.add("active");
     }
 
     function applyAdminSettings() {
-      state.settings = {
-        ...state.settings,
-        whatsapp: document.getElementById("inWhatsapp").value.trim(),
-        pin: document.getElementById("inPin").value.trim() || "2009",
-        gradStart: document.getElementById("inGradA").value,
-        gradEnd: document.getElementById("inGradB").value,
-        accent: document.getElementById("inAccent").value,
-        minFirstBuy: Number(document.getElementById("inMinBuy").value) || 60000,
-        maxDiscount: Number(document.getElementById("inMaxDisc").value) || 2000,
-        lowDiscountPct: Number(document.getElementById("inLowPct").value) || 0,
-        promoBanner: document.getElementById("inPromo").value.trim() || DEFAULT_SETTINGS.promoBanner
-      };
+      state.settings.whatsapp = document.getElementById("inWhatsapp").value.trim();
+      state.settings.pin = document.getElementById("inPin").value.trim() || "2009";
+      state.settings.gradStart = document.getElementById("inGradA").value;
+      state.settings.gradEnd = document.getElementById("inGradB").value;
+      state.settings.accent = document.getElementById("inAccent").value;
+      state.settings.minFirstBuy = Number(document.getElementById("inMinBuy").value) || 60000;
+      state.settings.maxDiscount = Number(document.getElementById("inMaxDisc").value) || 2000;
+      state.settings.lowDiscountPct = Number(document.getElementById("inLowPct").value) || 0;
+      state.settings.promoBanner = document.getElementById("inPromo").value.trim() || DEFAULT_SETTINGS.promoBanner;
       paintSettings();
       renderCatalog();
       renderDock();
@@ -2283,24 +2279,27 @@
     }
 
     function randomKeyCode() {
-      document.getElementById("inKeyCode").value = String(Math.floor(1000 + Math.random() * 9000));
+      const n = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("inKeyCode").value = String(n);
     }
 
     function createClientKey() {
-      const key = document.getElementById("inKeyCode").value.trim();
-      const holder = document.getElementById("inKeyHolder").value.trim() || `Cliente #${key}`;
-      if (!key) return alert("Escribí o generá una clave.");
-      const idx = state.accounts.findIndex((a) => String(a.key) === key);
-      if (idx >= 0) state.accounts[idx].holder = holder;
-      else state.accounts.push({ key, holder, active: true });
+      const code = document.getElementById("inKeyCode").value.trim();
+      const holder = document.getElementById("inKeyHolder").value.trim() || `Cliente #${code}`;
+      if (!code) return alert("Ingresá una clave.");
+      const idx = state.accounts.findIndex((a) => String(a.key) === code);
+      if (idx >= 0) state.accounts[idx] = { key: code, holder, active: true };
+      else state.accounts.push({ key: code, holder, active: true });
       document.getElementById("inKeyCode").value = "";
       document.getElementById("inKeyHolder").value = "";
       renderKeysTable();
+      paintSettings();
       saveToCloud();
     }
 
-    function deleteClientKey(key) {
-      state.accounts = state.accounts.filter((a) => String(a.key) !== String(key));
+    function deleteClientKey(code) {
+      state.accounts = state.accounts.filter((a) => String(a.key) !== String(code));
+      if (state.activeKey === String(code)) logoutClientKey();
       renderKeysTable();
       saveToCloud();
     }
@@ -2311,7 +2310,7 @@
           (a) => `
             <tr>
               <td><strong>${esc(a.key)}</strong></td>
-              <td>${esc(a.holder || "")}</td>
+              <td>${esc(a.holder)}</td>
               <td><button type="button" class="btn-danger" onclick="deleteClientKey('${escJs(a.key)}')">Borrar</button></td>
             </tr>
           `
@@ -2319,16 +2318,59 @@
         .join("");
     }
 
+    function guessBrand(text) {
+      const t = norm(text);
+      if (/\b(iphone|ipad|ios|11|12|13|14|15|16|xr|xs|6s|7g|8g)\b/.test(t)) return "iPhone";
+      if (/\b(samsung|galaxy|a01|a02|a03|a04|a05|a06|a07|a10|a11|a12|a13|a14|a15|a16|a17|a20|a21|a22|a23|a24|a25|a30|a31|a32|a33|a34|a35|a36|a50|a51|a52|a53|a54|a55|a56|a70|a71|a72|j2|j5|j7|s20|s21|s22|s23|s24|s25)\b/.test(t)) return "Samsung";
+      if (/\b(moto|motorola|edge|g04|g05|g06|g07|g08|g09|g10|g13|g14|g15|g20|g22|g23|g24|g30|g31|g32|g34|g35|g41|g42|g50|g51|g52|g54|g55|g60|g71|g72|g75|g84|g85|e13|e14|e15|e20|e22|e32|e40)\b/.test(t)) return "Motorola";
+      if (/\b(xiaomi|redmi|poco|mi 8|mi 9|mi a2|mi a3|note 8|note 9|note 10|note 11|note 12|note 13|note 14)\b/.test(t)) return "Xiaomi";
+      if (/\b(zte|blade)\b/.test(t)) return "ZTE";
+      if (/\btcl\b/.test(t)) return "TCL";
+      if (/\balcatel\b/.test(t)) return "Alcatel";
+      if (/\binfinix\b/.test(t)) return "Infinix";
+      if (/\btecno\b/.test(t)) return "Tecno";
+      if (/\b(lg|k22|k40|k41|k50|k51|k61)\b/.test(t)) return "LG";
+      if (/\bhuawei\b/.test(t)) return "Huawei";
+      if (/\bnokia\b/.test(t)) return "Nokia";
+      if (/\bnubia\b/.test(t)) return "Nubia";
+      if (/\brealme\b/.test(t)) return "Realme";
+      if (/\b(ps4|playstation|joystick)\b/.test(t)) return "PlayStation";
+      return "General";
+    }
+
+    function guessCategory(text) {
+      const t = norm(text);
+      if (/\b(modulo|display|pantalla|oled|incell|tactil)\b/.test(t)) return "Módulos de Pantalla";
+      if (/\b(bateria|pila|mah)\b/.test(t)) return "Baterías";
+      if (/\b(placa de carga|sub placa|conector de carga)\b/.test(t)) return "Placas de Carga";
+      if (/\bflex main\b/.test(t)) return "Flex Main";
+      if (/\b(flex power|volumen|flash|encendido)\b/.test(t)) return "Flex Power, Volumen y Flash";
+      if (/\b(proximidad|speaker|auricular|nfc)\b/.test(t)) return "Flex Proximidad, Speaker y NFC";
+      if (/\b(huella|home)\b/.test(t)) return "Flex Huella Digital y Home";
+      return "Pines de Carga, Audio y Varios";
+    }
+
+    function guessQuality(text) {
+      const t = norm(text);
+      if (/\boled\b/.test(t)) return "OLED";
+      if (/\bincell\b/.test(t)) return "Incell";
+      if (/\boriginal\b/.test(t)) return "Original";
+      if (/\bgold edition\b/.test(t)) return "Gold Edition";
+      if (/\bfoxcom\b/.test(t)) return "Foxcom";
+      return "";
+    }
+
     function addProductItem() {
       const name = document.getElementById("inProdName").value.trim();
-      const brand = document.getElementById("inProdBrand").value.trim() || "Varios";
-      const category = document.getElementById("inProdCat").value;
-      const quality = document.getElementById("inProdQual").value.trim();
-      const price = Number(document.getElementById("inProdPrice").value) || 0;
-      if (!name || price <= 0) return alert("Completá nombre y precio válido.");
-
+      const brand = document.getElementById("inProdBrand").value.trim() || guessBrand(name);
+      const category = document.getElementById("inProdCat").value || guessCategory(name);
+      const quality = document.getElementById("inProdQual").value.trim() || guessQuality(name);
+      const price = Number(document.getElementById("inProdPrice").value);
+      if (!name || isNaN(price) || price <= 0) {
+        return alert("Completá el nombre y un precio válido.");
+      }
       state.products.unshift({
-        id: "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         name,
         brand,
         category,
@@ -2337,7 +2379,6 @@
         stock: "Disponible"
       });
       document.getElementById("inProdName").value = "";
-      document.getElementById("inProdQual").value = "";
       document.getElementById("inProdPrice").value = "";
       buildFilters();
       renderCatalog();
@@ -2345,49 +2386,57 @@
       saveToCloud();
     }
 
-    function editPrice(id) {
+    function editProductPrice(id) {
       const p = state.products.find((x) => x.id === id);
       if (!p) return;
-      const next = prompt(`Nuevo precio para "${p.name}":`, p.price);
-      if (next === null) return;
-      const num = Number(String(next).replace(",", "."));
-      if (Number.isNaN(num) || num <= 0) return alert("Precio no válido.");
+      const val = prompt(`Nuevo precio para "${p.name}":`, p.price);
+      if (val === null) return;
+      const num = Number(String(val).replace(",", "."));
+      if (isNaN(num) || num <= 0) return alert("Precio inválido.");
       p.price = num;
       renderCatalog();
+      renderDock();
       renderAdminProdTable();
       saveToCloud();
     }
 
-    function deleteProduct(id) {
+    function deleteProductItem(id) {
+      if (!confirm("¿Eliminar este repuesto del catálogo?")) return;
       state.products = state.products.filter((x) => x.id !== id);
       state.cart = state.cart.filter((c) => c.id !== id);
       buildFilters();
       renderCatalog();
-      renderAdminProdTable();
       renderDock();
+      renderAdminProdTable();
       saveToCloud();
     }
 
     function bulkAdjustPrices() {
-      const pct = Number(prompt("Porcentaje de ajuste (ej: 10 para +10%, -5 para -5%, 0 para nada):", "0") || "0");
-      const add = Number(prompt("Suma o resta fija en pesos (ej: 5000 o -1000, 0 para nada):", "0") || "0");
-      if (Number.isNaN(pct) || Number.isNaN(add)) return;
-      state.products = state.products.map((p) => ({
-        ...p,
-        price: Math.max(0, Math.round(((Number(p.price) || 0) * (1 + pct / 100) + add) * 100) / 100)
-      }));
+      const pctRaw = prompt("Aumento o rebaja en % (ej: 10 o -5, dejá en 0 si no usás):", "0");
+      if (pctRaw === null) return;
+      const addRaw = prompt("Suma o resta fija en $ (ej: 1000 o -500, dejá en 0 si no usás):", "0");
+      if (addRaw === null) return;
+      const pct = Number(String(pctRaw).replace(",", ".")) || 0;
+      const add = Number(String(addRaw).replace(",", ".")) || 0;
+      if (pct === 0 && add === 0) return;
+
+      state.products = state.products.map((p) => {
+        const base = (Number(p.price) || 0) * (1 + pct / 100) + add;
+        return { ...p, price: Math.max(0, Math.round(base * 100) / 100) };
+      });
       renderCatalog();
+      renderDock();
       renderAdminProdTable();
       saveToCloud();
     }
 
     function renderAdminProdTable() {
-      const q = (document.getElementById("adminProdSearch").value || "").toLowerCase().trim();
-      const rows = state.products
-        .filter((p) => !q || `${p.name} ${p.brand} ${p.category}`.toLowerCase().includes(q))
-        .slice(0, 120);
+      const q = norm(document.getElementById("adminProdSearch").value);
+      const list = state.products
+        .filter((p) => !q || norm(`${p.name} ${p.brand} ${p.category}`).includes(q))
+        .slice(0, 150);
 
-      document.getElementById("adminProdTbody").innerHTML = rows
+      document.getElementById("adminProdTbody").innerHTML = list
         .map(
           (p) => `
             <tr>
@@ -2396,8 +2445,8 @@
               <td>${esc(p.category)}</td>
               <td><strong>${money(p.price)}</strong></td>
               <td style="white-space: nowrap;">
-                <button type="button" class="btn-secondary" style="padding: 5px 8px; font-size: 0.78rem;" onclick="editPrice('${escJs(p.id)}')">Precio</button>
-                <button type="button" class="btn-danger" onclick="deleteProduct('${escJs(p.id)}')">Borrar</button>
+                <button type="button" class="btn-secondary" style="padding: 5px 8px; font-size: 0.78rem;" onclick="editProductPrice('${escJs(p.id)}')">Precio</button>
+                <button type="button" class="btn-danger" onclick="deleteProductItem('${escJs(p.id)}')">Borrar</button>
               </td>
             </tr>
           `
@@ -2405,76 +2454,251 @@
         .join("");
     }
 
-    function detectBrand(text) {
-      const t = text.toLowerCase();
-      if (t.includes("iphone") || t.includes("ipad")) return "iPhone";
-      if (t.includes("samsung") || t.includes("galaxy")) return "Samsung";
-      if (t.includes("moto") || t.includes("motorola") || t.includes("edge")) return "Motorola";
-      if (t.includes("xiaomi") || t.includes("redmi") || t.includes("poco")) return "Xiaomi";
-      if (t.includes("huawei") || t.includes("honor")) return "Huawei";
-      if (t.includes("alcatel")) return "Alcatel";
-      if (t.includes("tcl")) return "TCL";
-      if (t.includes("zte")) return "ZTE";
-      if (t.includes("lg")) return "LG";
-      if (t.includes("nokia")) return "Nokia";
-      if (t.includes("infinix")) return "Infinix";
-      if (t.includes("tecno")) return "Tecno";
-      return "Varios";
-    }
-
-    function detectCategory(text) {
-      const t = text.toLowerCase();
-      if (t.includes("modulo") || t.includes("display") || t.includes("pantalla")) return "Módulos de Pantalla";
-      if (t.includes("bateria") || t.includes("mah")) return "Baterías";
-      if (t.includes("placa de carga") || t.includes("sub placa")) return "Placas de Carga";
-      if (t.includes("flex main") || t.includes("interplaca")) return "Flex Main";
-      if (t.includes("huella") || t.includes("home")) return "Flex Huella Digital y Home";
-      if (t.includes("proximidad") || t.includes("speaker") || t.includes("nfc")) return "Flex Proximidad, Speaker y NFC";
-      if (t.includes("flex power") || t.includes("volumen") || t.includes("flash")) return "Flex Power, Volumen y Flash";
-      return "Pines de Carga, Audio y Varios";
+    function parsePriceToken(rawToken) {
+      let s = String(rawToken || "").replace(/\$/g, "").trim();
+      if (!s) return NaN;
+      if (s.includes(",") && s.includes(".")) {
+        if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+          s = s.replace(/\./g, "").replace(",", ".");
+        } else {
+          s = s.replace(/,/g, "");
+        }
+      } else if (s.includes(",")) {
+        const parts = s.split(",");
+        s = parts[parts.length - 1].length === 2 ? s.replace(",", ".") : s.replace(/,/g, "");
+      } else if (s.includes(".")) {
+        const parts = s.split(".");
+        if (parts.length > 2 || parts[parts.length - 1].length === 3) {
+          s = s.replace(/\./g, "");
+        }
+      }
+      const n = Number(s);
+      return isNaN(n) ? NaN : n;
     }
 
     async function scanPdfFile(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
-      const pct = Number(document.getElementById("pdfPct").value) || 0;
-      const add = Number(document.getElementById("pdfAdd").value) || 0;
-
       try {
         const buf = await file.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const lines = [];
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          const rowMap = new Map();
+
+          for (const item of content.items) {
+            if (!item.str || !item.str.trim()) continue;
+            const y = Math.round(item.transform[5] / 4) * 4;
+            const x = item.transform[4];
+            if (!rowMap.has(y)) rowMap.set(y, []);
+            rowMap.get(y).push({ x, str: item.str.trim() });
+          }
+
+          const sortedYs = Array.from(rowMap.keys()).sort((a, b) => b - a);
+          for (const y of sortedYs) {
+            const line = rowMap
+              .get(y)
+              .sort((a, b) => a.x - b.x)
+              .map((t) => t.str)
+              .join(" ")
+              .replace(/\s+/g, " ")
+              .trim();
+            if (line) lines.push(line);
+          }
+        }
+
+        const pct = Number(document.getElementById("pdfPct").value) || 0;
+        const add = Number(document.getElementById("pdfAdd").value) || 0;
         const parsed = [];
 
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          const page = await pdf.getPage(pageNum);
-          const content = await page.getTextContent();
-          const linesMap = {};
-          content.items.forEach((it) => {
-            const y = Math.round(it.transform[5]);
-            if (!linesMap[y]) linesMap[y] = [];
-            linesMap[y].push(it.str);
+        for (const line of lines) {
+          const match = line.match(/(.+?)\s+\$?\s*(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/);
+          if (!match) continue;
+          const rawName = match[1].replace(/[-–—·.]+$/g, "").trim();
+          const basePrice = parsePriceToken(match[2]);
+          if (!rawName || rawName.length < 3 || isNaN(basePrice) || basePrice <= 0) continue;
+
+          const finalPrice = Math.max(0, Math.round((basePrice * (1 + pct / 100) + add) * 100) / 100);
+          parsed.push({
+            id: `pdf-${Date.now()}-${parsed.length}-${Math.random().toString(36).slice(2, 5)}`,
+            name: rawName,
+            brand: guessBrand(rawName),
+            category: guessCategory(rawName),
+            quality: guessQuality(rawName),
+            price: finalPrice,
+            stock: "Disponible"
           });
-          Object.keys(linesMap)
-            .sort((a, b) => Number(b) - Number(a))
-            .forEach((y) => {
-              const line = linesMap[y].join(" ").replace(/\s+/g, " ").trim();
-              const match = line.match(/^(.+?)\s+\$?\s*([\d.,]+)$/);
-              if (!match) return;
-              const name = match[1].trim();
-              const rawNum = Number(match[2].replace(/\./g, "").replace(",", "."));
-              if (name.length < 4 || Number.isNaN(rawNum) || rawNum <= 50) return;
-              const finalPrice = Math.round((rawNum * (1 + pct / 100) + add) * 100) / 100;
-              parsed.push({
-                id: "pdf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-                name,
-                brand: detectBrand(name),
-                category: detectCategory(name),
-                quality: "",
-                price: finalPrice,
-                stock: "Disponible"
-              });
-            });
         }
 
         state.pdfDraft = parsed;
-        document
+        const wrap = document.getElementById("pdfScanResult");
+        const countEl = document.getElementById("pdfScanCount");
+        const tbody = document.getElementById("pdfScanTbody");
+
+        if (!parsed.length) {
+          wrap.style.display = "block";
+          countEl.textContent = "No se detectaron líneas con nombre y precio en este PDF.";
+          tbody.innerHTML = "";
+          return;
+        }
+
+        wrap.style.display = "block";
+        countEl.textContent = `Se detectaron ${parsed.length} repuestos listos para importar:`;
+        tbody.innerHTML = parsed
+          .slice(0, 120)
+          .map(
+            (p) => `
+              <tr>
+                <td>${esc(p.name)}</td>
+                <td>${esc(p.brand)}</td>
+                <td>${esc(p.category)}</td>
+                <td><strong>${money(p.price)}</strong></td>
+              </tr>
+            `
+          )
+          .join("");
+      } catch (err) {
+        alert("No se pudo leer el PDF: " + (err?.message || err));
+      }
+    }
+
+    function confirmPdfImport() {
+      if (!state.pdfDraft.length) return;
+      state.products = [...state.pdfDraft, ...state.products];
+      state.pdfDraft = [];
+      document.getElementById("pdfScanResult").style.display = "none";
+      document.getElementById("pdfUpload").value = "";
+      buildFilters();
+      renderCatalog();
+      renderAdminProdTable();
+      saveToCloud();
+      alert("Repuestos importados al catálogo.");
+    }
+
+    function downloadCatalogPdf() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        return alert("No se pudo cargar el generador de PDF.");
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      let y = 44;
+
+      doc.setFillColor(7, 23, 44);
+      doc.rect(0, 0, pageW, 68, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.text("ONTECH — Catálogo de Repuestos", 32, 34);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text(`Actualizado: ${new Date().toLocaleDateString("es-AR")} · Total: ${state.products.length} ítems`, 32, 52);
+
+      y = 92;
+      doc.setTextColor(17, 24, 39);
+
+      for (const p of state.products) {
+        if (y > pageH - 42) {
+          doc.addPage();
+          y = 44;
+        }
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        const title = `${p.name} [${p.brand}]`;
+        doc.text(title.slice(0, 78), 32, y);
+
+        doc.setFont("helvetica", "bold");
+        doc.text(money(unitFinal(p)), pageW - 32, y, { align: "right" });
+
+        y += 12;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(91, 103, 120);
+        doc.text(`${p.category}${p.quality ? " · " + p.quality : ""}`, 32, y);
+        doc.setTextColor(17, 24, 39);
+        y += 16;
+      }
+
+      doc.save("ONTECH-Catalogo.pdf");
+    }
+
+    function setCloudStatus(text, color = "#156d39") {
+      const el = document.getElementById("cloudStatusLabel");
+      if (el) {
+        el.textContent = text;
+        el.style.color = color;
+      }
+    }
+
+    async function saveToCloud() {
+      isSavingToCloud = true;
+      setCloudStatus("Guardando...", "#0c4a8a");
+      try {
+        await cloudRef.set({
+          settings: state.settings,
+          accounts: state.accounts,
+          products: state.products,
+          updatedAt: Date.now()
+        });
+        setCloudStatus("Sincronizado con Firebase", "#156d39");
+      } catch (err) {
+        setCloudStatus("Error al guardar: " + (err?.message || err), "#b91c1c");
+        alert("No se pudo guardar en Firebase: " + (err?.message || err));
+      } finally {
+        setTimeout(() => {
+          isSavingToCloud = false;
+        }, 400);
+      }
+    }
+
+    function initRealtimeSync() {
+      setCloudStatus("Conectando...", "#0c4a8a");
+      cloudRef.on(
+        "value",
+        (snap) => {
+          const data = snap.val();
+          if (!data) {
+            setCloudStatus("Base vacía — subiendo catálogo inicial...", "#0c4a8a");
+            saveToCloud();
+            return;
+          }
+          if (isSavingToCloud) return;
+
+          if (data.settings) {
+            state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          }
+          if (Array.isArray(data.accounts) && data.accounts.length) {
+            state.accounts = data.accounts;
+          }
+          if (Array.isArray(data.products) && data.products.length) {
+            state.products = data.products;
+          }
+
+          paintSettings();
+          buildFilters();
+          renderCatalog();
+          renderDock();
+          if (document.getElementById("adminPanel").style.display === "block") {
+            renderKeysTable();
+            renderAdminProdTable();
+          }
+          setCloudStatus("Conectado y sincronizado", "#156d39");
+        },
+        (err) => {
+          setCloudStatus("Error de conexión: " + (err?.message || err), "#b91c1c");
+        }
+      );
+    }
+
+    paintSettings();
+    buildFilters();
+    renderCatalog();
+    renderDock();
+    initRealtimeSync();
+  </script>
+</body>
+</html>
