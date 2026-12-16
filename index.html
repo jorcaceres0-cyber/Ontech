@@ -140,13 +140,82 @@
       border-color: #22c55e;
     }
 
+    .social-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .social-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-hover);
+    }
+
+    .social-btn.ig {
+      background: #b91c6a;
+    }
+
+    .social-btn.fb {
+      background: #1877f2;
+    }
+
+    .social-btn.tt {
+      background: #111827;
+    }
+
+    .social-btn.wa {
+      background: #16a34a;
+    }
+
+    .social-btn.disabled-link {
+      opacity: 0.55;
+      background: #64748b;
+    }
+
     .promo-strip {
       background: var(--card-bg);
       border: 1px solid var(--line);
       border-left: 4px solid var(--accent);
       border-radius: var(--radius);
       padding: 13px 16px;
-      margin-top: 16px;
+      margin-top: 14px;
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
@@ -671,6 +740,11 @@
   </header>
 
   <main class="wrap">
+    <section class="social-bar anim-enter" aria-label="Redes sociales de ONTECH">
+      <span class="social-label">Seguinos en nuestras redes:</span>
+      <div class="social-links" id="socialLinksContainer"></div>
+    </section>
+
     <section class="promo-strip anim-enter">
       <div class="promo-copy" id="promoBannerText">
         <strong>Cuenta ONTECH:</strong> Comprando <strong>$60.000 o más</strong> en tu primera compra, activás tu cuenta con clave personal y obtenés <strong>descuentos exclusivos en cualquier producto a partir de tu segunda compra</strong> (hasta <strong>$2.000</strong> de descuento en productos seleccionados).
@@ -694,7 +768,7 @@
       </div>
 
       <div class="admin-tabs">
-        <button type="button" class="tab-btn active" data-tab="t-ajustes" onclick="showAdminTab('t-ajustes')">WhatsApp y Colores</button>
+        <button type="button" class="tab-btn active" data-tab="t-ajustes" onclick="showAdminTab('t-ajustes')">Redes, WhatsApp y Colores</button>
         <button type="button" class="tab-btn" data-tab="t-claves" onclick="showAdminTab('t-claves')">Claves Clientes</button>
         <button type="button" class="tab-btn" data-tab="t-productos" onclick="showAdminTab('t-productos')">Repuestos</button>
         <button type="button" class="tab-btn" data-tab="t-pdf" onclick="showAdminTab('t-pdf')">Importar PDF</button>
@@ -705,6 +779,18 @@
           <div class="field">
             <label for="inWhatsapp">Número de WhatsApp (ej: 5493815551234)</label>
             <input type="text" id="inWhatsapp" placeholder="549381..." />
+          </div>
+          <div class="field">
+            <label for="inInstagram">Link de Instagram</label>
+            <input type="url" id="inInstagram" placeholder="https://instagram.com/ontech..." />
+          </div>
+          <div class="field">
+            <label for="inFacebook">Link de Facebook</label>
+            <input type="url" id="inFacebook" placeholder="https://facebook.com/ontech..." />
+          </div>
+          <div class="field">
+            <label for="inTiktok">Link de TikTok</label>
+            <input type="url" id="inTiktok" placeholder="https://tiktok.com/@ontech..." />
           </div>
           <div class="field">
             <label for="inPin">Clave del panel oculto</label>
@@ -981,6 +1067,9 @@
 
     const DEFAULT_SETTINGS = {
       whatsapp: "",
+      instagram: "",
+      facebook: "",
+      tiktok: "",
       pin: "2009",
       gradStart: "#07172c",
       gradEnd: "#134074",
@@ -1884,6 +1973,38 @@
         .replace(/"/g, '\\"');
     }
 
+    function safeUrl(raw) {
+      const u = String(raw || "").trim();
+      if (!u) return "";
+      if (/^https?:\/\//i.test(u)) return u;
+      return `https://${u}`;
+    }
+
+    function renderSocialButtons() {
+      const s = state.settings;
+      const cleanPhone = (s.whatsapp || "").replace(/\D/g, "");
+      const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}` : "";
+      const igUrl = safeUrl(s.instagram);
+      const fbUrl = safeUrl(s.facebook);
+      const ttUrl = safeUrl(s.tiktok);
+
+      const items = [
+        { label: "Instagram", cls: "ig", url: igUrl, icon: "📸" },
+        { label: "Facebook", cls: "fb", url: fbUrl, icon: "👍" },
+        { label: "TikTok", cls: "tt", url: ttUrl, icon: "🎵" },
+        { label: "WhatsApp", cls: "wa", url: waUrl, icon: "💬" }
+      ];
+
+      document.getElementById("socialLinksContainer").innerHTML = items
+        .map((it) => {
+          if (it.url) {
+            return `<a class="social-btn ${it.cls}" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${it.icon} ${esc(it.label)}</a>`;
+          }
+          return `<button type="button" class="social-btn ${it.cls} disabled-link" onclick="alert('Cargá el enlace o número de ${escJs(it.label)} en el panel de administración (PIN 2009).')">${it.icon} ${esc(it.label)}</button>`;
+        })
+        .join("");
+    }
+
     function closeModal(id) {
       document.getElementById(id)?.classList.remove("open");
     }
@@ -1944,103 +2065,100 @@
       document.getElementById("promoBannerText").innerHTML = s.promoBanner || DEFAULT_SETTINGS.promoBanner;
 
       document.getElementById("inWhatsapp").value = s.whatsapp || "";
+      document.getElementById("inInstagram").value = s.instagram || "";
+      document.getElementById("inFacebook").value = s.facebook || "";
+      document.getElementById("inTiktok").value = s.tiktok || "";
       document.getElementById("inPin").value = s.pin || "2009";
       document.getElementById("inGradA").value = s.gradStart || "#07172c";
       document.getElementById("inGradB").value = s.gradEnd || "#134074";
       document.getElementById("inAccent").value = s.accent || "#0c4a8a";
-      document.getElementById("inMinBuy").value = s.minFirstBuy || 60000;
-      document.getElementById("inMaxDisc").value = s.maxDiscount || 2000;
+      document.getElementById("inMinBuy").value = s.minFirstBuy ?? 60000;
+      document.getElementById("inMaxDisc").value = s.maxDiscount ?? 2000;
       document.getElementById("inLowPct").value = s.lowDiscountPct ?? 10;
       document.getElementById("inPromo").value = s.promoBanner || DEFAULT_SETTINGS.promoBanner;
 
-      const label = document.getElementById("accountStatusLabel");
+      renderSocialButtons();
+      paintAccountStatus();
+    }
+
+    function paintAccountStatus() {
       const btn = document.getElementById("accountBtn");
+      const pill = document.getElementById("accountStatusLabel");
       if (hasValidAccount()) {
-        label.textContent = `Cuenta activa #${state.activeKey}`;
-        label.style.background = "#dcfce7";
-        label.style.color = "#166534";
+        btn.textContent = `✓ Clave ${state.activeKey}`;
         btn.classList.add("account-on");
-        btn.textContent = `✓ Cuenta #${state.activeKey}`;
+        pill.textContent = `Clave ${state.activeKey} activa · 2ª compra`;
       } else {
-        label.textContent = "Sin clave activa";
-        label.style.background = "#f6f8fb";
-        label.style.color = "#0c4a8a";
-        btn.classList.remove("account-on");
         btn.textContent = "🔑 Ya tengo cuenta";
+        btn.classList.remove("account-on");
+        pill.textContent = "Sin clave activa";
       }
     }
 
-    function buildFilters() {
+    function rebuildFilters() {
       const catSel = document.getElementById("categoryFilter");
       const prevCat = catSel.value || "ALL";
-      const cats = Array.from(
-        new Set(state.products.map((p) => p.category).filter(Boolean))
-      ).sort();
+      const cats = [...new Set(state.products.map((p) => p.category).filter(Boolean))];
       catSel.innerHTML =
-        `<option value="ALL">Todas las categorías</option>` +
+        '<option value="ALL">Todas las categorías</option>' +
         cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      if (cats.includes(prevCat)) catSel.value = prevCat;
+      catSel.value = cats.includes(prevCat) ? prevCat : "ALL";
 
-      const uniqueBrands = Array.from(
-        new Set(state.products.map((p) => p.brand).filter(Boolean))
-      ).sort();
-      const brands = ["ALL", ...uniqueBrands];
+      const brands = ["ALL", ...new Set(state.products.map((p) => p.brand).filter(Boolean))];
+      if (!brands.includes(state.selectedBrand)) state.selectedBrand = "ALL";
+
       document.getElementById("brandChips").innerHTML = brands
         .map((b) => {
-          const text = b === "ALL" ? "Todas las marcas" : b;
-          const act = state.selectedBrand === b ? "active" : "";
-          return `<button type="button" class="brand-chip ${act}" onclick="pickBrand('${escJs(b)}')">${esc(text)}</button>`;
+          const active = state.selectedBrand === b ? "active" : "";
+          const label = b === "ALL" ? "Todas las marcas" : b;
+          return `<button type="button" class="brand-chip ${active}" onclick="selectBrand('${escJs(b)}')">${esc(label)}</button>`;
         })
         .join("");
     }
 
-    function pickBrand(b) {
+    function selectBrand(b) {
       state.selectedBrand = b;
-      buildFilters();
+      rebuildFilters();
       renderCatalog();
     }
 
-    function matchQuery(prod, raw) {
-      const n = norm(raw);
-      if (!n) return true;
-      const parts = n.split(" ").filter(Boolean);
-      const blob = norm(`${prod.name} ${prod.brand} ${prod.category} ${prod.quality || ""}`);
-      return parts.every((w) => blob.includes(w));
-    }
-
     function renderCatalog() {
-      const q = document.getElementById("searchBox").value;
-      if (q.trim() === "/2009") {
-        document.getElementById("searchBox").value = "";
-        openPinModal();
-        return;
-      }
-
+      const q = norm(document.getElementById("searchBox").value);
+      const tokens = q ? q.split(" ").filter(Boolean) : [];
       const cat = document.getElementById("categoryFilter").value;
+      const brand = state.selectedBrand;
+
       const list = state.products.filter((p) => {
-        const bOk = state.selectedBrand === "ALL" || p.brand === state.selectedBrand;
-        const cOk = cat === "ALL" || p.category === cat;
-        return bOk && cOk && matchQuery(p, q);
+        if (cat !== "ALL" && p.category !== cat) return false;
+        if (brand !== "ALL" && p.brand !== brand) return false;
+        if (tokens.length) {
+          const hay = norm(`${p.name} ${p.brand} ${p.category} ${p.quality || ""}`);
+          return tokens.every((t) => hay.includes(t));
+        }
+        return true;
       });
 
-      document.getElementById("countText").textContent = `${list.length} repuestos disponibles`;
+      document.getElementById("countText").textContent =
+        `${list.length} ${list.length === 1 ? "repuesto disponible" : "repuestos disponibles"}`;
 
       const grid = document.getElementById("catalogGrid");
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-msg">No encontramos repuestos con ese filtro. Probá borrando una palabra o tocando "Todas las marcas".</div>`;
+        grid.innerHTML =
+          '<div class="empty-msg">No se encontraron repuestos con ese filtro. Probá borrando una palabra o cambiando la marca.</div>';
         return;
       }
 
       grid.innerHTML = list
+        .slice(0, 120)
         .map((p) => {
           const disc = unitDiscount(p.price);
-          const finalP = unitFinal(p);
+          const finalP = Math.max(0, (Number(p.price) || 0) - disc);
           return `
             <article class="card">
               <div>
                 <div class="tags">
-                  <span class="tag tag-cat">${esc(p.category || "Repuesto")}</span>
-                  <span class="tag tag-brand">${esc(p.brand || "General")}</span>
+                  <span class="tag tag-cat">${esc(p.category)}</span>
+                  <span class="tag tag-brand">${esc(p.brand)}</span>
                   ${p.quality ? `<span class="tag tag-qual">${esc(p.quality)}</span>` : ""}
                   <span class="tag tag-stock">${esc(p.stock || "Disponible")}</span>
                 </div>
@@ -2051,7 +2169,7 @@
                   ${disc > 0 ? `<span class="price-old">${money(p.price)}</span>` : ""}
                   <span class="price-val">${money(finalP)}</span>
                 </div>
-                <button type="button" class="btn-add" onclick="addToCart('${escJs(p.id)}')">Agregar</button>
+                <button type="button" class="btn-add" onclick="addToCart('${escJs(p.id)}')">+ Agregar</button>
               </div>
             </article>
           `;
@@ -2074,7 +2192,7 @@
       state.cart[idx].qty += delta;
       if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
       renderDock();
-      renderCartModal();
+      renderCartModalList();
     }
 
     function cartSummary() {
@@ -2082,23 +2200,19 @@
       let subtotal = 0;
       let total = 0;
       const lines = [];
+
       for (const item of state.cart) {
-        const p = state.products.find((x) => x.id === item.id);
-        if (!p) continue;
-        const unit = unitFinal(p);
-        const lineTot = unit * item.qty;
+        const prod = state.products.find((p) => p.id === item.id);
+        if (!prod) continue;
+        const base = Number(prod.price) || 0;
+        const fin = unitFinal(prod);
         count += item.qty;
-        subtotal += (Number(p.price) || 0) * item.qty;
-        total += lineTot;
-        lines.push({ prod: p, qty: item.qty, unit, lineTot });
+        subtotal += base * item.qty;
+        total += fin * item.qty;
+        lines.push({ prod, qty: item.qty, base, fin, lineTotal: fin * item.qty });
       }
-      return {
-        count,
-        subtotal,
-        total,
-        saving: Math.max(0, subtotal - total),
-        lines
-      };
+
+      return { count, subtotal, total, savings: Math.max(0, subtotal - total), lines };
     }
 
     function renderDock() {
@@ -2107,48 +2221,51 @@
         `${s.count} ${s.count === 1 ? "repuesto" : "repuestos"}`;
       document.getElementById("dockTotal").textContent = money(s.total);
       document.getElementById("dockSaving").textContent =
-        s.saving > 0 ? `(Ahorrás ${money(s.saving)})` : "";
+        s.savings > 0 ? `(Ahorrás ${money(s.savings)})` : "";
     }
 
     function openCartModal() {
-      renderCartModal();
+      renderCartModalList();
       document.getElementById("cartModal").classList.add("open");
     }
 
-    function renderCartModal() {
+    function renderCartModalList() {
       const s = cartSummary();
       const box = document.getElementById("cartList");
+      const banner = document.getElementById("firstBuyBanner");
+
       if (!s.lines.length) {
-        box.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 18px 0;">Todavía no agregaste repuestos al pedido.</p>`;
-      } else {
-        box.innerHTML = s.lines
-          .map(
-            (l) => `
-              <div class="cart-item">
-                <div>
-                  <div style="font-weight: 700; font-size: 0.9rem;">${esc(l.prod.name)}</div>
-                  <div style="font-size: 0.8rem; color: var(--muted);">${money(l.unit)} c/u · Subtotal: ${money(l.lineTot)}</div>
-                </div>
-                <div class="qty-box">
-                  <button type="button" class="qty-b" onclick="changeQty('${escJs(l.prod.id)}', -1)">−</button>
-                  <span style="font-weight: 800; min-width: 18px; text-align: center;">${l.qty}</span>
-                  <button type="button" class="qty-b" onclick="changeQty('${escJs(l.prod.id)}', 1)">+</button>
-                </div>
-              </div>
-            `
-          )
-          .join("");
+        box.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem;">Todavía no agregaste repuestos al pedido.</p>';
+        banner.style.display = "none";
+        document.getElementById("modalTotal").textContent = "$0";
+        return;
       }
 
-      const banner = document.getElementById("firstBuyBanner");
+      box.innerHTML = s.lines
+        .map(
+          (l) => `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight: 700; font-size: 0.92rem;">${esc(l.prod.name)}</div>
+                <div style="font-size: 0.8rem; color: var(--muted);">${money(l.fin)} c/u</div>
+              </div>
+              <div class="qty-box">
+                <button type="button" class="qty-b" onclick="changeQty('${escJs(l.prod.id)}', -1)">−</button>
+                <span style="min-width: 20px; text-align: center; font-weight: 700;">${l.qty}</span>
+                <button type="button" class="qty-b" onclick="changeQty('${escJs(l.prod.id)}', 1)">+</button>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+
       const minBuy = Number(state.settings.minFirstBuy) || 60000;
-      if (!hasValidAccount() && s.total > 0) {
+      if (!hasValidAccount()) {
         banner.style.display = "block";
         if (s.total >= minBuy) {
-          banner.innerHTML = `¡Superaste los <strong>${money(minBuy)}</strong>! Al confirmar este pedido te asignamos tu <strong>clave personal</strong> para descuentos desde tu segunda compra.`;
+          banner.innerHTML = `Este pedido supera los <strong>${money(minBuy)}</strong>. Al confirmarlo por WhatsApp te asignamos tu clave personal para descuentos desde tu 2ª compra.`;
         } else {
-          const faltan = minBuy - s.total;
-          banner.innerHTML = `Si tu primera compra alcanza <strong>${money(minBuy)}</strong> (te faltan <strong>${money(faltan)}</strong>), activás tu clave para descuentos en compras siguientes.`;
+          banner.innerHTML = `Sumá <strong>${money(minBuy - s.total)}</strong> más en tu 1ª compra para activar tu clave con descuentos desde tu 2ª compra.`;
         }
       } else {
         banner.style.display = "none";
@@ -2157,30 +2274,30 @@
       document.getElementById("modalTotal").textContent = money(s.total);
     }
 
-    function buildOrderText() {
+    function orderText() {
       const s = cartSummary();
       if (!s.lines.length) return "";
-      const rows = s.lines.map((l) => `• ${l.qty}x ${l.prod.name} (${money(l.lineTot)})`);
-      if (hasValidAccount()) rows.push(`Clave de cliente activa: #${state.activeKey}`);
-      rows.push(`Total estimado: ${money(s.total)}`);
-      return `Hola ONTECH, quiero consultar/encargar este pedido:\n${rows.join("\n")}`;
+      const rows = s.lines.map((l) => `• ${l.qty}x ${l.prod.name} (${money(l.lineTotal)})`).join("\n");
+      const keyLine = hasValidAccount() ? `\nClave cliente: ${state.activeKey}` : "";
+      return `Hola ONTECH, quiero consultar/encargar:\n${rows}\nTotal estimado: ${money(s.total)}${keyLine}`;
     }
 
     function copyOrder() {
-      const txt = buildOrderText();
+      const txt = orderText();
       if (!txt) return alert("El pedido está vacío.");
       navigator.clipboard?.writeText(txt);
-      alert("Pedido copiado al portapapeles.");
+      alert("Pedido copiado.");
     }
 
     function sendOrderWhatsApp() {
-      const txt = buildOrderText();
-      if (!txt) return alert("Agregá al menos un repuesto primero.");
-      const cleanPhone = (state.settings.whatsapp || "").replace(/\D/g, "");
-      const url = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(txt)}`
-        : `https://wa.me/?text=${encodeURIComponent(txt)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      const txt = orderText();
+      if (!txt) return alert("Agregá al menos un repuesto.");
+      const phone = (state.settings.whatsapp || "").replace(/\D/g, "");
+      if (!phone) {
+        alert("Cargá el número de WhatsApp en el panel de administración (PIN 2009).");
+        return;
+      }
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
     }
 
     function openAccountModal() {
@@ -2196,12 +2313,12 @@
       );
       if (!found) {
         document.getElementById("accountMsg").innerHTML =
-          `<span style="color: var(--danger); font-weight: 700;">Clave no encontrada.</span>`;
+          '<span style="color: var(--danger);">Clave no encontrada.</span>';
         return;
       }
       state.activeKey = code;
       localStorage.setItem("ontech_client_code", code);
-      paintSettings();
+      paintAccountStatus();
       renderCatalog();
       renderDock();
       closeModal("accountModal");
@@ -2210,20 +2327,27 @@
     function logoutClientKey() {
       state.activeKey = "";
       localStorage.removeItem("ontech_client_code");
-      paintSettings();
+      paintAccountStatus();
       renderCatalog();
       renderDock();
       closeModal("accountModal");
     }
 
+    /* Acceso oculto con PIN 2009 */
     document.getElementById("brandLogo").addEventListener("click", () => {
       taps += 1;
       clearTimeout(tapTimer);
       tapTimer = setTimeout(() => {
         taps = 0;
-      }, 1600);
+      }, 1400);
       if (taps >= 6) {
         taps = 0;
+        openPinModal();
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#/2009" || window.location.hash === "#2009") {
         openPinModal();
       }
     });
@@ -2236,17 +2360,17 @@
     }
 
     function checkPin() {
-      const entered = document.getElementById("pinField").value.trim();
+      const val = document.getElementById("pinField").value.trim();
       const expected = String(state.settings.pin || "2009").trim();
-      if (entered !== expected) {
+      if (val === expected) {
+        closeModal("pinModal");
+        document.getElementById("adminPanel").style.display = "block";
+        renderKeysTable();
+        renderAdminProdTable();
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      } else {
         document.getElementById("pinErr").textContent = "Clave incorrecta.";
-        return;
       }
-      closeModal("pinModal");
-      document.getElementById("adminPanel").style.display = "block";
-      renderKeysTable();
-      renderAdminProdTable();
-      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
     }
 
     function closeAdminPanel() {
@@ -2255,23 +2379,28 @@
 
     function showAdminTab(id) {
       document.querySelectorAll(".a-tab").forEach((el) => {
-        el.style.display = "none";
+        el.style.display = el.id === id ? "block" : "none";
       });
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.getElementById(id).style.display = "block";
-      document.querySelector(`.tab-btn[data-tab="${id}"]`)?.classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === id);
+      });
     }
 
     function applyAdminSettings() {
-      state.settings.whatsapp = document.getElementById("inWhatsapp").value.trim();
-      state.settings.pin = document.getElementById("inPin").value.trim() || "2009";
-      state.settings.gradStart = document.getElementById("inGradA").value;
-      state.settings.gradEnd = document.getElementById("inGradB").value;
-      state.settings.accent = document.getElementById("inAccent").value;
-      state.settings.minFirstBuy = Number(document.getElementById("inMinBuy").value) || 60000;
-      state.settings.maxDiscount = Number(document.getElementById("inMaxDisc").value) || 2000;
-      state.settings.lowDiscountPct = Number(document.getElementById("inLowPct").value) || 0;
-      state.settings.promoBanner = document.getElementById("inPromo").value.trim() || DEFAULT_SETTINGS.promoBanner;
+      state.settings = {
+        whatsapp: document.getElementById("inWhatsapp").value.trim(),
+        instagram: document.getElementById("inInstagram").value.trim(),
+        facebook: document.getElementById("inFacebook").value.trim(),
+        tiktok: document.getElementById("inTiktok").value.trim(),
+        pin: document.getElementById("inPin").value.trim() || "2009",
+        gradStart: document.getElementById("inGradA").value,
+        gradEnd: document.getElementById("inGradB").value,
+        accent: document.getElementById("inAccent").value,
+        minFirstBuy: Number(document.getElementById("inMinBuy").value) || 60000,
+        maxDiscount: Number(document.getElementById("inMaxDisc").value) || 2000,
+        lowDiscountPct: Number(document.getElementById("inLowPct").value) || 0,
+        promoBanner: document.getElementById("inPromo").value.trim() || DEFAULT_SETTINGS.promoBanner
+      };
       paintSettings();
       renderCatalog();
       renderDock();
@@ -2279,8 +2408,7 @@
     }
 
     function randomKeyCode() {
-      const n = Math.floor(1000 + Math.random() * 9000);
-      document.getElementById("inKeyCode").value = String(n);
+      document.getElementById("inKeyCode").value = String(Math.floor(1000 + Math.random() * 9000));
     }
 
     function createClientKey() {
@@ -2289,17 +2417,15 @@
       if (!code) return alert("Ingresá una clave.");
       const idx = state.accounts.findIndex((a) => String(a.key) === code);
       if (idx >= 0) state.accounts[idx] = { key: code, holder, active: true };
-      else state.accounts.push({ key: code, holder, active: true });
+      else state.accounts.unshift({ key: code, holder, active: true });
       document.getElementById("inKeyCode").value = "";
       document.getElementById("inKeyHolder").value = "";
       renderKeysTable();
-      paintSettings();
       saveToCloud();
     }
 
     function deleteClientKey(code) {
       state.accounts = state.accounts.filter((a) => String(a.key) !== String(code));
-      if (state.activeKey === String(code)) logoutClientKey();
       renderKeysTable();
       saveToCloud();
     }
@@ -2318,59 +2444,16 @@
         .join("");
     }
 
-    function guessBrand(text) {
-      const t = norm(text);
-      if (/\b(iphone|ipad|ios|11|12|13|14|15|16|xr|xs|6s|7g|8g)\b/.test(t)) return "iPhone";
-      if (/\b(samsung|galaxy|a01|a02|a03|a04|a05|a06|a07|a10|a11|a12|a13|a14|a15|a16|a17|a20|a21|a22|a23|a24|a25|a30|a31|a32|a33|a34|a35|a36|a50|a51|a52|a53|a54|a55|a56|a70|a71|a72|j2|j5|j7|s20|s21|s22|s23|s24|s25)\b/.test(t)) return "Samsung";
-      if (/\b(moto|motorola|edge|g04|g05|g06|g07|g08|g09|g10|g13|g14|g15|g20|g22|g23|g24|g30|g31|g32|g34|g35|g41|g42|g50|g51|g52|g54|g55|g60|g71|g72|g75|g84|g85|e13|e14|e15|e20|e22|e32|e40)\b/.test(t)) return "Motorola";
-      if (/\b(xiaomi|redmi|poco|mi 8|mi 9|mi a2|mi a3|note 8|note 9|note 10|note 11|note 12|note 13|note 14)\b/.test(t)) return "Xiaomi";
-      if (/\b(zte|blade)\b/.test(t)) return "ZTE";
-      if (/\btcl\b/.test(t)) return "TCL";
-      if (/\balcatel\b/.test(t)) return "Alcatel";
-      if (/\binfinix\b/.test(t)) return "Infinix";
-      if (/\btecno\b/.test(t)) return "Tecno";
-      if (/\b(lg|k22|k40|k41|k50|k51|k61)\b/.test(t)) return "LG";
-      if (/\bhuawei\b/.test(t)) return "Huawei";
-      if (/\bnokia\b/.test(t)) return "Nokia";
-      if (/\bnubia\b/.test(t)) return "Nubia";
-      if (/\brealme\b/.test(t)) return "Realme";
-      if (/\b(ps4|playstation|joystick)\b/.test(t)) return "PlayStation";
-      return "General";
-    }
-
-    function guessCategory(text) {
-      const t = norm(text);
-      if (/\b(modulo|display|pantalla|oled|incell|tactil)\b/.test(t)) return "Módulos de Pantalla";
-      if (/\b(bateria|pila|mah)\b/.test(t)) return "Baterías";
-      if (/\b(placa de carga|sub placa|conector de carga)\b/.test(t)) return "Placas de Carga";
-      if (/\bflex main\b/.test(t)) return "Flex Main";
-      if (/\b(flex power|volumen|flash|encendido)\b/.test(t)) return "Flex Power, Volumen y Flash";
-      if (/\b(proximidad|speaker|auricular|nfc)\b/.test(t)) return "Flex Proximidad, Speaker y NFC";
-      if (/\b(huella|home)\b/.test(t)) return "Flex Huella Digital y Home";
-      return "Pines de Carga, Audio y Varios";
-    }
-
-    function guessQuality(text) {
-      const t = norm(text);
-      if (/\boled\b/.test(t)) return "OLED";
-      if (/\bincell\b/.test(t)) return "Incell";
-      if (/\boriginal\b/.test(t)) return "Original";
-      if (/\bgold edition\b/.test(t)) return "Gold Edition";
-      if (/\bfoxcom\b/.test(t)) return "Foxcom";
-      return "";
-    }
-
     function addProductItem() {
       const name = document.getElementById("inProdName").value.trim();
-      const brand = document.getElementById("inProdBrand").value.trim() || guessBrand(name);
-      const category = document.getElementById("inProdCat").value || guessCategory(name);
-      const quality = document.getElementById("inProdQual").value.trim() || guessQuality(name);
+      const brand = document.getElementById("inProdBrand").value.trim() || "General";
+      const category = document.getElementById("inProdCat").value;
+      const quality = document.getElementById("inProdQual").value.trim();
       const price = Number(document.getElementById("inProdPrice").value);
-      if (!name || isNaN(price) || price <= 0) {
-        return alert("Completá el nombre y un precio válido.");
-      }
+      if (!name || !(price > 0)) return alert("Completá nombre y precio.");
+
       state.products.unshift({
-        id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         name,
         brand,
         category,
@@ -2378,9 +2461,11 @@
         price,
         stock: "Disponible"
       });
+
       document.getElementById("inProdName").value = "";
+      document.getElementById("inProdQual").value = "";
       document.getElementById("inProdPrice").value = "";
-      buildFilters();
+      rebuildFilters();
       renderCatalog();
       renderAdminProdTable();
       saveToCloud();
@@ -2389,54 +2474,47 @@
     function editProductPrice(id) {
       const p = state.products.find((x) => x.id === id);
       if (!p) return;
-      const val = prompt(`Nuevo precio para "${p.name}":`, p.price);
-      if (val === null) return;
-      const num = Number(String(val).replace(",", "."));
-      if (isNaN(num) || num <= 0) return alert("Precio inválido.");
+      const raw = prompt(`Nuevo precio para "${p.name}":`, p.price);
+      if (raw === null) return;
+      const num = Number(String(raw).replace(",", "."));
+      if (!(num >= 0)) return alert("Precio inválido.");
       p.price = num;
       renderCatalog();
-      renderDock();
       renderAdminProdTable();
+      renderDock();
       saveToCloud();
     }
 
     function deleteProductItem(id) {
-      if (!confirm("¿Eliminar este repuesto del catálogo?")) return;
+      if (!confirm("¿Eliminar este repuesto?")) return;
       state.products = state.products.filter((x) => x.id !== id);
       state.cart = state.cart.filter((c) => c.id !== id);
-      buildFilters();
+      rebuildFilters();
       renderCatalog();
-      renderDock();
       renderAdminProdTable();
+      renderDock();
       saveToCloud();
     }
 
     function bulkAdjustPrices() {
-      const pctRaw = prompt("Aumento o rebaja en % (ej: 10 o -5, dejá en 0 si no usás):", "0");
-      if (pctRaw === null) return;
-      const addRaw = prompt("Suma o resta fija en $ (ej: 1000 o -500, dejá en 0 si no usás):", "0");
-      if (addRaw === null) return;
-      const pct = Number(String(pctRaw).replace(",", ".")) || 0;
-      const add = Number(String(addRaw).replace(",", ".")) || 0;
-      if (pct === 0 && add === 0) return;
-
-      state.products = state.products.map((p) => {
-        const base = (Number(p.price) || 0) * (1 + pct / 100) + add;
-        return { ...p, price: Math.max(0, Math.round(base * 100) / 100) };
-      });
+      const pct = Number(prompt("Porcentaje de ajuste (ej: 10 para +10%, -5 para -5%):", "0")) || 0;
+      const add = Number(prompt("Suma o resta fija en $ (ej: 1000 o -500):", "0")) || 0;
+      if (!pct && !add) return;
+      state.products = state.products.map((p) => ({
+        ...p,
+        price: Math.max(0, Math.round(((Number(p.price) || 0) * (1 + pct / 100) + add) * 100) / 100)
+      }));
       renderCatalog();
-      renderDock();
       renderAdminProdTable();
+      renderDock();
       saveToCloud();
     }
 
     function renderAdminProdTable() {
-      const q = norm(document.getElementById("adminProdSearch").value);
-      const list = state.products
-        .filter((p) => !q || norm(`${p.name} ${p.brand} ${p.category}`).includes(q))
-        .slice(0, 150);
-
-      document.getElementById("adminProdTbody").innerHTML = list
+      const q = norm(document.getElementById("adminProdSearch")?.value || "");
+      const rows = state.products.filter((p) => !q || norm(`${p.name} ${p.brand} ${p.category}`).includes(q));
+      document.getElementById("adminProdTbody").innerHTML = rows
+        .slice(0, 120)
         .map(
           (p) => `
             <tr>
@@ -2454,115 +2532,147 @@
         .join("");
     }
 
-    function parsePriceToken(rawToken) {
-      let s = String(rawToken || "").replace(/\$/g, "").trim();
-      if (!s) return NaN;
-      if (s.includes(",") && s.includes(".")) {
-        if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
-          s = s.replace(/\./g, "").replace(",", ".");
-        } else {
-          s = s.replace(/,/g, "");
-        }
-      } else if (s.includes(",")) {
-        const parts = s.split(",");
-        s = parts[parts.length - 1].length === 2 ? s.replace(",", ".") : s.replace(/,/g, "");
-      } else if (s.includes(".")) {
-        const parts = s.split(".");
-        if (parts.length > 2 || parts[parts.length - 1].length === 3) {
-          s = s.replace(/\./g, "");
-        }
+    function guessBrand(line) {
+      const l = line.toLowerCase();
+      if (l.includes("iphone") || l.includes("apple")) return "iPhone";
+      if (l.includes("samsung") || l.includes("galaxy")) return "Samsung";
+      if (l.includes("moto") || l.includes("motorola")) return "Motorola";
+      if (l.includes("xiaomi") || l.includes("redmi") || l.includes("poco")) return "Xiaomi";
+      if (l.includes("huawei") || l.includes("honor")) return "Huawei";
+      if (l.includes("lg ")) return "LG";
+      if (l.includes("tcl")) return "TCL";
+      if (l.includes("zte")) return "ZTE";
+      if (l.includes("alcatel")) return "Alcatel";
+      if (l.includes("nokia")) return "Nokia";
+      if (l.includes("realme")) return "Realme";
+      if (l.includes("infinix")) return "Infinix";
+      if (l.includes("tecno")) return "Tecno";
+      return "General";
+    }
+
+    function guessCategory(line) {
+      const l = line.toLowerCase();
+      if (l.includes("modulo") || l.includes("módulo") || l.includes("display") || l.includes("tactil")) {
+        return "Módulos de Pantalla";
       }
-      const n = Number(s);
-      return isNaN(n) ? NaN : n;
+      if (l.includes("bateria") || l.includes("batería")) return "Baterías";
+      if (l.includes("placa") || l.includes("centro de carga")) return "Placas de Carga";
+      if (l.includes("huella") || l.includes("home")) return "Flex Huella Digital y Home";
+      if (l.includes("proximidad") || l.includes("speaker") || l.includes("nfc")) {
+        return "Flex Proximidad, Speaker y NFC";
+      }
+      if (l.includes("power") || l.includes("volumen") || l.includes("flash")) {
+        return "Flex Power, Volumen y Flash";
+      }
+      if (l.includes("flex")) return "Flex Main";
+      return "Pines de Carga, Audio y Varios";
+    }
+
+    function guessQuality(line) {
+      const l = line.toLowerCase();
+      if (l.includes("oled")) return "OLED";
+      if (l.includes("incell")) return "Incell";
+      if (l.includes("original") || l.includes("orig")) return "Original";
+      if (l.includes("gold")) return "Gold Edition";
+      if (l.includes("foxcom")) return "Foxcom";
+      return "";
+    }
+
+    function parsePriceToken(tok) {
+      let s = tok.replace(/\$/g, "").trim();
+      if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s)) {
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(s)) {
+        s = s.replace(/,/g, "");
+      } else {
+        s = s.replace(",", ".");
+      }
+      const n = parseFloat(s);
+      return Number.isFinite(n) && n >= 100 && n <= 5000000 ? n : null;
     }
 
     async function scanPdfFile(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
-      try {
-        const buf = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        const lines = [];
+      const pct = Number(document.getElementById("pdfPct").value) || 0;
+      const add = Number(document.getElementById("pdfAdd").value) || 0;
 
-        for (let i = 1; i <= pdf.numPages; i++) {
-          const page = await pdf.getPage(i);
-          const content = await page.getTextContent();
-          const rowMap = new Map();
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const found = [];
 
-          for (const item of content.items) {
-            if (!item.str || !item.str.trim()) continue;
-            const y = Math.round(item.transform[5] / 4) * 4;
-            const x = item.transform[4];
-            if (!rowMap.has(y)) rowMap.set(y, []);
-            rowMap.get(y).push({ x, str: item.str.trim() });
-          }
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        const linesMap = new Map();
 
-          const sortedYs = Array.from(rowMap.keys()).sort((a, b) => b - a);
-          for (const y of sortedYs) {
-            const line = rowMap
-              .get(y)
-              .sort((a, b) => a.x - b.x)
-              .map((t) => t.str)
-              .join(" ")
-              .replace(/\s+/g, " ")
-              .trim();
-            if (line) lines.push(line);
-          }
+        for (const it of content.items) {
+          if (!it.str || !it.str.trim()) continue;
+          const y = Math.round(it.transform[5] / 4) * 4;
+          if (!linesMap.has(y)) linesMap.set(y, []);
+          linesMap.get(y).push({ x: it.transform[4], str: it.str.trim() });
         }
 
-        const pct = Number(document.getElementById("pdfPct").value) || 0;
-        const add = Number(document.getElementById("pdfAdd").value) || 0;
-        const parsed = [];
+        const sortedYs = [...linesMap.keys()].sort((a, b) => b - a);
+        for (const y of sortedYs) {
+          const lineText = linesMap
+            .get(y)
+            .sort((a, b) => a.x - b.x)
+            .map((o) => o.str)
+            .join(" ")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (lineText.length < 4) continue;
 
-        for (const line of lines) {
-          const match = line.match(/(.+?)\s+\$?\s*(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/);
-          if (!match) continue;
-          const rawName = match[1].replace(/[-–—·.]+$/g, "").trim();
-          const basePrice = parsePriceToken(match[2]);
-          if (!rawName || rawName.length < 3 || isNaN(basePrice) || basePrice <= 0) continue;
+          const matches = [...lineText.matchAll(/(?:\$\s*)?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?/g)];
+          let chosenPrice = null;
+          let priceStr = "";
+          for (let i = matches.length - 1; i >= 0; i--) {
+            const p = parsePriceToken(matches[i][0]);
+            if (p !== null) {
+              chosenPrice = p;
+              priceStr = matches[i][0];
+              break;
+            }
+          }
+          if (chosenPrice === null) continue;
 
-          const finalPrice = Math.max(0, Math.round((basePrice * (1 + pct / 100) + add) * 100) / 100);
-          parsed.push({
-            id: `pdf-${Date.now()}-${parsed.length}-${Math.random().toString(36).slice(2, 5)}`,
-            name: rawName,
-            brand: guessBrand(rawName),
-            category: guessCategory(rawName),
-            quality: guessQuality(rawName),
+          const cleanName = lineText
+            .replace(priceStr, "")
+            .replace(/^\s*[-–|•]+\s*|\s*[-–|•]+\s*$/g, "")
+            .trim();
+          if (cleanName.length < 3) continue;
+
+          const finalPrice = Math.max(0, Math.round((chosenPrice * (1 + pct / 100) + add) * 100) / 100);
+          found.push({
+            id: "pdf-" + Date.now() + "-" + found.length,
+            name: cleanName,
+            brand: guessBrand(cleanName),
+            category: guessCategory(cleanName),
+            quality: guessQuality(cleanName),
             price: finalPrice,
             stock: "Disponible"
           });
         }
-
-        state.pdfDraft = parsed;
-        const wrap = document.getElementById("pdfScanResult");
-        const countEl = document.getElementById("pdfScanCount");
-        const tbody = document.getElementById("pdfScanTbody");
-
-        if (!parsed.length) {
-          wrap.style.display = "block";
-          countEl.textContent = "No se detectaron líneas con nombre y precio en este PDF.";
-          tbody.innerHTML = "";
-          return;
-        }
-
-        wrap.style.display = "block";
-        countEl.textContent = `Se detectaron ${parsed.length} repuestos listos para importar:`;
-        tbody.innerHTML = parsed
-          .slice(0, 120)
-          .map(
-            (p) => `
-              <tr>
-                <td>${esc(p.name)}</td>
-                <td>${esc(p.brand)}</td>
-                <td>${esc(p.category)}</td>
-                <td><strong>${money(p.price)}</strong></td>
-              </tr>
-            `
-          )
-          .join("");
-      } catch (err) {
-        alert("No se pudo leer el PDF: " + (err?.message || err));
       }
+
+      state.pdfDraft = found;
+      document.getElementById("pdfScanResult").style.display = "block";
+      document.getElementById("pdfScanCount").textContent =
+        `Se detectaron ${found.length} repuestos en "${file.name}":`;
+      document.getElementById("pdfScanTbody").innerHTML = found
+        .slice(0, 100)
+        .map(
+          (r) => `
+            <tr>
+              <td>${esc(r.name)}</td>
+              <td>${esc(r.brand)}</td>
+              <td>${esc(r.category)}</td>
+              <td><strong>${money(r.price)}</strong></td>
+            </tr>
+          `
+        )
+        .join("");
     }
 
     function confirmPdfImport() {
@@ -2571,7 +2681,7 @@
       state.pdfDraft = [];
       document.getElementById("pdfScanResult").style.display = "none";
       document.getElementById("pdfUpload").value = "";
-      buildFilters();
+      rebuildFilters();
       renderCatalog();
       renderAdminProdTable();
       saveToCloud();
@@ -2579,126 +2689,91 @@
     }
 
     function downloadCatalogPdf() {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        return alert("No se pudo cargar el generador de PDF.");
-      }
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: "pt", format: "a4" });
-      const pageW = doc.internal.pageSize.getWidth();
-      const pageH = doc.internal.pageSize.getHeight();
       let y = 44;
 
-      doc.setFillColor(7, 23, 44);
-      doc.rect(0, 0, pageW, 68, "F");
-      doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(18);
-      doc.text("ONTECH — Catálogo de Repuestos", 32, 34);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.text(`Actualizado: ${new Date().toLocaleDateString("es-AR")} · Total: ${state.products.length} ítems`, 32, 52);
+      doc.setFontSize(16);
+      doc.text("ONTECH — Catálogo de Repuestos", 40, y);
+      y += 24;
 
-      y = 92;
-      doc.setTextColor(17, 24, 39);
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "normal");
 
       for (const p of state.products) {
-        if (y > pageH - 42) {
+        if (y > 790) {
           doc.addPage();
           y = 44;
         }
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.5);
-        const title = `${p.name} [${p.brand}]`;
-        doc.text(title.slice(0, 78), 32, y);
-
-        doc.setFont("helvetica", "bold");
-        doc.text(money(unitFinal(p)), pageW - 32, y, { align: "right" });
-
-        y += 12;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8);
-        doc.setTextColor(91, 103, 120);
-        doc.text(`${p.category}${p.quality ? " · " + p.quality : ""}`, 32, y);
-        doc.setTextColor(17, 24, 39);
-        y += 16;
+        const line = `${p.name} [${p.brand} · ${p.category}] — ${money(unitFinal(p))}`;
+        const wrapped = doc.splitTextToSize(line, 515);
+        doc.text(wrapped, 40, y);
+        y += wrapped.length * 13 + 3;
       }
 
-      doc.save("ONTECH-Catalogo.pdf");
+      doc.save("Catalogo-ONTECH.pdf");
     }
 
-    function setCloudStatus(text, color = "#156d39") {
-      const el = document.getElementById("cloudStatusLabel");
-      if (el) {
-        el.textContent = text;
-        el.style.color = color;
-      }
-    }
-
-    async function saveToCloud() {
+    function saveToCloud() {
+      const lbl = document.getElementById("cloudStatusLabel");
+      if (lbl) lbl.textContent = "Guardando...";
       isSavingToCloud = true;
-      setCloudStatus("Guardando...", "#0c4a8a");
-      try {
-        await cloudRef.set({
+
+      cloudRef
+        .set({
           settings: state.settings,
           accounts: state.accounts,
           products: state.products,
           updatedAt: Date.now()
-        });
-        setCloudStatus("Sincronizado con Firebase", "#156d39");
-      } catch (err) {
-        setCloudStatus("Error al guardar: " + (err?.message || err), "#b91c1c");
-        alert("No se pudo guardar en Firebase: " + (err?.message || err));
-      } finally {
-        setTimeout(() => {
+        })
+        .then(() => {
           isSavingToCloud = false;
-        }, 400);
-      }
+          if (lbl) lbl.textContent = "Sincronizado";
+        })
+        .catch(() => {
+          isSavingToCloud = false;
+          if (lbl) lbl.textContent = "Sin permiso o sin conexión";
+        });
     }
 
-    function initRealtimeSync() {
-      setCloudStatus("Conectando...", "#0c4a8a");
+    function initCloud() {
+      const lbl = document.getElementById("cloudStatusLabel");
+
       cloudRef.on(
         "value",
         (snap) => {
-          const data = snap.val();
-          if (!data) {
-            setCloudStatus("Base vacía — subiendo catálogo inicial...", "#0c4a8a");
-            saveToCloud();
-            return;
-          }
           if (isSavingToCloud) return;
-
-          if (data.settings) {
-            state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
-          }
-          if (Array.isArray(data.accounts) && data.accounts.length) {
-            state.accounts = data.accounts;
-          }
-          if (Array.isArray(data.products) && data.products.length) {
-            state.products = data.products;
-          }
-
-          paintSettings();
-          buildFilters();
-          renderCatalog();
-          renderDock();
-          if (document.getElementById("adminPanel").style.display === "block") {
+          const val = snap.val();
+          if (val) {
+            if (val.settings) state.settings = { ...DEFAULT_SETTINGS, ...val.settings };
+            if (Array.isArray(val.accounts) && val.accounts.length) state.accounts = val.accounts;
+            if (Array.isArray(val.products) && val.products.length) state.products = val.products;
+            paintSettings();
+            rebuildFilters();
+            renderCatalog();
+            renderDock();
             renderKeysTable();
             renderAdminProdTable();
+            if (lbl) lbl.textContent = "Sincronizado en tiempo real";
+          } else {
+            if (lbl) lbl.textContent = "Base vacía · Guardando catálogo inicial...";
+            saveToCloud();
           }
-          setCloudStatus("Conectado y sincronizado", "#156d39");
         },
-        (err) => {
-          setCloudStatus("Error de conexión: " + (err?.message || err), "#b91c1c");
+        () => {
+          if (lbl) lbl.textContent = "Modo local (revisá reglas en Firebase)";
         }
       );
     }
 
     paintSettings();
-    buildFilters();
+    rebuildFilters();
     renderCatalog();
     renderDock();
-    initRealtimeSync();
+    renderKeysTable();
+    renderAdminProdTable();
+    initCloud();
   </script>
 </body>
 </html>
