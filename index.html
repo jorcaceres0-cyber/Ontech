@@ -29,6 +29,7 @@
       --ok-bg: #ecfdf5;
       --err: #dc2626;
       --err-bg: #fef2f2;
+      --logo-size: 38px;
       --radius: 16px;
       --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -45,11 +46,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Animaciones fluidas de desvanecimiento al hacer scroll */
+    /* Animaciones suaves de aparición */
     .fade-item {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
       will-change: opacity, transform;
     }
     .fade-item.visible {
@@ -61,7 +62,6 @@
       from { transform: scale(1.06); }
       to { transform: scale(1); }
     }
-
     @keyframes upSoft {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -73,12 +73,12 @@
       padding: 0 20px;
     }
 
-    /* NAV superior limpio */
+    /* NAV superior */
     .nav-top {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
       transition: box-shadow 0.3s var(--ease);
@@ -103,9 +103,9 @@
       user-select: none;
     }
     .logo-img {
-      height: 38px;
+      height: var(--logo-size);
       width: auto;
-      max-width: 140px;
+      max-width: 160px;
       object-fit: contain;
       border-radius: 8px;
       display: none;
@@ -120,6 +120,8 @@
       font-size: 0.8rem;
       color: var(--muted);
       font-weight: 600;
+      display: block;
+      margin-top: -4px;
     }
     .nav-actions {
       display: flex;
@@ -150,10 +152,10 @@
       border-color: #a7f3d0;
     }
 
-    /* HERO con foto de fondo a pantalla completa */
+    /* HERO con foto de fondo */
     .hero-full {
       position: relative;
-      min-height: 52vh;
+      min-height: 50vh;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -178,9 +180,9 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 64px 0;
+      padding: 60px 0;
       max-width: 760px;
-      animation: upSoft 0.85s var(--ease) both;
+      animation: upSoft 0.8s var(--ease) both;
     }
     .hero-eyebrow {
       display: inline-block;
@@ -192,21 +194,21 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       backdrop-filter: blur(6px);
     }
     .hero-content h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.08;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero-content p {
       font-size: 1.02rem;
       color: rgba(255, 255, 255, 0.88);
       max-width: 620px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .hero-btns {
       display: flex;
@@ -248,7 +250,7 @@
       transform: translateY(-2px);
     }
     .hero-status-pill {
-      margin-top: 22px;
+      margin-top: 20px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -380,7 +382,7 @@
     }
     .pill-cat { background: #e8f1fb; color: var(--brand); }
     .pill-brand { background: var(--surface-alt); color: #334155; }
-    .pill-qual { background: #e0f2fe; color: #0369a1; }
+    .pill-qual { background: #e0f2fe; color: var(--accent); }
     .item-title {
       font-size: 0.96rem;
       font-weight: 700;
@@ -420,8 +422,8 @@
     .btn-add:hover { background: var(--brand-2); }
     .btn-add:active { transform: scale(0.96); }
 
-    /* Galería con fade */
-    .section-space { margin-top: 48px; }
+    /* Redes Sociales */
+    .section-space { margin-top: 52px; }
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -439,37 +441,50 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
-    .gallery-grid {
+    .social-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
     }
-    .gallery-card {
+    .social-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-    .gallery-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.6s var(--ease);
-    }
-    .gallery-card:hover img { transform: scale(1.05); }
-    .gallery-cap {
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      padding: 18px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+    }
+    .social-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--brand-2);
+    }
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .social-card strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+    .social-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
-    /* PANEL ADMIN (100% OCULTO HASTA 5 CLICS EN DERECHOS RESERVADOS O /2009 + PIN) */
+    /* PANEL ADMIN (OCULTO HASTA 5 CLICS EN DERECHOS RESERVADOS O /2009 + PIN) */
     #adminBox {
       display: none;
       background: var(--surface);
@@ -527,6 +542,11 @@
       color: var(--ink);
       background: #ffffff;
     }
+    .fld input[type="color"] {
+      padding: 3px;
+      height: 40px;
+      cursor: pointer;
+    }
     .btn-p {
       background: var(--brand);
       color: #ffffff;
@@ -574,7 +594,7 @@
       margin-bottom: 14px;
     }
 
-    /* Footer con disparador oculto */
+    /* Footer */
     footer {
       margin-top: 56px;
       border-top: 1px solid var(--line);
@@ -707,20 +727,20 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR LIMPIA -->
+  <!-- BARRA SUPERIOR -->
   <header class="nav-top" id="navTop">
     <div class="container nav-inner">
       <a href="#" class="logo-wrap">
-        <img id="navLogo" class="logo-img" alt="Logo ONTECH" />
+        <img id="navLogo" class="logo-img" alt="Logo" />
         <div id="navBrandText">
-          <span class="logo-title">ONTECH</span>
-          <span class="logo-sub" style="display:block; margin-top:-4px;">Repuestos y módulos</span>
+          <span class="logo-title" id="brandNameText">ONTECH</span>
+          <span class="logo-sub" id="brandSubText">Repuestos y módulos</span>
         </div>
       </a>
 
       <div class="nav-actions">
         <a href="#catalogo" class="btn-ghost">Catálogo</a>
-        <a href="#galeria" class="btn-ghost">Galería</a>
+        <a href="#redes" class="btn-ghost">Redes</a>
         <button type="button" class="btn-ghost" onclick="downloadPdf()">⬇ PDF</button>
         <button type="button" class="btn-ghost" id="btnAccount" onclick="openModal('accModal')">🔑 Ya tengo cuenta</button>
       </div>
@@ -733,13 +753,14 @@
     <div class="hero-overlay"></div>
     <div class="container">
       <div class="hero-content">
-        <span class="hero-eyebrow">Repuestos & Servicio Técnico</span>
-        <h1>Catálogo de repuestos para celulares</h1>
+        <span class="hero-eyebrow" id="heroEyebrowText">Repuestos & Servicio Técnico</span>
+        <h1 id="heroTitleText">Catálogo de repuestos para celulares</h1>
         <p id="promoText">
           Comprando $60.000 o más en tu primera compra, activás tu cuenta con clave personal y obtenés descuentos en cualquier producto a partir de tu segunda compra (hasta $2.000 de descuento).
         </p>
         <div class="hero-btns">
           <a href="#catalogo" class="btn-hero-main">Explorar catálogo</a>
+          <a href="#redes" class="btn-hero-sec">Seguir redes</a>
           <button type="button" class="btn-hero-sec" onclick="downloadPdf()">Descargar lista PDF</button>
         </div>
         <div class="hero-status-pill" id="accBadge">Estado: sin clave activa</div>
@@ -748,11 +769,11 @@
   </section>
 
   <main class="container">
-    <!-- PANEL ADMIN OCULTO (5 CLICS EN DERECHOS RESERVADOS O /2009 + PIN 2009) -->
+    <!-- PANEL ADMIN OCULTO (5 CLICS EN DERECHOS RESERVADOS O /2009 + PIN) -->
     <section id="adminBox">
       <div class="admin-top">
         <div>
-          <h2 style="font-size: 1.15rem; font-weight: 800;">Panel ONTECH</h2>
+          <h2 style="font-size: 1.15rem; font-weight: 800;">Panel Administrador</h2>
           <p style="font-size: 0.82rem; color: var(--muted);" id="adminCloudMsg">Sincronización en la nube activa</p>
         </div>
         <div style="display: flex; gap: 8px;">
@@ -763,9 +784,11 @@
 
       <div class="admin-tabs">
         <button type="button" class="atab active" data-t="tabProds" onclick="switchTab('tabProds')">Productos</button>
+        <button type="button" class="atab" data-t="tabCats" onclick="switchTab('tabCats')">Categorías</button>
         <button type="button" class="atab" data-t="tabSales" onclick="switchTab('tabSales')">Ventas del día</button>
         <button type="button" class="atab" data-t="tabPdf" onclick="switchTab('tabPdf')">Cargar PDF</button>
-        <button type="button" class="atab" data-t="tabMedia" onclick="switchTab('tabMedia')">Logo y Fotos</button>
+        <button type="button" class="atab" data-t="tabSocial" onclick="switchTab('tabSocial')">Redes Sociales</button>
+        <button type="button" class="atab" data-t="tabDesign" onclick="switchTab('tabDesign')">Diseño, Colores y Logo</button>
         <button type="button" class="atab" data-t="tabKeys" onclick="switchTab('tabKeys')">Claves</button>
         <button type="button" class="atab" data-t="tabSet" onclick="switchTab('tabSet')">Ajustes y WhatsApp</button>
       </div>
@@ -783,16 +806,7 @@
           </div>
           <div class="fld">
             <label for="pCat">Categoría</label>
-            <select id="pCat">
-              <option value="Módulos de Pantalla">Módulos de Pantalla</option>
-              <option value="Baterías">Baterías</option>
-              <option value="Placas de Carga">Placas de Carga</option>
-              <option value="Flex Main">Flex Main</option>
-              <option value="Flex Power, Volumen y Flash">Flex Power, Volumen y Flash</option>
-              <option value="Flex Proximidad, Speaker y NFC">Flex Proximidad, Speaker y NFC</option>
-              <option value="Flex Huella Digital y Home">Flex Huella Digital y Home</option>
-              <option value="Pines de Carga, Audio y Varios">Pines de Carga, Audio y Varios</option>
-            </select>
+            <select id="pCat"></select>
           </div>
           <div class="fld">
             <label for="pQual">Calidad</label>
@@ -816,6 +830,25 @@
               <tr><th>Producto</th><th>Marca</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr>
             </thead>
             <tbody id="admProdRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: CATEGORÍAS -->
+      <div id="tabCats" class="tpane" style="display: none;">
+        <div class="card-box">
+          <h3 style="font-size: 0.96rem; margin-bottom: 8px;">Agregar nueva categoría</h3>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="text" id="newCatName" placeholder="Ej: Tapas traseras, Cámaras, Flex..." style="flex:1; padding:9px 11px; border-radius:9px; border:1px solid var(--line);" />
+            <button type="button" class="btn-p" onclick="addCategory()">Agregar categoría</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Categoría</th><th>Productos</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="catRows"></tbody>
           </table>
         </div>
       </div>
@@ -880,12 +913,79 @@
         </div>
       </div>
 
-      <!-- TAB: LOGO Y FOTOS -->
-      <div id="tabMedia" class="tpane" style="display: none;">
+      <!-- TAB: REDES SOCIALES -->
+      <div id="tabSocial" class="tpane" style="display: none;">
+        <div class="card-box">
+          <h3 style="font-size: 0.96rem; margin-bottom: 10px;">Agregar o editar red social</h3>
+          <div class="fgrid">
+            <div class="fld">
+              <label for="socName">Nombre (Ej: Instagram)</label>
+              <input type="text" id="socName" placeholder="Instagram, TikTok, Facebook..." />
+            </div>
+            <div class="fld">
+              <label for="socUser">Usuario / Descripción</label>
+              <input type="text" id="socUser" placeholder="@ontech.tuc" />
+            </div>
+            <div class="fld">
+              <label for="socUrl">Link completo</label>
+              <input type="url" id="socUrl" placeholder="https://instagram.com/..." />
+            </div>
+            <div class="fld">
+              <label for="socIcon">Ícono (emoji)</label>
+              <input type="text" id="socIcon" placeholder="📸" />
+            </div>
+          </div>
+          <button type="button" class="btn-p" onclick="addSocial()">Agregar red</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Red</th><th>Usuario</th><th>Link</th><th>Acción</th></tr>
+            </thead>
+            <tbody id="socialAdmRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: DISEÑO, COLORES Y LOGO -->
+      <div id="tabDesign" class="tpane" style="display: none;">
+        <div class="card-box">
+          <h3 style="font-size: 0.96rem; margin-bottom: 10px;">Colores de la web</h3>
+          <div class="fgrid">
+            <div class="fld"><label for="colBrand">Color principal</label><input type="color" id="colBrand" /></div>
+            <div class="fld"><label for="colBrand2">Color secundario</label><input type="color" id="colBrand2" /></div>
+            <div class="fld"><label for="colAccent">Color acento</label><input type="color" id="colAccent" /></div>
+            <div class="fld"><label for="colBg">Fondo general</label><input type="color" id="colBg" /></div>
+            <div class="fld"><label for="colInk">Color texto</label><input type="color" id="colInk" /></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-p" onclick="saveTheme()">Aplicar y guardar colores</button>
+            <button type="button" class="btn-s" onclick="resetTheme()">Colores originales</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3 style="font-size: 0.96rem; margin-bottom: 10px;">Textos editables</h3>
+          <div class="fgrid">
+            <div class="fld"><label for="txtBrand">Nombre de marca</label><input type="text" id="txtBrand" /></div>
+            <div class="fld"><label for="txtSub">Subtítulo logo</label><input type="text" id="txtSub" /></div>
+            <div class="fld"><label for="txtEyebrow">Etiqueta Hero</label><input type="text" id="txtEyebrow" /></div>
+            <div class="fld"><label for="txtHeroTitle">Título principal Hero</label><input type="text" id="txtHeroTitle" /></div>
+            <div class="fld"><label for="txtSocialTitle">Título sección Redes</label><input type="text" id="txtSocialTitle" /></div>
+            <div class="fld"><label for="txtSocialSub">Subtítulo sección Redes</label><input type="text" id="txtSocialSub" /></div>
+            <div class="fld"><label for="txtFooter">Texto derechos reservados</label><input type="text" id="txtFooter" /></div>
+          </div>
+          <button type="button" class="btn-p" onclick="saveTexts()">Guardar textos</button>
+        </div>
+
         <div class="fgrid">
           <div class="card-box">
-            <h3 style="font-size: 0.96rem; margin-bottom: 8px;">Logo del negocio</h3>
+            <h3 style="font-size: 0.96rem; margin-bottom: 8px;">Logo del negocio (al costado)</h3>
             <input type="file" id="logoInput" accept="image/*" style="width:100%; margin-bottom:10px;" />
+            <div class="fld" style="margin-bottom:10px;">
+              <label for="logoSizeRange">Tamaño del logo (px)</label>
+              <input type="range" id="logoSizeRange" min="24" max="80" value="38" oninput="previewLogoSize(this.value)" />
+            </div>
             <div style="display:flex; gap:8px;">
               <button type="button" class="btn-p" onclick="uploadLogo()">Guardar Logo</button>
               <button type="button" class="btn-d" onclick="removeLogo()">Quitar</button>
@@ -901,23 +1001,6 @@
             </div>
           </div>
         </div>
-
-        <div class="card-box">
-          <h3 style="font-size: 0.96rem; margin-bottom: 8px;">Agregar foto a la galería</h3>
-          <div class="fgrid">
-            <div class="fld">
-              <label for="photoTitle">Título corto</label>
-              <input type="text" id="photoTitle" placeholder="Ej: Cambio de módulo OLED" />
-            </div>
-            <div class="fld">
-              <label for="photoInput">Imagen</label>
-              <input type="file" id="photoInput" accept="image/*" />
-            </div>
-          </div>
-          <button type="button" class="btn-p" onclick="uploadGalleryPhoto()">Subir foto</button>
-        </div>
-
-        <div id="adminGalleryGrid" class="gallery-grid"></div>
       </div>
 
       <!-- TAB: CLAVES -->
@@ -997,27 +1080,27 @@
       <span>Catálogo completo disponible</span>
     </div>
 
-    <!-- GRILLA COMPLETA DE PRODUCTOS -->
+    <!-- GRILLA DE PRODUCTOS -->
     <section class="grid" id="prodGrid"></section>
 
-    <!-- GALERÍA CON ANIMACIÓN DE DESVANECIMIENTO -->
-    <section id="galeria" class="section-space">
+    <!-- SECCIÓN DE REDES SOCIALES -->
+    <section id="redes" class="section-space">
       <div class="section-head fade-item">
         <div>
-          <h2>Galería</h2>
-          <p>Trabajos realizados y novedades del taller.</p>
+          <h2 id="socialTitleText">Seguinos en redes</h2>
+          <p id="socialSubText">Reparaciones, novedades y contacto directo.</p>
         </div>
       </div>
-      <div id="publicGalleryGrid" class="gallery-grid"></div>
+      <div id="publicSocialGrid" class="social-grid"></div>
     </section>
   </main>
 
-  <!-- FOOTER CON DISPARADOR OCULTO (5 CLICS EN DERECHOS RESERVADOS) -->
+  <!-- FOOTER CON DISPARADOR OCULTO (5 CLICS) -->
   <footer>
     <div class="footer-inner">
       <div style="display:flex; align-items:center; gap:10px;">
-        <img id="footerLogo" alt="Logo ONTECH" style="height:26px; display:none; border-radius:4px;" />
-        <strong style="color:var(--ink);">ONTECH</strong>
+        <img id="footerLogo" alt="Logo" style="height:26px; display:none; border-radius:4px;" />
+        <strong style="color:var(--ink);" id="footerBrandText">ONTECH</strong>
       </div>
       <div id="secretTrigger" onclick="handleSecretClick()">© 2026 ONTECH. Todos los derechos reservados.</div>
     </div>
@@ -1108,6 +1191,25 @@
     const DEFAULT_HERO_BG =
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1800&q=80";
 
+    const DEFAULT_THEME = {
+      brand: "#0b2e59",
+      brand2: "#165296",
+      accent: "#0ea5e9",
+      bg: "#f6f8fb",
+      ink: "#0f172a",
+      logoSize: 38
+    };
+
+    const DEFAULT_TEXTS = {
+      brandName: "ONTECH",
+      brandSub: "Repuestos y módulos",
+      eyebrow: "Repuestos & Servicio Técnico",
+      heroTitle: "Catálogo de repuestos para celulares",
+      socialTitle: "Seguinos en redes",
+      socialSub: "Reparaciones, novedades y contacto directo.",
+      footer: "© 2026 ONTECH. Todos los derechos reservados."
+    };
+
     const INIT_SETTINGS = {
       whatsapp: "5493815677493",
       pin: "2009",
@@ -1117,6 +1219,24 @@
       promoText:
         "Comprando $60.000 o más en tu primera compra, activás tu cuenta con clave personal y obtenés descuentos en cualquier producto a partir de tu segunda compra (hasta $2.000 de descuento)."
     };
+
+    const INIT_CATEGORIES = [
+      "Módulos de Pantalla",
+      "Baterías",
+      "Placas de Carga",
+      "Flex Main",
+      "Flex Power, Volumen y Flash",
+      "Flex Proximidad, Speaker y NFC",
+      "Flex Huella Digital y Home",
+      "Pines de Carga, Audio y Varios"
+    ];
+
+    const INIT_SOCIALS = [
+      { id: "soc-wa", name: "WhatsApp", user: "Consultas y pedidos", url: "https://wa.me/5493815677493", icon: "💬" },
+      { id: "soc-ig", name: "Instagram", user: "Seguinos en IG", url: "https://instagram.com/", icon: "📸" },
+      { id: "soc-tt", name: "TikTok", user: "Videos y reparaciones", url: "https://tiktok.com/", icon: "🎵" },
+      { id: "soc-fb", name: "Facebook", user: "Página oficial", url: "https://facebook.com/", icon: "👍" }
+    ];
 
     const INIT_KEYS = [
       { key: "3395", holder: "Cliente #3395" },
@@ -1395,586 +1515,10 @@
       { id: "m-nr-7", name: "Módulo Incell Realme Note 60", brand: "Realme", category: "Módulos de Pantalla", quality: "Incell", price: 30863.68 },
       { id: "m-nr-8", name: "Módulo Noblex N62", brand: "Noblex", category: "Módulos de Pantalla", quality: "", price: 36908.58 },
       { id: "m-nr-9", name: "Módulos Varios a Liquidar", brand: "Varios", category: "Módulos de Pantalla", quality: "Liquidación", price: 4893.38 },
-      { id: "b-ip-1", name: "Bateria iPhone 6G Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 18014.82 },
-      { id: "b-ip-2", name: "Bateria iPhone 6G Plus", brand: "iPhone", category: "Baterías", quality: "", price: 19040.05 },
-      { id: "b-ip-3", name: "Bateria iPhone 6S Original Foxcom", brand: "iPhone", category: "Baterías", quality: "Original", price: 13938.24 },
-      { id: "b-ip-4", name: "Bateria iPhone 6S Plus Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 12444.85 },
-      { id: "b-ip-5", name: "Bateria iPhone 7G Original Foxcom", brand: "iPhone", category: "Baterías", quality: "Original", price: 14598.66 },
-      { id: "b-ip-6", name: "Bateria iPhone 7 Plus Foxcom Original", brand: "iPhone", category: "Baterías", quality: "Original", price: 15080.90 },
-      { id: "b-ip-7", name: "Bateria iPhone 8G Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 14617.04 },
-      { id: "b-ip-8", name: "Bateria iPhone 8G Plus Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 14686.34 },
-      { id: "b-ip-9", name: "Bateria iPhone X Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 24885.74 },
-      { id: "b-ip-10", name: "Bateria iPhone XR Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 24710.38 },
-      { id: "b-ip-11", name: "Bateria iPhone XS Original Foxcom", brand: "iPhone", category: "Baterías", quality: "Original", price: 26604.26 },
-      { id: "b-ip-12", name: "Bateria iPhone XS Max Original Foxcom", brand: "iPhone", category: "Baterías", quality: "Original", price: 29129.43 },
-      { id: "b-ip-13", name: "Bateria iPhone 11 Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 25273.79 },
-      { id: "b-ip-14", name: "Bateria Programada 100% iPhone 11 Pro", brand: "iPhone", category: "Baterías", quality: "Programada", price: 59882.47 },
-      { id: "b-ip-15", name: "Bateria Programada 100% iPhone 11 Pro Max", brand: "iPhone", category: "Baterías", quality: "Programada", price: 49427.21 },
-      { id: "b-ip-16", name: "Bateria iPhone 12 / 12 Pro Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 28392.92 },
-      { id: "b-ip-17", name: "Bateria de Diagnostico iPhone 12 / 12 Pro", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 46814.47 },
-      { id: "b-ip-18", name: "Bateria de Diagnostico iPhone 12 Mini", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 61440.79 },
-      { id: "b-ip-19", name: "Bateria iPhone 12 Pro Max Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 33934.28 },
-      { id: "b-ip-20", name: "Bateria Programada 100% iPhone 12 Pro Max", brand: "iPhone", category: "Baterías", quality: "Programada", price: 54656.31 },
-      { id: "b-ip-21", name: "Bateria de Diagnostico iPhone 12 Pro Max", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 62496.34 },
-      { id: "b-ip-22", name: "Bateria iPhone 13 Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 35410.69 },
-      { id: "b-ip-23", name: "Bateria de Diagnostico iPhone 13", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 65821.38 },
-      { id: "b-ip-24", name: "Bateria de Diagnostico iPhone 13 Mini", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 54654.73 },
-      { id: "b-ip-25", name: "Bateria iPhone 13 Pro Foxcom", brand: "iPhone", category: "Baterías", quality: "Foxcom", price: 37438.07 },
-      { id: "b-ip-26", name: "Bateria de Diagnostico iPhone 13 Pro", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 71776.80 },
-      { id: "b-ip-27", name: "Bateria de Diagnostico iPhone 13 Pro Max", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 66414.20 },
-      { id: "b-ip-28", name: "Bateria de Diagnostico iPhone 14", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 58573.95 },
-      { id: "b-ip-29", name: "Bateria de Diagnostico iPhone 14 Plus", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 57269.73 },
-      { id: "b-ip-30", name: "Bateria de Diagnostico iPhone 14 Pro", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 68468.74 },
-      { id: "b-ip-31", name: "Bateria de Diagnostico iPhone 14 Pro Max", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 67722.95 },
-      { id: "b-ip-32", name: "Bateria Programada 100% iPhone 15", brand: "iPhone", category: "Baterías", quality: "Programada", price: 59882.47 },
-      { id: "b-ip-33", name: "Bateria de Diagnostico iPhone 15", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 49427.21 },
-      { id: "b-ip-34", name: "Bateria de Diagnostico iPhone 15 Plus", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 54654.05 },
-      { id: "b-ip-35", name: "Bateria Programada 100% iPhone 15 Pro", brand: "iPhone", category: "Baterías", quality: "Programada", price: 67721.37 },
-      { id: "b-ip-36", name: "Bateria de Diagnostico iPhone 15 Pro", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 57267.47 },
-      { id: "b-ip-37", name: "Bateria Programada 100% iPhone 15 Pro Max", brand: "iPhone", category: "Baterías", quality: "Programada", price: 72948.20 },
-      { id: "b-ip-38", name: "Bateria de Diagnostico iPhone 15 Pro Max", brand: "iPhone", category: "Baterías", quality: "Diagnóstico", price: 67053.73 },
-      { id: "b-lg-1", name: "Bateria Gold Edition LG K10 2017 / K20 Plus BL-46G1F", brand: "LG", category: "Baterías", quality: "Gold Edition", price: 18066.19 },
-      { id: "b-lg-2", name: "Bateria LG K4 2017 K8 2017 45F1F LG K9", brand: "LG", category: "Baterías", quality: "", price: 10136.90 },
-      { id: "b-lg-3", name: "Bateria LG K22 / K22 Plus BL-M03", brand: "LG", category: "Baterías", quality: "", price: 10136.90 },
-      { id: "b-lg-4", name: "Bateria LG K40S / K50 / K12 T44", brand: "LG", category: "Baterías", quality: "", price: 13502.66 },
-      { id: "b-lg-5", name: "Bateria LG K41S / K41 / K51 / K51S / K61 BL-T49", brand: "LG", category: "Baterías", quality: "", price: 11341.79 },
-      { id: "b-lg-6", name: "Bateria LG K42 / K52 / K62 / K62 Plus BL-T51", brand: "LG", category: "Baterías", quality: "", price: 18938.23 },
-      { id: "b-mot-1", name: "Bateria Moto C HC40 / Moto E4 G4 Play", brand: "Motorola", category: "Baterías", quality: "", price: 12701.10 },
-      { id: "b-mot-2", name: "Bateria Moto E5 Play Go JE30", brand: "Motorola", category: "Baterías", quality: "", price: 11266.84 },
-      { id: "b-mot-3", name: "Bateria Lenovo Moto G6 Play / E5 BL270", brand: "Motorola", category: "Baterías", quality: "", price: 12275.15 },
-      { id: "b-mot-4", name: "Bateria Moto E6S / E6i / E6 Play KS40 (Conector Izquierdo) USA", brand: "Motorola", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-mot-5", name: "Bateria Moto E13 / G13 / G22 / E32 / E32S / G23 NH50", brand: "Motorola", category: "Baterías", quality: "", price: 24640.24 },
-      { id: "b-mot-6", name: "Bateria Moto E14 / G04 / G04S / G24 / G34 QF50", brand: "Motorola", category: "Baterías", quality: "", price: 24640.24 },
-      { id: "b-mot-7", name: "Bateria Moto E15 / G05 / G15 RL52", brand: "Motorola", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-mot-8", name: "Bateria Moto E20 NT40", brand: "Motorola", category: "Baterías", quality: "", price: 14861.70 },
-      { id: "b-mot-9", name: "Bateria Moto E22 NH40", brand: "Motorola", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-mot-10", name: "Bateria Moto Edge 20 Lite NT50", brand: "Motorola", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-mot-11", name: "Bateria Moto Edge 20 Pro MT45", brand: "Motorola", category: "Baterías", quality: "", price: 20857.00 },
-      { id: "b-mot-12", name: "Bateria Moto Edge 30 ND40", brand: "Motorola", category: "Baterías", quality: "", price: 14949.38 },
-      { id: "b-mot-13", name: "Bateria Moto Edge 30 Fusion NP44 Gold Edition GE-944", brand: "Motorola", category: "Baterías", quality: "Gold Edition", price: 36047.86 },
-      { id: "b-mot-14", name: "Bateria Moto G5 S / G5 S Plus / Moto G6 HG30", brand: "Motorola", category: "Baterías", quality: "", price: 10916.11 },
-      { id: "b-mot-15", name: "Bateria Moto G6 Plus JT40", brand: "Motorola", category: "Baterías", quality: "", price: 11266.84 },
-      { id: "b-mot-16", name: "Bateria Moto G7 JG30 Original", brand: "Motorola", category: "Baterías", quality: "Original", price: 10784.60 },
-      { id: "b-mot-17", name: "Bateria Moto G7 Play / Moto One JE40", brand: "Motorola", category: "Baterías", quality: "", price: 21934.95 },
-      { id: "b-mot-18", name: "Bateria Moto G7 Plus JG40", brand: "Motorola", category: "Baterías", quality: "", price: 10433.88 },
-      { id: "b-mot-19", name: "Bateria Moto G8 / G8 Play / One Macro / E7 / KG40", brand: "Motorola", category: "Baterías", quality: "", price: 14072.58 },
-      { id: "b-mot-20", name: "Bateria Moto G8 Plus KD40", brand: "Motorola", category: "Baterías", quality: "", price: 19309.31 },
-      { id: "b-mot-21", name: "Bateria Moto G8 Power KZ50", brand: "Motorola", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-mot-22", name: "Bateria Moto G9 Plus MG50", brand: "Motorola", category: "Baterías", quality: "", price: 12275.15 },
-      { id: "b-mot-23", name: "Bateria Moto G9 Plus MG50 Gold Edition", brand: "Motorola", category: "Baterías", quality: "Gold Edition", price: 28423.47 },
-      { id: "b-mot-24", name: "Bateria Moto G9 Power MC50", brand: "Motorola", category: "Baterías", quality: "", price: 18748.17 },
-      { id: "b-mot-25", name: "Bateria Moto G14 / G54 PC50", brand: "Motorola", category: "Baterías", quality: "", price: 20782.33 },
-      { id: "b-mot-26", name: "Bateria Moto G23 PH50", brand: "Motorola", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-mot-27", name: "Bateria Moto G24 Power PC60", brand: "Motorola", category: "Baterías", quality: "", price: 15080.90 },
-      { id: "b-mot-28", name: "Bateria Moto G31 / G42 / G62 ND50", brand: "Motorola", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-mot-29", name: "Bateria Moto G41 / G32 NC50", brand: "Motorola", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-mot-30", name: "Bateria Moto G52 / G72 / G82 NE50 Gold Edition", brand: "Motorola", category: "Baterías", quality: "Gold Edition", price: 20045.82 },
-      { id: "b-mot-31", name: "Bateria Moto G60S LK50", brand: "Motorola", category: "Baterías", quality: "", price: 15913.85 },
-      { id: "b-mot-32", name: "Bateria Moto G71 NG50", brand: "Motorola", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-mot-33", name: "Bateria Moto G100 LZ50 / G5G Plus", brand: "Motorola", category: "Baterías", quality: "", price: 18748.17 },
-      { id: "b-mot-34", name: "Bateria Moto G200 5G MB50", brand: "Motorola", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-mot-35", name: "Bateria Moto JK50 E40 / G10 / G20 / G30 / G31 / G51 / G7 Power / G8 Power Lite / G9 Play / One Fusion / E7 Plus / E7i Power / E30", brand: "Motorola", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-mot-36", name: "Bateria Moto One Hyper KG50", brand: "Motorola", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-mot-37", name: "Bateria Moto One Vision / One Action KR40", brand: "Motorola", category: "Baterías", quality: "", price: 12275.15 },
-      { id: "b-sam-1", name: "Bateria Samsung A01 (QL-1695)", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-2", name: "Bateria Samsung A02 / A12 / A21S / A04S / M12 (EB-BA217ABY)", brand: "Samsung", category: "Baterías", quality: "", price: 14291.78 },
-      { id: "b-sam-3", name: "Bateria Samsung A03 Core / A22 5G (SLC-50)", brand: "Samsung", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-sam-4", name: "Bateria Samsung A03S / A03 / A02S / A04 / A04E (HQ-50S)", brand: "Samsung", category: "Baterías", quality: "", price: 15738.50 },
-      { id: "b-sam-5", name: "Bateria Samsung A04 / A04E (WT-S-W1)", brand: "Samsung", category: "Baterías", quality: "", price: 21934.95 },
-      { id: "b-sam-6", name: "Bateria Samsung A05 (WT-S-N28)", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-7", name: "Bateria Samsung A06 (HQ-7160SS)", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-8", name: "Bateria Samsung A07 (HQ-7160NA)", brand: "Samsung", category: "Baterías", quality: "", price: 14933.83 },
-      { id: "b-sam-9", name: "Bateria Samsung A10 / M10 / A7 2018 (EB-BA750ABU)", brand: "Samsung", category: "Baterías", quality: "", price: 14423.30 },
       { id: "b-sam-10", name: "Bateria Royal Samsung A10 / M10 / A7 2018", brand: "Samsung", category: "Baterías", quality: "Royal", price: 17000.00 },
-      { id: "b-sam-11", name: "Bateria Samsung A10S / A11 / A20S / A21", brand: "Samsung", category: "Baterías", quality: "", price: 14571.79 },
-      { id: "b-sam-12", name: "Bateria Samsung A13 / A23 / A73 / M23 / M33 / M52 / M53 / M256", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-13", name: "Bateria Samsung A13 4G - 5G (BA136)", brand: "Samsung", category: "Baterías", quality: "", price: 14933.83 },
-      { id: "b-sam-14", name: "Bateria Samsung A14 (EB-BA146ABY)", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-15", name: "Bateria Samsung A14 5G (WT-W1)", brand: "Samsung", category: "Baterías", quality: "", price: 21934.95 },
-      { id: "b-sam-16", name: "Bateria Samsung A15 4G / 5G (EB-BA156ABY)", brand: "Samsung", category: "Baterías", quality: "", price: 18693.86 },
-      { id: "b-sam-17", name: "Bateria Samsung A16 5G", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-18", name: "Bateria Samsung A20 / A30 / A50 / A30S / A50S (EB-BA505ABU)", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-19", name: "Bateria Royal Samsung A20 / A30 / A50 / A30S / A50S", brand: "Samsung", category: "Baterías", quality: "Royal", price: 13283.46 },
-      { id: "b-sam-20", name: "Bateria Samsung A22 4G / A24 / A31 / A32 / A42 / A72 / A34 / A54 (EB-BA315ABY)", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-21", name: "Bateria Original Samsung A22 4G / A24 / A31 / A32 / A42 / A72 / A34 / A54 (EB-BA315ABY)", brand: "Samsung", category: "Baterías", quality: "Original", price: 22024.55 },
-      { id: "b-sam-22", name: "Bateria Samsung A26 Gold Edition", brand: "Samsung", category: "Baterías", quality: "Gold Edition", price: 38293.59 },
-      { id: "b-sam-23", name: "Bateria Samsung A33 / A53 (EB-BA336ABY)", brand: "Samsung", category: "Baterías", quality: "", price: 18732.33 },
-      { id: "b-sam-24", name: "Bateria Samsung A36 / A56 (BA566)", brand: "Samsung", category: "Baterías", quality: "", price: 14933.83 },
-      { id: "b-sam-25", name: "Bateria Samsung A51 (EB-BA515ABY)", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-26", name: "Bateria Samsung A71 (EB-BA715ABY)", brand: "Samsung", category: "Baterías", quality: "", price: 13634.19 },
-      { id: "b-sam-27", name: "Bateria Samsung Fame 6810 / Fit / Pro / Ace 5830 Fame Lite Oferta", brand: "Samsung", category: "Baterías", quality: "", price: 3266.78 },
-      { id: "b-sam-28", name: "Bateria Samsung J2 Prime / Grand Prime / J2 Core / J2 Pro / J3 con NFC", brand: "Samsung", category: "Baterías", quality: "", price: 9820.11 },
-      { id: "b-sam-29", name: "Bateria Samsung J5 Prime", brand: "Samsung", category: "Baterías", quality: "", price: 7365.09 },
-      { id: "b-sam-30", name: "Bateria Samsung J7 2016 J710 Original", brand: "Samsung", category: "Baterías", quality: "Original", price: 12713.55 },
-      { id: "b-sam-31", name: "Bateria Samsung S3 y Grand Neo", brand: "Samsung", category: "Baterías", quality: "", price: 13067.09 },
-      { id: "b-sam-32", name: "Bateria Samsung S8", brand: "Samsung", category: "Baterías", quality: "", price: 19373.80 },
-      { id: "b-sam-33", name: "Bateria Samsung S22", brand: "Samsung", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-sam-34", name: "Bateria Samsung S22 Plus", brand: "Samsung", category: "Baterías", quality: "", price: 25123.10 },
-      { id: "b-sam-35", name: "Bateria Samsung S22 Ultra", brand: "Samsung", category: "Baterías", quality: "", price: 25907.57 },
-      { id: "b-tcl-1", name: "Bateria TCL 20SE / 30SE", brand: "TCL", category: "Baterías", quality: "", price: 33747.38 },
-      { id: "b-xia-1", name: "Bateria Xiaomi BM3D Mi 8 SE", brand: "Xiaomi", category: "Baterías", quality: "", price: 18067.09 },
-      { id: "b-xia-2", name: "Bateria Xiaomi BM3M Mi 9SE", brand: "Xiaomi", category: "Baterías", quality: "", price: 11266.84 },
-      { id: "b-xia-3", name: "Bateria Xiaomi BM46 Redmi 3 / 3 Pro", brand: "Xiaomi", category: "Baterías", quality: "", price: 18067.54 },
-      { id: "b-xia-4", name: "Bateria Xiaomi BM5T Poco X6 Pro 5G / 13T / 14T / Redmi Note 14S", brand: "Xiaomi", category: "Baterías", quality: "", price: 24911.76 },
-      { id: "b-xia-5", name: "Bateria Xiaomi BN31 Redmi Note 5A / A1 / Mi S2 / Mi5X", brand: "Xiaomi", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-xia-6", name: "Bateria Xiaomi BN37 Redmi 6A", brand: "Xiaomi", category: "Baterías", quality: "", price: 19133.96 },
-      { id: "b-xia-7", name: "Bateria Xiaomi BN41 Note 4", brand: "Xiaomi", category: "Baterías", quality: "", price: 23293.93 },
-      { id: "b-xia-8", name: "Bateria Xiaomi BN46 Note 6 / Redmi 7 / Note 8 / 8T", brand: "Xiaomi", category: "Baterías", quality: "", price: 23447.79 },
-      { id: "b-xia-9", name: "Bateria Xiaomi BN4A Note 7", brand: "Xiaomi", category: "Baterías", quality: "", price: 13721.86 },
-      { id: "b-xia-10", name: "Bateria Xiaomi BN52 Note 9 / Note 9S", brand: "Xiaomi", category: "Baterías", quality: "", price: 12275.15 },
-      { id: "b-xia-11", name: "Bateria Xiaomi BN54 Note 9 5G / Remi 9 Redmi 10X 4G", brand: "Xiaomi", category: "Baterías", quality: "", price: 18046.73 },
-      { id: "b-xia-12", name: "Bateria Xiaomi BN55 Note 9S / Note 9 Pro", brand: "Xiaomi", category: "Baterías", quality: "", price: 18187.02 },
-      { id: "b-xia-13", name: "Bateria Xiaomi BN57 Poco X3 / Poco X3 Pro", brand: "Xiaomi", category: "Baterías", quality: "", price: 16176.89 },
-      { id: "b-xia-14", name: "Bateria Xiaomi BN59 Note 10S / Note 10", brand: "Xiaomi", category: "Baterías", quality: "", price: 18081.80 },
-      { id: "b-xia-15", name: "Bateria Xiaomi BN5A Note 10 5G Poco M3 Pro", brand: "Xiaomi", category: "Baterías", quality: "", price: 19227.86 },
-      { id: "b-xia-16", name: "Bateria Xiaomi BN5R A3 / Poco C61", brand: "Xiaomi", category: "Baterías", quality: "", price: 15694.65 },
-      { id: "b-xia-17", name: "Bateria Xiaomi BN5U Note 14 5G / Poco M7 Pro 5G", brand: "Xiaomi", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-xia-18", name: "Bateria Xiaomi BN62 Redmi 9T / Redmi 9 / Pocophone M3", brand: "Xiaomi", category: "Baterías", quality: "", price: 18292.23 },
-      { id: "b-xia-19", name: "Bateria Xiaomi BP40 Note Mi 9T / Redmi 4 Gold Edition", brand: "Xiaomi", category: "Baterías", quality: "Gold Edition", price: 18748.17 },
-      { id: "b-xia-20", name: "Bateria Xiaomi Redmi 13C BN5Q", brand: "Xiaomi", category: "Baterías", quality: "", price: 18431.39 },
-      { id: "b-xia-21", name: "Bateria Xiaomi Redmi 14C / Poco C75 BN5X", brand: "Xiaomi", category: "Baterías", quality: "", price: 18748.17 },
-      { id: "b-xia-22", name: "Bateria Xiaomi Redmi A5 BP5E", brand: "Xiaomi", category: "Baterías", quality: "", price: 14730.18 },
-      { id: "b-esp-1", name: "Bateria 9V Goldmen Super Heavy Duty", brand: "Especiales", category: "Baterías", quality: "", price: 4736.96 },
-      { id: "b-esp-2", name: "Bateria de Litio 3.7V 8800 mAh 26650 Recargable Naranja", brand: "Especiales", category: "Baterías", quality: "", price: 6533.55 },
-      { id: "b-esp-3", name: "Bateria Litio Lini 18650 3.7V Recargable", brand: "Especiales", category: "Baterías", quality: "", price: 3920.13 },
-      { id: "b-esp-4", name: "Mini Bateria Universal 220 mAh", brand: "Especiales", category: "Baterías", quality: "", price: 6206.59 },
-      { id: "b-esp-5", name: "Mini Bateria Universal 250 mAh", brand: "Especiales", category: "Baterías", quality: "", price: 6533.83 },
-      { id: "p-alc-1", name: "Placa de Carga Alcatel 1 Plus 5033", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 8485.13 },
-      { id: "p-alc-2", name: "Placa de Carga Alcatel 1V", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 7353.78 },
-      { id: "p-alc-3", name: "Placa de Carga Alcatel 3H / 5H / TCL 20Y", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 7353.78 },
-      { id: "p-alc-4", name: "Placa de Carga Alcatel Pop C7", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 6655.45 },
-      { id: "p-alc-5", name: "Placa de Carga Alcatel Pop C9", brand: "Alcatel", category: "Placas de Carga", quality: "", price: 4347.50 },
-      { id: "p-hua-1", name: "Placa de Carga Huawei GW Metal / Y7 Prime", brand: "Huawei", category: "Placas de Carga", quality: "", price: 9616.48 },
-      { id: "p-hua-2", name: "Placa de Carga Huawei Mate 10 Pro Original", brand: "Huawei", category: "Placas de Carga", quality: "Original", price: 11056.69 },
-      { id: "p-hua-3", name: "Placa de Carga Huawei P9", brand: "Huawei", category: "Placas de Carga", quality: "", price: 5362.04 },
-      { id: "p-hua-4", name: "Placa de Carga Huawei P10 Lite", brand: "Huawei", category: "Placas de Carga", quality: "", price: 6972.23 },
-      { id: "p-hua-5", name: "Placa de Carga Huawei P20", brand: "Huawei", category: "Placas de Carga", quality: "", price: 8045.60 },
-      { id: "p-hua-6", name: "Placa de Carga Huawei P20 Pro", brand: "Huawei", category: "Placas de Carga", quality: "", price: 6655.45 },
-      { id: "p-hua-7", name: "Placa de Carga Huawei P30", brand: "Huawei", category: "Placas de Carga", quality: "", price: 9050.80 },
-      { id: "p-hua-8", name: "Placa de Carga Huawei P30 Lite", brand: "Huawei", category: "Placas de Carga", quality: "", price: 10747.83 },
-      { id: "p-hua-9", name: "Placa de Carga Huawei P30 Pro", brand: "Huawei", category: "Placas de Carga", quality: "", price: 9050.80 },
-      { id: "p-hua-10", name: "Placa de Carga Huawei Y6 Pro / P9 Lite Mini", brand: "Huawei", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-inf-1", name: "Placa de Carga Infinix Hot 50", brand: "Infinix", category: "Placas de Carga", quality: "", price: 6584.46 },
-      { id: "p-ip-1", name: "Placa de Carga iPhone 6S", brand: "iPhone", category: "Placas de Carga", quality: "", price: 10860.96 },
-      { id: "p-ip-2", name: "Placa de Carga iPhone 7", brand: "iPhone", category: "Placas de Carga", quality: "", price: 10860.96 },
-      { id: "p-ip-3", name: "Placa de Carga iPhone 7 Plus", brand: "iPhone", category: "Placas de Carga", quality: "", price: 10182.15 },
-      { id: "p-ip-4", name: "Placa de Carga iPhone 8", brand: "iPhone", category: "Placas de Carga", quality: "", price: 10040.74 },
-      { id: "p-ip-5", name: "Placa de Carga iPhone X", brand: "iPhone", category: "Placas de Carga", quality: "", price: 9899.31 },
-      { id: "p-ip-6", name: "Placa de Carga iPhone 11", brand: "iPhone", category: "Placas de Carga", quality: "", price: 18304.68 },
-      { id: "p-ip-7", name: "Placa de Carga iPhone 11 Pro + Centro Conectores", brand: "iPhone", category: "Placas de Carga", quality: "", price: 47991.30 },
-      { id: "p-ip-8", name: "Placa de Carga iPhone 11 Pro Max + Centro de Coneccion", brand: "iPhone", category: "Placas de Carga", quality: "", price: 47991.30 },
-      { id: "p-ip-9", name: "Placa de Carga iPhone 12", brand: "iPhone", category: "Placas de Carga", quality: "", price: 19492.59 },
-      { id: "p-ip-10", name: "Placa de Carga iPhone 12 Mini", brand: "iPhone", category: "Placas de Carga", quality: "", price: 15591.41 },
-      { id: "p-ip-11", name: "Placa de Carga iPhone 12 Pro", brand: "iPhone", category: "Placas de Carga", quality: "", price: 22434.10 },
-      { id: "p-ip-12", name: "Placa de Carga iPhone 12 Pro Max", brand: "iPhone", category: "Placas de Carga", quality: "", price: 33283.75 },
-      { id: "p-ip-13", name: "Placa de Carga iPhone 13", brand: "iPhone", category: "Placas de Carga", quality: "", price: 20069.58 },
-      { id: "p-ip-14", name: "Placa de Carga iPhone 13 Mini", brand: "iPhone", category: "Placas de Carga", quality: "", price: 21155.68 },
-      { id: "p-ip-15", name: "Placa de Carga iPhone 13 Pro", brand: "iPhone", category: "Placas de Carga", quality: "", price: 21576.54 },
-      { id: "p-ip-16", name: "Placa de Carga iPhone 13 Pro Max", brand: "iPhone", category: "Placas de Carga", quality: "", price: 31310.68 },
-      { id: "p-ip-17", name: "Placa de Carga iPhone 14", brand: "iPhone", category: "Placas de Carga", quality: "", price: 23414.98 },
-      { id: "p-ip-18", name: "Placa de Carga iPhone 14 Pro Max", brand: "iPhone", category: "Placas de Carga", quality: "", price: 37840.83 },
-      { id: "p-ip-19", name: "Placa de Carga iPhone 15", brand: "iPhone", category: "Placas de Carga", quality: "", price: 36225.26 },
-      { id: "p-ip-20", name: "Placa de Carga iPhone 15 Pro Max", brand: "iPhone", category: "Placas de Carga", quality: "", price: 52516.70 },
-      { id: "p-ip-21", name: "Placa de Carga iPhone 16", brand: "iPhone", category: "Placas de Carga", quality: "", price: 57042.10 },
-      { id: "p-ip-22", name: "Placa de Carga iPhone 16 Pro", brand: "iPhone", category: "Placas de Carga", quality: "", price: 38940.50 },
-      { id: "p-lg-1", name: "Placa de Carga LG K22 / K22 Plus", brand: "LG", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-lg-2", name: "Placa de Carga LG K40S", brand: "LG", category: "Placas de Carga", quality: "", price: 6655.45 },
-      { id: "p-lg-3", name: "Placa de Carga LG K41S", brand: "LG", category: "Placas de Carga", quality: "", price: 7662.06 },
-      { id: "p-lg-4", name: "Placa de Carga LG K42 / K52 / K62", brand: "LG", category: "Placas de Carga", quality: "", price: 6363.85 },
-      { id: "p-lg-5", name: "Placa de Carga LG K51", brand: "LG", category: "Placas de Carga", quality: "", price: 9119.25 },
-      { id: "p-mot-1", name: "Placa de Carga Moto E4", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4776.84 },
-      { id: "p-mot-2", name: "Placa de Carga Moto E5 / G6 Play", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4242.56 },
-      { id: "p-mot-3", name: "Placa de Carga Moto E5 Play", brand: "Motorola", category: "Placas de Carga", quality: "", price: 7636.61 },
-      { id: "p-mot-4", name: "Placa de Carga Moto E5 Plus", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4242.56 },
-      { id: "p-mot-5", name: "Placa de Carga Moto E6", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-6", name: "Placa de Carga Moto E6 Play", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5475.74 },
-      { id: "p-mot-7", name: "Placa de Carga Moto E6 Plus", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4808.24 },
-      { id: "p-mot-8", name: "Placa de Carga Moto E6S / E6i", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4525.40 },
-      { id: "p-mot-9", name: "Placa de Carga Moto E7", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5269.26 },
-      { id: "p-mot-10", name: "Placa de Carga Moto E7 Plus", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4525.40 },
-      { id: "p-mot-11", name: "Placa de Carga Moto E7 Power E7 i Power", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-12", name: "Placa de Carga Moto E13", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5515.34 },
-      { id: "p-mot-13", name: "Placa de Carga Moto E14", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6180.00 },
-      { id: "p-mot-14", name: "Placa de Carga Moto E15", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5096.16 },
-      { id: "p-mot-15", name: "Placa de Carga Moto E20", brand: "Motorola", category: "Placas de Carga", quality: "", price: 7042.65 },
-      { id: "p-mot-16", name: "Placa de Carga Moto E22 / E22i", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5515.34 },
-      { id: "p-mot-17", name: "Placa de Carga Moto E32", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5286.24 },
-      { id: "p-mot-18", name: "Placa de Carga Moto E40", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6788.10 },
-      { id: "p-mot-19", name: "Placa de Carga Moto Edge 20 Lite", brand: "Motorola", category: "Placas de Carga", quality: "", price: 8582.43 },
-      { id: "p-mot-20", name: "Placa de Carga Moto Edge 20 Pro", brand: "Motorola", category: "Placas de Carga", quality: "", price: 19519.00 },
-      { id: "p-mot-21", name: "Placa de Carga Moto Edge 30", brand: "Motorola", category: "Placas de Carga", quality: "", price: 8909.39 },
-      { id: "p-mot-22", name: "Placa de Carga Moto Edge 40 Neo", brand: "Motorola", category: "Placas de Carga", quality: "", price: 8909.39 },
-      { id: "p-mot-23", name: "Placa de Carga Moto G04", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4926.19 },
-      { id: "p-mot-24", name: "Placa de Carga Moto G04S", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-25", name: "Placa de Carga Moto G4 Play", brand: "Motorola", category: "Placas de Carga", quality: "", price: 2355.48 },
-      { id: "p-mot-26", name: "Placa de Carga Moto G7 Play", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5939.59 },
-      { id: "p-mot-27", name: "Placa de Carga Moto G7 Power Original", brand: "Motorola", category: "Placas de Carga", quality: "Original", price: 7778.04 },
-      { id: "p-mot-28", name: "Placa de Carga Moto G8", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5373.91 },
-      { id: "p-mot-29", name: "Placa de Carga Moto G8 Play / One Macro", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-30", name: "Placa de Carga Moto G8 Plus", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5939.59 },
-      { id: "p-mot-31", name: "Placa de Carga Moto G8 Power Lite", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4751.68 },
-      { id: "p-mot-32", name: "Placa de Carga Moto G9 Plus", brand: "Motorola", category: "Placas de Carga", quality: "", price: 7246.01 },
-      { id: "p-mot-33", name: "Placa de Carga Moto G9 Power", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5642.61 },
-      { id: "p-mot-34", name: "Placa de Carga Moto G10 Power", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6655.45 },
-      { id: "p-mot-35", name: "Placa de Carga Moto G13", brand: "Motorola", category: "Placas de Carga", quality: "", price: 4175.25 },
-      { id: "p-mot-36", name: "Placa de Carga Moto G14", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5911.30 },
-      { id: "p-mot-37", name: "Placa de Carga Moto G15", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5475.74 },
-      { id: "p-mot-38", name: "Placa de Carga Moto G22", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6355.36 },
-      { id: "p-mot-39", name: "Placa de Carga Moto G23", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-40", name: "Placa de Carga Moto G24", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6652.34 },
-      { id: "p-mot-41", name: "Placa de Carga Moto G24 Power", brand: "Motorola", category: "Placas de Carga", quality: "", price: 8612.40 },
-      { id: "p-mot-42", name: "Placa de Carga Moto G30", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5091.08 },
-      { id: "p-mot-43", name: "Placa de Carga Moto G31", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-44", name: "Placa de Carga Moto G32", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6505.26 },
-      { id: "p-mot-45", name: "Placa de Carga Moto G34", brand: "Motorola", category: "Placas de Carga", quality: "", price: 9899.31 },
-      { id: "p-mot-46", name: "Placa de Carga Moto G35", brand: "Motorola", category: "Placas de Carga", quality: "", price: 11087.23 },
-      { id: "p-mot-47", name: "Placa de Carga Moto G41", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-48", name: "Placa de Carga Moto G42", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6081.01 },
-      { id: "p-mot-49", name: "Placa de Carga Moto G50", brand: "Motorola", category: "Placas de Carga", quality: "", price: 8582.43 },
-      { id: "p-mot-50", name: "Placa de Carga Moto G51", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5973.53 },
-      { id: "p-mot-51", name: "Placa de Carga Moto G52 XT2221", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5543.61 },
-      { id: "p-mot-52", name: "Placa de Carga Moto G52J 5G", brand: "Motorola", category: "Placas de Carga", quality: "", price: 7246.01 },
-      { id: "p-mot-53", name: "Placa de Carga Moto G55", brand: "Motorola", category: "Placas de Carga", quality: "", price: 8485.13 },
-      { id: "p-mot-54", name: "Placa de Carga Moto G60", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-55", name: "Placa de Carga Moto G62 5G", brand: "Motorola", category: "Placas de Carga", quality: "", price: 11087.23 },
-      { id: "p-mot-56", name: "Placa de Carga Moto G71", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6355.36 },
-      { id: "p-mot-57", name: "Placa de Carga Moto G75", brand: "Motorola", category: "Placas de Carga", quality: "", price: 11313.50 },
-      { id: "p-mot-58", name: "Placa de Carga Moto G100", brand: "Motorola", category: "Placas de Carga", quality: "", price: 8582.43 },
-      { id: "p-mot-59", name: "Placa de Carga Moto M", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5635.83 },
-      { id: "p-mot-60", name: "Placa de Carga Moto One", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5362.04 },
-      { id: "p-mot-61", name: "Placa de Carga Moto One Action", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5152.74 },
-      { id: "p-mot-62", name: "Placa de Carga Moto One Fusion", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-mot-63", name: "Placa de Carga Moto One Hyper", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5635.83 },
-      { id: "p-mot-64", name: "Placa de Carga Moto One Vision", brand: "Motorola", category: "Placas de Carga", quality: "", price: 5635.83 },
-      { id: "p-mot-65", name: "Placa de Carga Moto X4", brand: "Motorola", category: "Placas de Carga", quality: "", price: 6972.23 },
-      { id: "p-nok-1", name: "Placa de Carga Nokia 3.1 Plus", brand: "Nokia", category: "Placas de Carga", quality: "", price: 4991.51 },
-      { id: "p-nok-2", name: "Placa de Carga Nokia 5.1", brand: "Nokia", category: "Placas de Carga", quality: "", price: 4347.50 },
-      { id: "p-nok-3", name: "Placa de Carga Nokia 5.1 Plus", brand: "Nokia", category: "Placas de Carga", quality: "", price: 3891.28 },
-      { id: "p-nok-4", name: "Placa de Carga Nokia 6.1 Plus", brand: "Nokia", category: "Placas de Carga", quality: "", price: 6011.43 },
-      { id: "p-nok-5", name: "Placa de Carga Nokia 8", brand: "Nokia", category: "Placas de Carga", quality: "", price: 7246.01 },
-      { id: "p-ps-1", name: "Placa de Carga Joystick PS4 JDS001", brand: "PlayStation", category: "Placas de Carga", quality: "", price: 2001.64 },
-      { id: "p-ps-2", name: "Placa de Carga Joystick PS4 JDS030", brand: "PlayStation", category: "Placas de Carga", quality: "", price: 3309.20 },
-      { id: "p-ps-3", name: "Placa de Carga Joystick PS4 JDS040", brand: "PlayStation", category: "Placas de Carga", quality: "", price: 3309.20 },
-      { id: "p-ps-4", name: "Placa de Carga Joystick PS4 JDS055 - 050", brand: "PlayStation", category: "Placas de Carga", quality: "", price: 3623.15 },
-      { id: "p-sam-1", name: "Placa de Carga Samsung A01", brand: "Samsung", category: "Placas de Carga", quality: "", price: 4915.71 },
-      { id: "p-sam-2", name: "Placa de Carga Samsung A01 Core Tipo C A013", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6279.84 },
-      { id: "p-sam-3", name: "Placa de Carga Samsung A02", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5091.08 },
-      { id: "p-sam-4", name: "Placa de Carga Samsung A03", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5091.08 },
-      { id: "p-sam-5", name: "Placa de Carga Samsung A03 Core", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5345.63 },
-      { id: "p-sam-6", name: "Placa de Carga Samsung A03S / A02S", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5091.08 },
-      { id: "p-sam-7", name: "Placa de Carga Samsung A04", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5345.63 },
-      { id: "p-sam-8", name: "Placa de Carga Samsung A04E", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6505.26 },
-      { id: "p-sam-9", name: "Placa de Carga Samsung A04S", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5091.08 },
-      { id: "p-sam-10", name: "Placa de Carga Samsung A05", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-sam-11", name: "Placa de Carga Samsung A05S", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-sam-12", name: "Placa de Carga Samsung A06", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5091.08 },
-      { id: "p-sam-13", name: "Placa de Carga Samsung A07", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6533.55 },
-      { id: "p-sam-14", name: "Placa de Carga Samsung A7 2018", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-sam-15", name: "Placa de Carga Samsung A10", brand: "Samsung", category: "Placas de Carga", quality: "", price: 4525.40 },
-      { id: "p-sam-16", name: "Placa de Carga Samsung A10S M16", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-sam-17", name: "Placa de Carga Samsung A11", brand: "Samsung", category: "Placas de Carga", quality: "", price: 4808.24 },
-      { id: "p-sam-18", name: "Placa de Carga Samsung A12 Original", brand: "Samsung", category: "Placas de Carga", quality: "Original", price: 8485.13 },
-      { id: "p-sam-19", name: "Placa de Carga Samsung A13 A135F / M13", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5399.36 },
-      { id: "p-sam-20", name: "Placa de Carga Samsung A13 A136B", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5345.63 },
-      { id: "p-sam-21", name: "Placa de Carga Samsung A14 145F 4G", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5091.08 },
-      { id: "p-sam-22", name: "Placa de Carga Samsung A20S M12", brand: "Samsung", category: "Placas de Carga", quality: "", price: 4729.04 },
-      { id: "p-sam-23", name: "Placa de Carga Samsung A21", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6972.23 },
-      { id: "p-sam-24", name: "Placa de Carga Samsung A21S Original", brand: "Samsung", category: "Placas de Carga", quality: "Original", price: 5656.75 },
-      { id: "p-sam-25", name: "Placa de Carga Samsung A22 4G", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6505.26 },
-      { id: "p-sam-26", name: "Placa de Carga Samsung A22 5G", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5345.63 },
-      { id: "p-sam-27", name: "Placa de Carga Samsung A23 5G", brand: "Samsung", category: "Placas de Carga", quality: "", price: 19933.82 },
-      { id: "p-sam-28", name: "Placa de Carga Samsung A23 Original", brand: "Samsung", category: "Placas de Carga", quality: "Original", price: 10192.34 },
-      { id: "p-sam-29", name: "Placa de Carga Samsung A24 4G", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-sam-30", name: "Placa de Carga Samsung A25 5G Original", brand: "Samsung", category: "Placas de Carga", quality: "Original", price: 6222.43 },
-      { id: "p-sam-31", name: "Placa de Carga Samsung A30", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5345.63 },
-      { id: "p-sam-32", name: "Placa de Carga Samsung A30S", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5656.75 },
-      { id: "p-sam-33", name: "Placa de Carga Samsung A31", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5373.91 },
-      { id: "p-sam-34", name: "Placa de Carga Samsung A32 4G Original", brand: "Samsung", category: "Placas de Carga", quality: "Original", price: 7212.36 },
-      { id: "p-sam-35", name: "Placa de Carga Samsung A34 5G", brand: "Samsung", category: "Placas de Carga", quality: "", price: 7899.65 },
-      { id: "p-sam-36", name: "Placa de Carga Samsung A35", brand: "Samsung", category: "Placas de Carga", quality: "", price: 8202.29 },
-      { id: "p-sam-37", name: "Placa de Carga Samsung A50 / A50S Copia", brand: "Samsung", category: "Placas de Carga", quality: "Copia", price: 5656.75 },
-      { id: "p-sam-38", name: "Placa de Carga Samsung A50 / A50S Original", brand: "Samsung", category: "Placas de Carga", quality: "Original", price: 13293.36 },
-      { id: "p-sam-39", name: "Placa de Carga Samsung A51", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5345.63 },
-      { id: "p-sam-40", name: "Placa de Carga Samsung A52 Original", brand: "Samsung", category: "Placas de Carga", quality: "Original", price: 6788.10 },
-      { id: "p-sam-41", name: "Placa de Carga Samsung A55 5G", brand: "Samsung", category: "Placas de Carga", quality: "", price: 7353.78 },
-      { id: "p-sam-42", name: "Placa de Carga Samsung A70 / A70S", brand: "Samsung", category: "Placas de Carga", quality: "", price: 5345.63 },
-      { id: "p-sam-43", name: "Placa de Carga Samsung A71", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6222.43 },
-      { id: "p-sam-44", name: "Placa de Carga Samsung A72", brand: "Samsung", category: "Placas de Carga", quality: "", price: 7574.39 },
-      { id: "p-sam-45", name: "Placa de Carga Samsung M20", brand: "Samsung", category: "Placas de Carga", quality: "", price: 6222.43 },
-      { id: "fm-hua-1", name: "Flex Main de Coneccion Interplaca Huawei P20 Lite", brand: "Huawei", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-hua-2", name: "Flex Main de Coneccion Interplaca Huawei P30 Lite", brand: "Huawei", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-lg-1", name: "Flex Main de Coneccion Interplaca LG K42 / K52 / K62", brand: "LG", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-lg-2", name: "Flex Main de Coneccion Interplaca LG K50S V11", brand: "LG", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-lg-3", name: "Flex Main de Coneccion Interplaca LG K51", brand: "LG", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-1", name: "Flex Main de Coneccion Interplaca Moto E4 Plus", brand: "Motorola", category: "Flex Main", quality: "", price: 2262.70 },
-      { id: "fm-mot-2", name: "Flex Main de Coneccion Interplaca Moto E5 / G6 Play", brand: "Motorola", category: "Flex Main", quality: "", price: 2262.70 },
-      { id: "fm-mot-3", name: "Flex Main de Coneccion Interplaca Moto E5 Play Go", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-4", name: "Flex Main de Coneccion Interplaca Moto E7", brand: "Motorola", category: "Flex Main", quality: "", price: 3280.91 },
-      { id: "fm-mot-5", name: "Flex Main de Coneccion Interplaca Moto E15", brand: "Motorola", category: "Flex Main", quality: "", price: 3903.16 },
-      { id: "fm-mot-6", name: "Flex Main de Coneccion Interplaca Moto E32 / G32", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-7", name: "Flex Main de Coneccion Interplaca Moto Edge", brand: "Motorola", category: "Flex Main", quality: "", price: 5682.46 },
-      { id: "fm-mot-8", name: "Flex Main de Coneccion Interplaca Moto Edge 20 Lite", brand: "Motorola", category: "Flex Main", quality: "", price: 6222.43 },
-      { id: "fm-mot-9", name: "Flex Main de Coneccion Interplaca Moto Edge 30", brand: "Motorola", category: "Flex Main", quality: "", price: 7070.94 },
-      { id: "fm-mot-10", name: "Flex Main de Coneccion Interplaca Moto G4 Play", brand: "Motorola", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-mot-11", name: "Flex Main de Coneccion Interplaca Moto G5", brand: "Motorola", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-mot-12", name: "Flex Main de Coneccion Interplaca Moto G05", brand: "Motorola", category: "Flex Main", quality: "", price: 3903.16 },
-      { id: "fm-mot-13", name: "Flex Main de Coneccion Interplaca Moto G7 Play", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-14", name: "Flex Main de Coneccion Interplaca Moto G8 Play / One Macro", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-15", name: "Flex Main de Coneccion Interplaca Moto G8 Power", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-16", name: "Flex Main de Coneccion Interplaca Moto G9 Plus", brand: "Motorola", category: "Flex Main", quality: "", price: 3959.73 },
-      { id: "fm-mot-17", name: "Flex Main de Coneccion Interplaca Moto G9 Power Version 10", brand: "Motorola", category: "Flex Main", quality: "", price: 6505.26 },
-      { id: "fm-mot-18", name: "Flex Main de Coneccion Interplaca Moto G15", brand: "Motorola", category: "Flex Main", quality: "", price: 7874.20 },
-      { id: "fm-mot-19", name: "Flex Main de Coneccion Interplaca Moto G34", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-20", name: "Flex Main de Coneccion Interplaca Moto G50", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-21", name: "Flex Main de Coneccion Interplaca Moto G54", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-22", name: "Flex Main de Coneccion Interplaca Moto G60", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-23", name: "Flex Main de Coneccion Interplaca Moto G72", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-24", name: "Flex Main de Coneccion Interplaca Moto G75", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-25", name: "Flex Main de Coneccion Interplaca Moto G85", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-26", name: "Flex Main de Coneccion Interplaca Moto M", brand: "Motorola", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-mot-27", name: "Flex Main de Coneccion Interplaca Moto One", brand: "Motorola", category: "Flex Main", quality: "", price: 3959.73 },
-      { id: "fm-mot-28", name: "Flex Main de Coneccion Interplaca Moto One Fusion", brand: "Motorola", category: "Flex Main", quality: "", price: 2862.31 },
-      { id: "fm-mot-29", name: "Flex Main de Coneccion Interplaca Moto One Vision", brand: "Motorola", category: "Flex Main", quality: "", price: 3959.73 },
-      { id: "fm-sam-1", name: "Flex Main de Coneccion Interplaca Samsung A7 2018", brand: "Samsung", category: "Flex Main", quality: "", price: 3959.73 },
-      { id: "fm-sam-2", name: "Flex Main de Coneccion Interplaca Samsung A10", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-3", name: "Flex Main de Coneccion Interplaca Samsung A10S M15", brand: "Samsung", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-sam-4", name: "Flex Main de Coneccion Interplaca Samsung A10S M16", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-5", name: "Flex Main de Coneccion Interplaca Samsung A16", brand: "Samsung", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-sam-6", name: "Flex Main de Coneccion Interplaca Samsung A17", brand: "Samsung", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-sam-7", name: "Flex Main de Coneccion Interplaca Samsung A20", brand: "Samsung", category: "Flex Main", quality: "", price: 4293.48 },
-      { id: "fm-sam-8", name: "Flex Main de Coneccion Interplaca Samsung A20S M12", brand: "Samsung", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-sam-9", name: "Flex Main de Coneccion Interplaca Samsung A20S M14", brand: "Samsung", category: "Flex Main", quality: "", price: 3676.89 },
-      { id: "fm-sam-10", name: "Flex Main de Coneccion Interplaca Samsung A20S M15", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-11", name: "Flex Main de Coneccion Interplaca Samsung A21", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-12", name: "Flex Main de Coneccion Interplaca Samsung A21S", brand: "Samsung", category: "Flex Main", quality: "", price: 4242.56 },
-      { id: "fm-sam-13", name: "Flex Main de Coneccion Interplaca Samsung A22 4G", brand: "Samsung", category: "Flex Main", quality: "", price: 3959.73 },
-      { id: "fm-sam-14", name: "Flex Main de Coneccion Interplaca Samsung A22 5G", brand: "Samsung", category: "Flex Main", quality: "", price: 5091.08 },
-      { id: "fm-sam-15", name: "Flex Main de Coneccion Interplaca Samsung A24", brand: "Samsung", category: "Flex Main", quality: "", price: 5939.59 },
-      { id: "fm-sam-16", name: "Flex Main de Coneccion Interplaca Samsung A25", brand: "Samsung", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-sam-17", name: "Flex Main de Coneccion Interplaca Samsung A30 / A50 / A50S N°1", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-18", name: "Flex Main de Coneccion Interplaca Samsung A30 / A50 / A50S N°2", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-19", name: "Flex Main de Coneccion Interplaca Samsung A30S", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-20", name: "Flex Main de Coneccion Interplaca Samsung A31", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-21", name: "Flex Main de Coneccion Interplaca Samsung A32", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-22", name: "Flex Main de Coneccion Interplaca Samsung A33", brand: "Samsung", category: "Flex Main", quality: "", price: 3111.21 },
-      { id: "fm-sam-23", name: "Flex Main de Coneccion Interplaca Samsung A34 / A54", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-24", name: "Flex Main de Coneccion Interplaca Samsung A40S", brand: "Samsung", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-sam-25", name: "Flex Main de Coneccion Interplaca Samsung A51", brand: "Samsung", category: "Flex Main", quality: "", price: 2797.26 },
-      { id: "fm-sam-26", name: "Flex Main de Coneccion Interplaca Samsung A52", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-27", name: "Flex Main de Coneccion Interplaca Samsung A52S", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-28", name: "Flex Main de Coneccion Interplaca Samsung A53", brand: "Samsung", category: "Flex Main", quality: "", price: 3111.21 },
-      { id: "fm-sam-29", name: "Flex Main de Coneccion Interplaca Samsung A56", brand: "Samsung", category: "Flex Main", quality: "", price: 4358.53 },
-      { id: "fm-sam-30", name: "Flex Main de Coneccion Interplaca Samsung A71", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-31", name: "Flex Main de Coneccion Interplaca Samsung A72", brand: "Samsung", category: "Flex Main", quality: "", price: 2828.38 },
-      { id: "fm-sam-32", name: "Flex Main de Coneccion Interplaca Samsung S20", brand: "Samsung", category: "Flex Main", quality: "", price: 7721.46 },
-      { id: "fm-sam-33", name: "Flex Main de Coneccion Interplaca Samsung S20 Plus", brand: "Samsung", category: "Flex Main", quality: "", price: 8485.13 },
-      { id: "fm-sam-34", name: "Flex Main de Coneccion Interplaca Samsung S20 Ultra", brand: "Samsung", category: "Flex Main", quality: "", price: 8485.13 },
-      { id: "fm-sam-35", name: "Flex Main de Coneccion Interplaca Samsung S20FE", brand: "Samsung", category: "Flex Main", quality: "", price: 3903.16 },
-      { id: "fm-sam-36", name: "Flex Main de Coneccion Interplaca Samsung S22 Plus X2", brand: "Samsung", category: "Flex Main", quality: "", price: 8485.13 },
-      { id: "fm-sam-37", name: "Flex Main de Coneccion Interplaca Samsung S25", brand: "Samsung", category: "Flex Main", quality: "", price: 5656.75 },
-      { id: "fm-xia-1", name: "Flex Main de Coneccion Interplaca Xiaomi Mi 8 Lite", brand: "Xiaomi", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fm-xia-2", name: "Flex Main de Coneccion Interplaca Xiaomi Note 11 4G", brand: "Xiaomi", category: "Flex Main", quality: "", price: 4242.56 },
-      { id: "fm-xia-3", name: "Flex Main de Coneccion Interplaca Xiaomi Redmi 9T", brand: "Xiaomi", category: "Flex Main", quality: "", price: 4044.58 },
-      { id: "fm-zte-1", name: "Flex Main ZTE A5 2020", brand: "ZTE", category: "Flex Main", quality: "", price: 5656.75 },
-      { id: "fm-zte-2", name: "Flex Main de Coneccion Interplaca ZTE A51", brand: "ZTE", category: "Flex Main", quality: "", price: 3394.05 },
-      { id: "fp-alc-1", name: "Flex Power Alcatel 6039 Idol 3 4.7\"", brand: "Alcatel", category: "Flex Power, Volumen y Flash", quality: "", price: 1613.03 },
-      { id: "fp-alc-2", name: "Flex Power Alcatel Pop 2 5042", brand: "Alcatel", category: "Flex Power, Volumen y Flash", quality: "", price: 1615.00 },
-      { id: "fp-alc-3", name: "Flex Power Alcatel Pop C9", brand: "Alcatel", category: "Flex Power, Volumen y Flash", quality: "", price: 1613.03 },
-      { id: "fp-hua-1", name: "Flex Power Huawei G8", brand: "Huawei", category: "Flex Power, Volumen y Flash", quality: "", price: 1613.03 },
-      { id: "fp-hua-2", name: "Flex Power Huawei Mate 20 Lite", brand: "Huawei", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-hua-3", name: "Flex Power Huawei P10", brand: "Huawei", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-hua-4", name: "Flex Power Huawei P10 Lite", brand: "Huawei", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-hua-5", name: "Flex Power Huawei Y600", brand: "Huawei", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-ip-1", name: "Flex Power + Volumen + Flash iPhone 6S", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 2732.21 },
-      { id: "fp-ip-2", name: "Flex Power + Volumen + Flash iPhone 7", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 6505.26 },
-      { id: "fp-ip-3", name: "Flex Power + Volumen + Flash iPhone 7 Plus", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7070.94 },
-      { id: "fp-ip-4", name: "Flex Power + Volumen + Flash iPhone 8 Plus", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 8849.99 },
-      { id: "fp-ip-5", name: "Flex Power + Volumen + Flash iPhone X", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 9616.48 },
-      { id: "fp-ip-6", name: "Flex Power + Volumen + Flash iPhone 11", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 5260.78 },
-      { id: "fp-ip-7", name: "Flex Power + Volumen + Flash iPhone 11 Pro", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 6788.10 },
-      { id: "fp-ip-8", name: "Flex Power + Volumen + Flash iPhone 11 Pro Max", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7070.94 },
-      { id: "fp-ip-9", name: "Flex Power + Volumen iPhone 12 / 12 Pro", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 6434.55 },
-      { id: "fp-ip-10", name: "Flex Power + Volumen iPhone 12 Mini", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 5034.51 },
-      { id: "fp-ip-11", name: "Flex Power + Volumen iPhone 12 Pro Max", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-ip-12", name: "Flex Flash iPhone 12", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7280.24 },
-      { id: "fp-ip-13", name: "Flex Power + Volumen iPhone 13", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7353.78 },
-      { id: "fp-ip-14", name: "Flex Flash iPhone 13", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7738.44 },
-      { id: "fp-ip-15", name: "Flex Flash iPhone 13 Mini", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 8485.13 },
-      { id: "fp-ip-16", name: "Flex Power + Volumen iPhone 13 Pro", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7353.78 },
-      { id: "fp-ip-17", name: "Flex Power + Volumen iPhone 13 Pro Max", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7353.78 },
-      { id: "fp-ip-18", name: "Flex Flash iPhone 13 Pro Max", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 7738.44 },
-      { id: "fp-ip-19", name: "Flex Flash iPhone 14", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 14141.88 },
-      { id: "fp-ip-20", name: "Flex Power + Volumen iPhone 14 Pro", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 32152.40 },
-      { id: "fp-ip-21", name: "Flex Flash iPhone 14 Pro", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 9520.31 },
-      { id: "fp-ip-22", name: "Flex Power + Volumen iPhone 14 Pro Max", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 32152.40 },
-      { id: "fp-ip-23", name: "Flex Power iPhone 15", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 9899.31 },
-      { id: "fp-ip-24", name: "Flex Power iPhone 15 Pro + Volumen + Boton Accion", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 14141.88 },
-      { id: "fp-ip-25", name: "Flex Power iPhone 15 Pro Max + Volumen + Boton Accion", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 14141.88 },
-      { id: "fp-ip-26", name: "Flex Power iPhone 16", brand: "iPhone", category: "Flex Power, Volumen y Flash", quality: "", price: 29889.70 },
-      { id: "fp-lg-1", name: "Flex Power LG K10 2017", brand: "LG", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-mot-1", name: "Flex Power Moto C Plus", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-mot-2", name: "Flex Power Moto E4", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-mot-3", name: "Flex Power Moto E5 Play Go (Importada)", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "Importada", price: 2375.84 },
-      { id: "fp-mot-4", name: "Flex Power Moto E5 Plus", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-5", name: "Flex Power Moto E6 Play", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-6", name: "Flex Power Moto E6 Plus", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-7", name: "Flex Power Moto E6S", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-8", name: "Flex Power Moto E7", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-9", name: "Flex Power Moto E7 Plus / G9 / G9 Play", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 4242.56 },
-      { id: "fp-mot-10", name: "Flex Power Moto E7 Power", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 4242.56 },
-      { id: "fp-mot-11", name: "Flex Power Moto E14", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-12", name: "Flex Power Moto E15", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-13", name: "Flex Power Moto E20", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-mot-14", name: "Flex Power Moto E22", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-mot-15", name: "Flex Power Moto E32", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-mot-16", name: "Flex Power Moto E40", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 1329.34 },
-      { id: "fp-mot-17", name: "Flex Power Moto Edge", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-18", name: "Flex Power Moto Edge 20", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-19", name: "Flex Power Moto Edge 20 Lite", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-20", name: "Flex Power Moto Edge 30 Neo", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-21", name: "Flex Power Moto Edge 50 Ultra", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3959.73 },
-      { id: "fp-mot-22", name: "Flex Power Moto G4 / G4 Plus", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-23", name: "Flex Power Moto G5 S", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-24", name: "Flex Power Moto G5 S Plus / G5 Plus", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-25", name: "Flex Power Moto G6", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-26", name: "Flex Power Moto G7 / Moto G7 Plus", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-27", name: "Flex Power Moto G7 Power", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-28", name: "Flex Power Moto G8", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-29", name: "Flex Power Moto G8 Play / One Macro", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-mot-30", name: "Flex Power Moto G8 Plus", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-31", name: "Flex Power Moto G8 Power", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-32", name: "Flex Power Moto G8 Power Lite", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-33", name: "Flex Power Moto G9 Power", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-34", name: "Flex Power Moto G15", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 4525.40 },
-      { id: "fp-mot-35", name: "Flex Power Moto G22", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-36", name: "Flex Power Moto G32", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-mot-37", name: "Flex Power Moto G34", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3959.73 },
-      { id: "fp-mot-38", name: "Flex Power Moto G42", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3394.05 },
-      { id: "fp-mot-39", name: "Flex Power Moto G50", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3394.05 },
-      { id: "fp-mot-40", name: "Flex Power Moto G52", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3111.21 },
-      { id: "fp-mot-41", name: "Flex Power Moto G54", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3959.73 },
-      { id: "fp-mot-42", name: "Flex Power Moto G55", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3959.73 },
-      { id: "fp-mot-43", name: "Flex Power Moto G75", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 4242.56 },
-      { id: "fp-mot-44", name: "Flex Power Moto G100", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 3394.05 },
-      { id: "fp-mot-45", name: "Flex Power Moto One Action", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-46", name: "Flex Power Moto One Fusion", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-47", name: "Flex Power Moto One Hyper", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-48", name: "Flex Power Moto One Vision", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-mot-49", name: "Flex Power Moto One Zoom", brand: "Motorola", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-sam-1", name: "Flex Power Samsung A01 / A01 Core", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-2", name: "Flex Power Samsung A02 / A32", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-3", name: "Flex Power Samsung A03S", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-4", name: "Flex Power Samsung A05", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-5", name: "Flex Power Samsung A05S", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-6", name: "Flex Power Samsung A06", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-7", name: "Flex Power Samsung A07", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-8", name: "Flex Power Samsung A7 2018 con Boton Fisico", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-9", name: "Flex Power Samsung A10", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-10", name: "Flex Power Samsung A10S", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-11", name: "Flex Volumen Samsung A10S", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 1979.86 },
-      { id: "fp-sam-12", name: "Flex Power Samsung A11", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-13", name: "Flex Power Samsung A12 / A13 / A04S / A14 5G con Boton Fisico M13", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 3959.73 },
-      { id: "fp-sam-14", name: "Flex Power Samsung A14", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-15", name: "Flex Power Samsung A15 con Boton Fisico", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 3054.65 },
-      { id: "fp-sam-16", name: "Flex Power Samsung A16", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-17", name: "Flex Power Samsung A17", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-18", name: "Flex Power Samsung A20 / A30 / A30S / A40 / A50 / A80", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 4808.24 },
-      { id: "fp-sam-19", name: "Flex Power Samsung A20S", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-20", name: "Flex Power Samsung A21", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 4242.56 },
-      { id: "fp-sam-21", name: "Flex Power Samsung A21S", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-22", name: "Flex Power Samsung A22 4G / A31S con Boton", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-23", name: "Flex Volumen Samsung A22 4G", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 905.08 },
-      { id: "fp-sam-24", name: "Flex Power Samsung A22 5G con Boton Fisico", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-25", name: "Flex Power Samsung A23 con Boton Fisico", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-26", name: "Flex Power Samsung A25 con Boton Fisico", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 3394.05 },
-      { id: "fp-sam-27", name: "Flex Power Samsung A31", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-28", name: "Flex Power Samsung A33", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-29", name: "Flex Power Samsung A34", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-30", name: "Flex Power Samsung A35", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-31", name: "Flex Power Samsung A36", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-32", name: "Flex Power Samsung A51 / A71", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 5091.08 },
-      { id: "fp-sam-33", name: "Flex Power Samsung A52 / A72", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 3394.05 },
-      { id: "fp-sam-34", name: "Flex Power Samsung A53", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-35", name: "Flex Power Samsung A54", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-36", name: "Flex Power Samsung A55", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-37", name: "Flex Power Samsung A56", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-38", name: "Flex Power Samsung A70", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 1414.19 },
-      { id: "fp-sam-39", name: "Flex Power Samsung J5 2015 / J7 2015", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 1414.19 },
-      { id: "fp-sam-40", name: "Flex Power con Huella Samsung J6 Plus (Solo Click)", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-sam-41", name: "Flex Power Samsung J7 Pro / J5 Pro / J7 Prime / J5 Prime", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-42", name: "Flex Power Samsung J810", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-sam-43", name: "Flex Power Samsung S8 / S8 Plus", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-sam-44", name: "Flex Power Samsung S9 / S9 Plus", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-sam-45", name: "Flex Power Samsung S10 / S10 Plus", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-sam-46", name: "Flex Power Samsung S10 Lite", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-sam-47", name: "Flex Power Samsung S20 / S20 Plus", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-sam-48", name: "Flex Power Samsung S20 Ultra", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-sam-49", name: "Flex Power Samsung S21 / 21 Plus / 21 Ultra", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 1979.86 },
-      { id: "fp-sam-50", name: "Flex Power Samsung Tab 2", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 4776.84 },
-      { id: "fp-tcl-1", name: "Flex Power TCL 20SE", brand: "TCL", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-tcl-2", name: "Flex Power TCL 40SE", brand: "TCL", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-xia-1", name: "Flex Power Xiaomi Mi 5", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-xia-2", name: "Flex Power Xiaomi Mi 8 Lite", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-xia-3", name: "Flex Power Xiaomi Mi A2", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2828.38 },
-      { id: "fp-xia-4", name: "Flex Power Xiaomi Mi A3", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 3394.05 },
-      { id: "fp-xia-5", name: "Flex Power Xiaomi Note 5", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-xia-6", name: "Flex Power Xiaomi Note 8", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-xia-7", name: "Flex Power Xiaomi Note 9 Pro", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-xia-8", name: "Flex Power Xiaomi Note 9S", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-xia-9", name: "Flex Power Xiaomi Note 10 / Note 10S", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-xia-10", name: "Flex Power Xiaomi Note 10 Pro", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2375.84 },
-      { id: "fp-xia-11", name: "Flex Power Xiaomi Redmi 9", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-xia-12", name: "Flex Power Xiaomi Redmi 14C", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 2404.13 },
-      { id: "fp-xia-13", name: "Flex Power Xiaomi Redmi 15C", brand: "Xiaomi", category: "Flex Power, Volumen y Flash", quality: "", price: 4242.56 },
-      { id: "fp-zte-1", name: "Flex Power ZTE A52", brand: "ZTE", category: "Flex Power, Volumen y Flash", quality: "", price: 2300.89 },
-      { id: "fp-uni-1", name: "Flex Power Universal de Tablet", brand: "Universal", category: "Flex Power, Volumen y Flash", quality: "", price: 3327.86 },
-      { id: "fx-ip-1", name: "Flex de Proximidad + Speaker iPhone X", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 20046.96 },
-      { id: "fx-ip-2", name: "Flex de Proximidad + Speaker iPhone XR", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 19967.76 },
-      { id: "fx-ip-3", name: "Flex de Proximidad + Speaker iPhone XS Max", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 20680.51 },
-      { id: "fx-ip-4", name: "Flex de Proximidad + Speaker iPhone 11", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 23101.60 },
-      { id: "fx-ip-5", name: "Flex de Proximidad + Speaker iPhone 11 Pro", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 23825.66 },
-      { id: "fx-ip-6", name: "Flex de Proximidad + Speaker iPhone 11 Pro Max", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 23825.66 },
-      { id: "fx-ip-7", name: "Flex de Proximidad + Speaker iPhone 12", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 27190.30 },
-      { id: "fx-ip-8", name: "Flex de Proximidad + Speaker iPhone 12 Mini", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 29889.70 },
-      { id: "fx-ip-9", name: "Flex de Proximidad + Speaker iPhone 12 Pro", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 26133.62 },
-      { id: "fx-ip-10", name: "Flex Proximidad iPhone 13", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 11189.05 },
-      { id: "fx-ip-11", name: "Flex Proximidad iPhone 13 Mini", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 9050.80 },
-      { id: "fx-ip-12", name: "Flex de Proximidad iPhone 13 Pro", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 13802.48 },
-      { id: "fx-ip-13", name: "Flex Proximidad iPhone 13 Pro Max", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 15086.55 },
-      { id: "fx-ip-14", name: "Flex Proximidad iPhone 14 Pro", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 43760.05 },
-      { id: "fx-ip-15", name: "Flex Proximidad iPhone 14 Pro Max", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 43760.05 },
-      { id: "fx-ip-16", name: "Flex de Proximidad iPhone 15", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 9616.48 },
-      { id: "fx-ip-17", name: "Flex Proximidad iPhone 16 Pro Max", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 18576.20 },
-      { id: "fx-ip-18", name: "Flex NFC Carga Inalambrica iPhone 11", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 11313.50 },
-      { id: "fx-ip-19", name: "Flex NFC Carga Inalambrica iPhone 12 + Power", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 12727.69 },
-      { id: "fx-ip-20", name: "Flex NFC Carga Inalambrica iPhone 13 + Power", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 18576.20 },
-      { id: "fx-ip-21", name: "Flex NFC Carga Inalambrica iPhone 15 + Flash", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 21970.25 },
-      { id: "fx-ip-22", name: "Flex NFC Carga Inalambrica iPhone 15 Pro + Flash", brand: "iPhone", category: "Flex Proximidad, Speaker y NFC", quality: "", price: 27627.00 },
-      { id: "fh-ip-1", name: "Flex Huella Digital Original iPhone 6G / 6G Plus Blanco", brand: "iPhone", category: "Flex Huella Digital y Home", quality: "Original", price: 4242.56 },
-      { id: "fh-ip-2", name: "Flex Huella Digital Original iPhone 6G / 6G Plus Negro", brand: "iPhone", category: "Flex Huella Digital y Home", quality: "Original", price: 4242.56 },
-      { id: "fh-ip-3", name: "Flex Huella Digital Original iPhone 7G / 7 Plus / 8G / 8 Plus Blanco", brand: "iPhone", category: "Flex Huella Digital y Home", quality: "Original", price: 6731.54 },
-      { id: "fh-ip-4", name: "Flex Huella Digital Original iPhone 7G / 7 Plus / 8G / 8 Plus Negra", brand: "iPhone", category: "Flex Huella Digital y Home", quality: "Original", price: 6720.23 },
-      { id: "fh-mot-1", name: "Flex Huella Digital Moto E5 / G6 Play", brand: "Motorola", category: "Flex Huella Digital y Home", quality: "", price: 7070.94 },
-      { id: "fh-mot-2", name: "Flex Huella Digital Moto G8", brand: "Motorola", category: "Flex Huella Digital y Home", quality: "", price: 11313.50 },
-      { id: "fh-mot-3", name: "Flex Huella Digital Moto G8 Play", brand: "Motorola", category: "Flex Huella Digital y Home", quality: "", price: 11313.50 },
-      { id: "fh-mot-4", name: "Flex Huella Digital Moto G8 Power Lite", brand: "Motorola", category: "Flex Huella Digital y Home", quality: "", price: 11313.50 },
-      { id: "fh-mot-5", name: "Flex Huella Digital Moto One", brand: "Motorola", category: "Flex Huella Digital y Home", quality: "", price: 11313.50 },
-      { id: "fh-nok-1", name: "Flex Huella Digital Nokia 5.1", brand: "Nokia", category: "Flex Huella Digital y Home", quality: "", price: 11313.50 },
-      { id: "fh-nok-2", name: "Flex Huella Digital Nokia 5.1 Plus", brand: "Nokia", category: "Flex Huella Digital y Home", quality: "", price: 11313.50 },
-      { id: "fh-nok-3", name: "Flex Huella Digital Nokia 6.1", brand: "Nokia", category: "Flex Huella Digital y Home", quality: "", price: 11313.50 },
-      { id: "fh-sam-1", name: "Flex Huella Digital Samsung A10S", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 6295.96 },
-      { id: "fh-sam-2", name: "Flex Huella Digital Samsung A11", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 6830.53 },
-      { id: "fh-sam-3", name: "Flex Huella Digital Samsung A20S", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 9899.31 },
-      { id: "fh-sam-4", name: "Flex Huella Digital Samsung A22 5G", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 9899.31 },
-      { id: "fh-sam-5", name: "Flex Huella Digital Samsung A30", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 9899.31 },
       { id: "fh-sam-6", name: "Flex Sensor de Huella Samsung A50", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8000.00 },
       { id: "fh-sam-7", name: "Flex Sensor de Huella Samsung A52", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8000.00 },
-      { id: "fh-sam-8", name: "Flex Huella Digital Samsung J6 (Mas Power)", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 7070.94 },
-      { id: "fh-sam-9", name: "Flex Home Return Samsung J7 2016", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 2404.13 },
-      { id: "fh-sam-10", name: "Flex Home Return Samsung J7 Prime", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 2404.13 },
-      { id: "fh-sam-11", name: "Flex Huella Digital Samsung J8", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8485.13 },
-      { id: "fh-sam-12", name: "Flex Huella Digital Samsung S8 Plus", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8485.13 },
-      { id: "fh-sam-13", name: "Flex Huella Digital Samsung S9 Plus", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 7070.94 },
+      { id: "fp-sam-23", name: "Flex Volumen Samsung A22 4G", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 905.08 },
       { id: "va-1", name: "Pin de Carga c/Placa Moto G3", brand: "Motorola", category: "Pines de Carga, Audio y Varios", quality: "", price: 1449.26 },
       { id: "va-2", name: "Flex Microfono Jack J6 / J8 / A6 / A6 Plus", brand: "Samsung", category: "Pines de Carga, Audio y Varios", quality: "", price: 3494.18 },
       { id: "va-3", name: "Cable Flex 12 o 14 Pines para Joystick PS4", brand: "PlayStation", category: "Pines de Carga, Audio y Varios", quality: "", price: 3325.04 },
@@ -1983,17 +1527,20 @@
 
     let app = {
       products: INIT_PRODUCTS.slice(),
+      categories: INIT_CATEGORIES.slice(),
+      socials: INIT_SOCIALS.slice(),
+      theme: { ...DEFAULT_THEME },
+      texts: { ...DEFAULT_TEXTS },
       settings: { ...INIT_SETTINGS },
       keys: INIT_KEYS.slice(),
       cart: [],
       sales: {},
-      gallery: {},
       brand: "ALL",
       activeKey: localStorage.getItem("ontech_key") || "",
       pdfItems: []
     };
 
-    // Disparador secreto: 5 clics en "© 2026 ONTECH. Todos los derechos reservados."
+    // Disparador secreto: 5 clics en derechos reservados
     let secretClicks = 0;
     let secretTimer = null;
     function handleSecretClick() {
@@ -2006,12 +1553,10 @@
       }
     }
 
-    // Sombra sutil al hacer scroll en la navbar
     window.addEventListener("scroll", () => {
       document.getElementById("navTop").classList.toggle("scrolled", window.scrollY > 12);
     });
 
-    // Observador de animaciones de desvanecimiento (scroll-fade)
     const fadeObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -2019,7 +1564,7 @@
           fadeObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06 });
 
     function observeFades() {
       document.querySelectorAll(".fade-item:not(.visible)").forEach((el) => fadeObserver.observe(el));
@@ -2074,6 +1619,85 @@
       return Math.max(0, (Number(prod.price) || 0) - itemDisc(prod.price));
     }
 
+    /* Aplicar tema y textos */
+    function applyTheme() {
+      const t = { ...DEFAULT_THEME, ...app.theme };
+      const root = document.documentElement;
+      root.style.setProperty("--brand", t.brand);
+      root.style.setProperty("--brand-2", t.brand2);
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--ink", t.ink);
+      root.style.setProperty("--logo-size", (t.logoSize || 38) + "px");
+
+      document.getElementById("colBrand").value = t.brand;
+      document.getElementById("colBrand2").value = t.brand2;
+      document.getElementById("colAccent").value = t.accent;
+      document.getElementById("colBg").value = t.bg;
+      document.getElementById("colInk").value = t.ink;
+      document.getElementById("logoSizeRange").value = t.logoSize || 38;
+    }
+
+    function saveTheme() {
+      app.theme = {
+        brand: document.getElementById("colBrand").value,
+        brand2: document.getElementById("colBrand2").value,
+        accent: document.getElementById("colAccent").value,
+        bg: document.getElementById("colBg").value,
+        ink: document.getElementById("colInk").value,
+        logoSize: Number(document.getElementById("logoSizeRange").value) || 38
+      };
+      applyTheme();
+      pushCloudNow();
+      alert("Colores guardados.");
+    }
+
+    function resetTheme() {
+      app.theme = { ...DEFAULT_THEME };
+      applyTheme();
+      pushCloudNow();
+    }
+
+    function previewLogoSize(val) {
+      document.documentElement.style.setProperty("--logo-size", val + "px");
+    }
+
+    function applyTexts() {
+      const tx = { ...DEFAULT_TEXTS, ...app.texts };
+      document.getElementById("brandNameText").textContent = tx.brandName;
+      document.getElementById("brandSubText").textContent = tx.brandSub;
+      document.getElementById("heroEyebrowText").textContent = tx.eyebrow;
+      document.getElementById("heroTitleText").textContent = tx.heroTitle;
+      document.getElementById("socialTitleText").textContent = tx.socialTitle;
+      document.getElementById("socialSubText").textContent = tx.socialSub;
+      document.getElementById("footerBrandText").textContent = tx.brandName;
+      document.getElementById("secretTrigger").textContent = tx.footer;
+      document.title = `${tx.brandName} — Catálogo`;
+
+      document.getElementById("txtBrand").value = tx.brandName;
+      document.getElementById("txtSub").value = tx.brandSub;
+      document.getElementById("txtEyebrow").value = tx.eyebrow;
+      document.getElementById("txtHeroTitle").value = tx.heroTitle;
+      document.getElementById("txtSocialTitle").value = tx.socialTitle;
+      document.getElementById("txtSocialSub").value = tx.socialSub;
+      document.getElementById("txtFooter").value = tx.footer;
+    }
+
+    function saveTexts() {
+      app.texts = {
+        brandName: document.getElementById("txtBrand").value.trim() || "ONTECH",
+        brandSub: document.getElementById("txtSub").value.trim(),
+        eyebrow: document.getElementById("txtEyebrow").value.trim(),
+        heroTitle: document.getElementById("txtHeroTitle").value.trim(),
+        socialTitle: document.getElementById("txtSocialTitle").value.trim(),
+        socialSub: document.getElementById("txtSocialSub").value.trim(),
+        footer: document.getElementById("txtFooter").value.trim() || DEFAULT_TEXTS.footer
+      };
+      applyTexts();
+      pushCloudNow();
+      alert("Textos guardados.");
+    }
+
     function syncHeader() {
       document.getElementById("promoText").textContent = app.settings.promoText || INIT_SETTINGS.promoText;
       document.getElementById("cfgWa").value = app.settings.whatsapp || "";
@@ -2096,21 +1720,80 @@
       }
     }
 
+    /* Categorías editables */
+    function getAllCategories() {
+      const fromProds = app.products.map((p) => p.category).filter(Boolean);
+      return Array.from(new Set([...(app.categories || []), ...fromProds])).sort();
+    }
+
     function buildFilterBars() {
+      const cats = getAllCategories();
       const sel = document.getElementById("catSelect");
       const prev = sel.value || "ALL";
-      const cats = [...new Set(app.products.map((p) => p.category).filter(Boolean))].sort();
       sel.innerHTML = `<option value="ALL">Todas las categorías</option>` +
         cats.map((c) => `<option value="${escH(c)}">${escH(c)}</option>`).join("");
       if (cats.includes(prev)) sel.value = prev;
 
-      const brands = ["ALL", ...new Set(app.products.map((p) => p.brand).filter(Boolean)).sort()];
+      const pCat = document.getElementById("pCat");
+      if (pCat) {
+        const pPrev = pCat.value;
+        pCat.innerHTML = cats.map((c) => `<option value="${escH(c)}">${escH(c)}</option>`).join("");
+        if (cats.includes(pPrev)) pCat.value = pPrev;
+      }
+
+      // CORREGIDO: Array.from(new Set(...)).sort()
+      const brands = ["ALL", ...Array.from(new Set(app.products.map((p) => p.brand).filter(Boolean))).sort()];
       document.getElementById("brandList").innerHTML = brands
         .map((b) => {
           const label = b === "ALL" ? "Todas las marcas" : b;
           const act = app.brand === b ? "active" : "";
           return `<button type="button" class="chip ${act}" onclick="setBrand('${escJ(b)}')">${escH(label)}</button>`;
         }).join("");
+    }
+
+    function renderCatsAdmin() {
+      const cats = getAllCategories();
+      document.getElementById("catRows").innerHTML = cats.map((c) => {
+        const count = app.products.filter((p) => p.category === c).length;
+        return `
+          <tr>
+            <td><strong>${escH(c)}</strong></td>
+            <td>${count}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn-s" style="padding:4px 8px; font-size:0.78rem;" onclick="renameCategory('${escJ(c)}')">Renombrar</button>
+              <button type="button" class="btn-d" onclick="deleteCategory('${escJ(c)}')">Eliminar</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function addCategory() {
+      const name = document.getElementById("newCatName").value.trim();
+      if (!name) return alert("Escribí el nombre de la categoría.");
+      if (!app.categories.includes(name)) {
+        app.categories.push(name);
+      }
+      document.getElementById("newCatName").value = "";
+      buildFilterBars();
+      renderCatsAdmin();
+      pushCloudNow();
+    }
+
+    function renameCategory(oldName) {
+      const next = prompt("Nuevo nombre para la categoría:", oldName);
+      if (!next || !next.trim() || next.trim() === oldName) return;
+      const newName = next.trim();
+      app.categories = app.categories.map((c) => (c === oldName ? newName : c));
+      if (!app.categories.includes(newName)) app.categories.push(newName);
+      app.products.forEach((p) => { if (p.category === oldName) p.category = newName; });
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderCatsAdmin(); pushCloudNow();
+    }
+
+    function deleteCategory(name) {
+      if (!confirm(`¿Eliminar la categoría "${name}"? Los productos pasarán a "General".`)) return;
+      app.categories = app.categories.filter((c) => c !== name);
+      app.products.forEach((p) => { if (p.category === name) p.category = "General"; });
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderCatsAdmin(); pushCloudNow();
     }
 
     function setBrand(b) {
@@ -2153,7 +1836,7 @@
         const now = itemFinal(p);
         const art = document.createElement("article");
         art.className = "item-card fade-item";
-        if (idx < 16) art.style.transitionDelay = `${(idx % 4) * 40}ms`;
+        if (idx < 16) art.style.transitionDelay = `${(idx % 4) * 35}ms`;
         art.innerHTML = `
           <div>
             <div class="meta-tags">
@@ -2179,6 +1862,62 @@
       observeFades();
     }
 
+    /* Redes Sociales */
+    function renderSocials() {
+      const pub = document.getElementById("publicSocialGrid");
+      const adm = document.getElementById("socialAdmRows");
+      const list = Array.isArray(app.socials) ? app.socials : [];
+
+      if (!list.length) {
+        pub.innerHTML = `<div class="empty-box fade-item">Próximamente agregaremos nuestras redes sociales.</div>`;
+        adm.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Sin redes cargadas.</td></tr>`;
+        observeFades();
+        return;
+      }
+
+      pub.innerHTML = list.map((s) => `
+        <a href="${escH(s.url)}" target="_blank" rel="noopener" class="social-card fade-item">
+          <div class="social-icon">${escH(s.icon || "🔗")}</div>
+          <div>
+            <strong>${escH(s.name)}</strong>
+            <span>${escH(s.user || "Abrir enlace")}</span>
+          </div>
+        </a>`).join("");
+
+      adm.innerHTML = list.map((s, idx) => `
+        <tr>
+          <td>${escH(s.icon || "🔗")} <strong>${escH(s.name)}</strong></td>
+          <td>${escH(s.user)}</td>
+          <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escH(s.url)}</td>
+          <td><button type="button" class="btn-d" onclick="deleteSocial(${idx})">Eliminar</button></td>
+        </tr>`).join("");
+
+      observeFades();
+    }
+
+    function addSocial() {
+      const name = document.getElementById("socName").value.trim();
+      const user = document.getElementById("socUser").value.trim();
+      const url = document.getElementById("socUrl").value.trim();
+      const icon = document.getElementById("socIcon").value.trim() || "🔗";
+      if (!name || !url) return alert("Completá nombre y link.");
+      app.socials.push({ id: "soc-" + Date.now(), name, user, url, icon });
+      document.getElementById("socName").value = "";
+      document.getElementById("socUser").value = "";
+      document.getElementById("socUrl").value = "";
+      document.getElementById("socIcon").value = "";
+      renderSocials();
+      pushCloudNow();
+    }
+
+    function deleteSocial(idx) {
+      if (!confirm("¿Eliminar esta red social?")) return;
+      app.socials.splice(idx, 1);
+      renderSocials();
+      pushCloudNow();
+    }
+
+    /* Carrito */
     function addCart(id) {
       const found = app.cart.find((x) => x.id === id);
       if (found) found.qty += 1;
@@ -2247,7 +1986,7 @@
     function buildWaText() {
       if (!app.cart.length) return "";
       const { total, saved } = getCartSummary();
-      const lines = ["*Pedido ONTECH*"];
+      const lines = [`*Pedido ${app.texts.brandName || "ONTECH"}*`];
       if (keyValid()) lines.push(`Cuenta: #${app.activeKey}`);
       app.cart.forEach((c) => {
         const p = app.products.find((x) => x.id === c.id);
@@ -2284,7 +2023,7 @@
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(17);
-      doc.text("ONTECH — Catálogo Completo", 36, 35);
+      doc.text(`${app.texts.brandName || "ONTECH"} — Catálogo Completo`, 36, 35);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
       doc.text(`Actualizado: ${new Date().toLocaleDateString("es-AR")} · ${app.products.length} productos`, 36, 54);
@@ -2352,7 +2091,7 @@
       }
       closeModal("pinModal");
       document.getElementById("adminBox").style.display = "block";
-      renderAdmProds(); renderSales(); renderKeys(); renderGallery();
+      renderAdmProds(); renderCatsAdmin(); renderSales(); renderKeys(); renderSocials();
       document.getElementById("adminBox").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -2405,7 +2144,7 @@
     function renderAdmProds() {
       const q = normTxt(document.getElementById("admSearch").value);
       const list = app.products.filter((p) => !q || normTxt(`${p.name} ${p.brand} ${p.category}`).includes(q));
-      document.getElementById("admProdRows").innerHTML = list.slice(0, 120).map((p) => `
+      document.getElementById("admProdRows").innerHTML = list.slice(0, 150).map((p) => `
         <tr>
           <td>${escH(p.name)}</td>
           <td>${escH(p.brand)}</td>
@@ -2428,14 +2167,14 @@
     function addProd() {
       const name = document.getElementById("pName").value.trim();
       const brand = document.getElementById("pBrand").value.trim() || "Varios";
-      const category = document.getElementById("pCat").value;
+      const category = document.getElementById("pCat").value || "General";
       const quality = document.getElementById("pQual").value.trim();
       const price = Number(document.getElementById("pPrice").value);
       if (!name || !price) return alert("Completá nombre y precio.");
       app.products.unshift({ id: "c-" + Date.now(), name, brand, category, quality, price });
       document.getElementById("pName").value = "";
       document.getElementById("pPrice").value = "";
-      buildFilterBars(); renderGrid(); renderAdmProds(); pushCloudNow();
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderCatsAdmin(); pushCloudNow();
     }
 
     function editPrice(id) {
@@ -2452,7 +2191,7 @@
     function delProd(id) {
       if (!confirm("¿Eliminar este producto del catálogo?")) return;
       app.products = app.products.filter((x) => x.id !== id);
-      buildFilterBars(); renderGrid(); renderAdmProds(); renderDock(); pushCloudNow();
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderDock(); renderCatsAdmin(); pushCloudNow();
     }
 
     function bulkPrice() {
@@ -2471,7 +2210,7 @@
       renderGrid(); renderAdmProds(); renderDock(); pushCloudNow();
     }
 
-    /* Ventas del día con eliminación */
+    /* Ventas del día */
     function registerSale() {
       const id = document.getElementById("saleSelect").value;
       const qty = Math.max(1, Number(document.getElementById("saleQty").value) || 1);
@@ -2523,7 +2262,7 @@
         </tr>`).join("");
     }
 
-    /* Lectura completa de PDF */
+    /* Lectura de PDF */
     async function readPdf(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
@@ -2590,11 +2329,11 @@
       app.products = app.pdfItems.concat(app.products);
       app.pdfItems = [];
       document.getElementById("pdfPreview").style.display = "none";
-      buildFilterBars(); renderGrid(); renderAdmProds(); pushCloudNow();
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderCatsAdmin(); pushCloudNow();
       alert("Productos sumados al catálogo.");
     }
 
-    /* Logo, fondo del Hero y Galería */
+    /* Logo y fondo Hero */
     function fileToDataUrl(file) {
       return new Promise((res, rej) => {
         const r = new FileReader();
@@ -2615,7 +2354,6 @@
         navLogo.style.display = "none";
         footerLogo.style.display = "none";
       }
-
       const bg = localStorage.getItem("ontech_hero_bg") || DEFAULT_HERO_BG;
       document.getElementById("heroBg").style.backgroundImage = `url("${bg}")`;
     }
@@ -2652,66 +2390,19 @@
       db.ref("ontech/branding/heroBg").remove().catch(() => {});
     }
 
-    async function uploadGalleryPhoto() {
-      const f = document.getElementById("photoInput").files[0];
-      const title = document.getElementById("photoTitle").value.trim() || "Trabajo ONTECH";
-      if (!f) return alert("Elegí una foto.");
-      const url = await fileToDataUrl(f);
-      const id = "g-" + Date.now();
-      app.gallery[id] = { title, url };
-      document.getElementById("photoTitle").value = "";
-      document.getElementById("photoInput").value = "";
-      renderGallery();
-      pushCloudNow();
-    }
-
-    function deleteGalleryPhoto(id) {
-      if (!confirm("¿Eliminar esta foto de la galería?")) return;
-      delete app.gallery[id];
-      renderGallery();
-      pushCloudNow();
-    }
-
-    function renderGallery() {
-      const entries = Object.entries(app.gallery || {}).reverse();
-      const pub = document.getElementById("publicGalleryGrid");
-      const adm = document.getElementById("adminGalleryGrid");
-
-      if (!entries.length) {
-        pub.innerHTML = `<div class="empty-box fade-item">Próximamente subiremos fotos de trabajos y repuestos.</div>`;
-        adm.innerHTML = `<div class="empty-box">No hay fotos cargadas todavía.</div>`;
-        observeFades();
-        return;
-      }
-
-      pub.innerHTML = entries.map(([, g]) => `
-        <div class="gallery-card fade-item">
-          <img src="${g.url}" alt="${escH(g.title)}" />
-          <div class="gallery-cap"><span>${escH(g.title)}</span></div>
-        </div>`).join("");
-
-      adm.innerHTML = entries.map(([id, g]) => `
-        <div class="gallery-card">
-          <img src="${g.url}" alt="${escH(g.title)}" />
-          <div class="gallery-cap">
-            <span>${escH(g.title)}</span>
-            <button type="button" class="btn-d" onclick="deleteGalleryPhoto('${escJ(id)}')">Eliminar</button>
-          </div>
-        </div>`).join("");
-
-      observeFades();
-    }
-
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function pushCloudNow() {
       return db.ref("ontech").update({
         products: app.products,
+        categories: app.categories,
+        socials: app.socials,
+        theme: app.theme,
+        texts: app.texts,
         settings: app.settings,
         keys: app.keys,
-        sales: app.sales,
-        gallery: app.gallery
+        sales: app.sales
       }).then(() => {
         document.getElementById("adminCloudMsg").textContent = "Guardado en la nube ✓";
       }).catch(() => {
@@ -2724,24 +2415,30 @@
         const d = snap.val();
         if (d) {
           if (Array.isArray(d.products) && d.products.length) app.products = d.products;
+          if (Array.isArray(d.categories) && d.categories.length) app.categories = d.categories;
+          if (Array.isArray(d.socials) && d.socials.length) app.socials = d.socials;
+          if (d.theme) app.theme = { ...DEFAULT_THEME, ...d.theme };
+          if (d.texts) app.texts = { ...DEFAULT_TEXTS, ...d.texts };
           if (d.settings) app.settings = { ...INIT_SETTINGS, ...d.settings };
           if (Array.isArray(d.keys) && d.keys.length) app.keys = d.keys;
           if (d.sales) app.sales = d.sales;
-          if (d.gallery) app.gallery = d.gallery;
           if (d.branding?.logo) localStorage.setItem("ontech_logo", d.branding.logo);
           if (d.branding?.heroBg) localStorage.setItem("ontech_hero_bg", d.branding.heroBg);
-          applyBranding();
-          syncHeader(); buildFilterBars(); renderGrid(); renderDock(); renderAdmProds(); renderSales(); renderKeys(); renderGallery();
+          applyTheme(); applyTexts(); applyBranding();
+          syncHeader(); buildFilterBars(); renderGrid(); renderDock(); renderSocials();
+          renderAdmProds(); renderCatsAdmin(); renderSales(); renderKeys();
         }
       }, () => {});
     }
 
+    applyTheme();
+    applyTexts();
     applyBranding();
     syncHeader();
     buildFilterBars();
     renderGrid();
     renderDock();
-    renderGallery();
+    renderSocials();
     observeFades();
     initCloud();
   </script>
