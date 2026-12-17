@@ -220,23 +220,10 @@
       text-align: center;
       box-shadow: 0 20px 44px rgba(11, 46, 89, 0.22);
     }
-    .stat-item {
-      padding: 8px;
-      transition: transform 0.3s var(--ease);
-    }
+    .stat-item { padding: 8px; transition: transform 0.3s var(--ease); }
     .stat-item:hover { transform: translateY(-4px); }
-    .stat-num {
-      font-size: clamp(2rem, 3.6vw, 2.8rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      margin-bottom: 6px;
-    }
-    .stat-label {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.86);
-      font-weight: 600;
-    }
+    .stat-num { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 6px; }
+    .stat-label { font-size: 0.9rem; color: rgba(255, 255, 255, 0.86); font-weight: 600; }
 
     /* Redes Sociales */
     .section-space { margin-top: 52px; }
@@ -794,26 +781,8 @@
       { key: "3312", holder: "Cliente #3312" }
     ];
 
-    const INIT_PRODUCTS = [
-      { id: "m-sam-16", name: "Módulo Samsung A13 4G Flex M336B Original", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 23597.15 },
-      { id: "m-mot-7", name: "Módulo Moto E13", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22977.25 },
-      { id: "m-sam-15", name: "Módulo Samsung A12 / M12 Universal (F12 M12 A02 M127)", brand: "Samsung", category: "Módulos de Pantalla", quality: "Universal", price: 21117.53 },
-      { id: "m-sam-19", name: "Módulo Incell Samsung A15 4G-5G S/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 26696.68 },
-      { id: "m-ip-32", name: "Módulo iPhone 13 OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 82473.04 },
-      { id: "m-sam-4", name: "Módulo Samsung A03 - A03S - A02S - A04E Universal", brand: "Samsung", category: "Módulos de Pantalla", quality: "Universal", price: 21014.21 },
-      { id: "m-mot-12", name: "Módulo Moto E32 / G22", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22977.25 },
-      { id: "m-xia-11", name: "Módulo Xiaomi Note 13 4G Incell", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 32346.49 },
-      { id: "b-sam-10", name: "Bateria Royal Samsung A10 / M10 / A7 2018", brand: "Samsung", category: "Baterías", quality: "Royal", price: 17000.00 },
-      { id: "m-sam-8", name: "Módulo Samsung A05 / A055", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-sam-1", name: "Módulo Samsung A01 Core", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 21530.80 },
-      { id: "m-sam-17", name: "Módulo Samsung A14 5G 146B / 145F", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 22646.63 },
-      { id: "m-sam-20", name: "Módulo Samsung A15 4G-5G S/M OLED Pantalla Grande", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 85339.69 },
-      { id: "m-ip-20", name: "Módulo iPhone 11 IC Remov Mecánico", brand: "iPhone", category: "Módulos de Pantalla", quality: "IC Remov", price: 29796.20 },
-      { id: "fh-sam-6", name: "Flex Sensor de Huella Samsung A50", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8000.00 },
-      { id: "fh-sam-7", name: "Flex Sensor de Huella Samsung A52", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8000.00 },
-      { id: "fp-sam-23", name: "Flex Volumen Samsung A22 4G", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 905.08 },
-      { id: "va-1", name: "Pin de Carga c/Placa Moto G3", brand: "Motorola", category: "Pines de Carga", quality: "", price: 1449.26 }
-    ];
+    // VACÍO para que nunca vuelvan a aparecer los 18 productos de ejemplo
+    const INIT_PRODUCTS = [];
 
     let app = {
       products: INIT_PRODUCTS.slice(),
@@ -1153,13 +1122,9 @@
     }
 
     function setBrand(b) { app.brand = b; buildFilterBars(); renderGrid(); }
+    function toggleShowAll() { app.showAll = !app.showAll; renderGrid(); }
 
-    function toggleShowAll() {
-      app.showAll = !app.showAll;
-      renderGrid();
-    }
-
-    /* Render grilla: por defecto SOLO 10 más vendidos */
+    /* Render grilla */
     function renderGrid() {
       const inputEl = document.getElementById("qInput");
       const q = inputEl.value;
@@ -1180,7 +1145,10 @@
       const list = (!isFiltering && !app.showAll) ? matched.slice(0, 10) : matched;
       const btnAll = document.getElementById("btnToggleAll");
 
-      if (!isFiltering && !app.showAll) {
+      if (!app.products.length) {
+        document.getElementById("totalLabel").textContent = "Catálogo vacío (0 productos)";
+        btnAll.style.display = "none";
+      } else if (!isFiltering && !app.showAll) {
         document.getElementById("totalLabel").textContent = `🔥 Lo más vendido (${list.length} destacados de ${app.products.length})`;
         btnAll.style.display = "inline-block";
         btnAll.textContent = "Ver todo el catálogo";
@@ -1195,7 +1163,7 @@
 
       const grid = document.getElementById("prodGrid");
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-box">No se encontraron repuestos con ese filtro.</div>`;
+        grid.innerHTML = `<div class="empty-box">${app.products.length ? "No se encontraron repuestos con ese filtro." : "Todavía no hay productos cargados. Entrá al panel admin para cargar tu PDF o agregar productos."}</div>`;
         return;
       }
 
@@ -1621,8 +1589,15 @@
 
     function pushCloudNow() {
       return db.ref("ontech").update({
-        products: app.products, categories: app.categories, socials: app.socials,
-        theme: app.theme, texts: app.texts, settings: app.settings, keys: app.keys, sales: app.sales
+        products: app.products,
+        catalogCleared: app.products.length === 0,
+        categories: app.categories,
+        socials: app.socials,
+        theme: app.theme,
+        texts: app.texts,
+        settings: app.settings,
+        keys: app.keys,
+        sales: app.sales
       }).then(() => { document.getElementById("adminCloudMsg").textContent = "Guardado en la nube ✓"; })
         .catch(() => { document.getElementById("adminCloudMsg").textContent = "Guardado localmente"; });
     }
@@ -1631,7 +1606,11 @@
       db.ref("ontech").on("value", (snap) => {
         const d = snap.val();
         if (d) {
-          if (Array.isArray(d.products) && d.products.length) app.products = d.products;
+          if (Object.prototype.hasOwnProperty.call(d, "products")) {
+            app.products = Array.isArray(d.products) ? d.products : [];
+          } else if (d.catalogCleared) {
+            app.products = [];
+          }
           if (Array.isArray(d.categories) && d.categories.length) app.categories = d.categories;
           if (Array.isArray(d.socials) && d.socials.length) app.socials = d.socials;
           if (d.theme) app.theme = { ...DEFAULT_THEME, ...d.theme };
