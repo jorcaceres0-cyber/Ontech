@@ -781,11 +781,19 @@
       { key: "3312", holder: "Cliente #3312" }
     ];
 
-    // VACÍO para que nunca vuelvan a aparecer los 18 productos de ejemplo
     const INIT_PRODUCTS = [];
 
+    let cachedProducts = [];
+    try {
+      cachedProducts = JSON.parse(localStorage.getItem("ontech_products_cache") || "[]");
+    } catch (e) {
+      cachedProducts = [];
+    }
+
+    let cloudLoaded = false;
+
     let app = {
-      products: INIT_PRODUCTS.slice(),
+      products: Array.isArray(cachedProducts) ? cachedProducts : INIT_PRODUCTS.slice(),
       categories: INIT_CATEGORIES.slice(),
       socials: INIT_SOCIALS.slice(),
       theme: { ...DEFAULT_THEME },
@@ -799,6 +807,12 @@
       activeKey: localStorage.getItem("ontech_key") || "",
       pdfItems: []
     };
+
+    function saveProductsCache() {
+      try {
+        localStorage.setItem("ontech_products_cache", JSON.stringify(app.products));
+      } catch (e) {}
+    }
 
     /* Clasificación inteligente */
     function autoCategorize(name) {
@@ -1146,7 +1160,7 @@
       const btnAll = document.getElementById("btnToggleAll");
 
       if (!app.products.length) {
-        document.getElementById("totalLabel").textContent = "Catálogo vacío (0 productos)";
+        document.getElementById("totalLabel").textContent = cloudLoaded ? "Catálogo vacío (0 productos)" : "Cargando catálogo...";
         btnAll.style.display = "none";
       } else if (!isFiltering && !app.showAll) {
         document.getElementById("totalLabel").textContent = `🔥 Lo más vendido (${list.length} destacados de ${app.products.length})`;
@@ -1163,7 +1177,10 @@
 
       const grid = document.getElementById("prodGrid");
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-box">${app.products.length ? "No se encontraron repuestos con ese filtro." : "Todavía no hay productos cargados. Entrá al panel admin para cargar tu PDF o agregar productos."}</div>`;
+        const emptyMsg = app.products.length
+          ? "No se encontraron repuestos con ese filtro."
+          : (cloudLoaded ? "Todavía no hay productos cargados. Entrá al panel admin para cargar tu PDF o agregar productos." : "Cargando catálogo...");
+        grid.innerHTML = `<div class="empty-box">${emptyMsg}</div>`;
         return;
       }
 
@@ -1588,6 +1605,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function pushCloudNow() {
+      saveProductsCache();
       return db.ref("ontech").update({
         products: app.products,
         catalogCleared: app.products.length === 0,
@@ -1604,12 +1622,15 @@
 
     function initCloud() {
       db.ref("ontech").on("value", (snap) => {
+        cloudLoaded = true;
         const d = snap.val();
         if (d) {
           if (Object.prototype.hasOwnProperty.call(d, "products")) {
             app.products = Array.isArray(d.products) ? d.products : [];
+            saveProductsCache();
           } else if (d.catalogCleared) {
             app.products = [];
+            saveProductsCache();
           }
           if (Array.isArray(d.categories) && d.categories.length) app.categories = d.categories;
           if (Array.isArray(d.socials) && d.socials.length) app.socials = d.socials;
@@ -1623,8 +1644,13 @@
           applyTheme(); applyTexts(); applyBranding(); syncHeader();
           buildFilterBars(); renderGrid(); renderDock(); renderSocials();
           renderAdmProds(); renderCatsAdmin(); renderSales(); renderKeys();
+        } else {
+          renderGrid();
         }
-      }, () => {});
+      }, () => {
+        cloudLoaded = true;
+        renderGrid();
+      });
     }
 
     applyTheme(); applyTexts(); applyBranding(); syncHeader();
