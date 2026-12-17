@@ -46,17 +46,13 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Animaciones suaves de aparición */
     .fade-item {
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
       will-change: opacity, transform;
     }
-    .fade-item.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .fade-item.visible { opacity: 1; transform: translateY(0); }
 
     @keyframes heroZoom {
       from { transform: scale(1.06); }
@@ -67,662 +63,257 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-    /* NAV superior */
+    /* NAV */
     .nav-top {
-      position: sticky;
-      top: 0;
-      z-index: 60;
+      position: sticky; top: 0; z-index: 60;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
       transition: box-shadow 0.3s var(--ease);
     }
-    .nav-top.scrolled {
-      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
-    }
+    .nav-top.scrolled { box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06); }
     .nav-inner {
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
-      user-select: none;
-    }
-    .logo-img {
-      height: var(--logo-size);
-      width: auto;
-      max-width: 160px;
-      object-fit: contain;
-      border-radius: 8px;
-      display: none;
-    }
-    .logo-title {
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--brand);
-    }
-    .logo-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-      display: block;
-      margin-top: -4px;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .logo-img { height: var(--logo-size); width: auto; max-width: 160px; object-fit: contain; border-radius: 8px; display: none; }
+    .logo-title { font-size: 1.55rem; font-weight: 900; letter-spacing: -0.03em; color: var(--brand); }
+    .logo-sub { font-size: 0.8rem; color: var(--muted); font-weight: 600; display: block; margin-top: -4px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-ghost {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.22s var(--ease);
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; transition: all 0.22s var(--ease);
     }
-    .btn-ghost:hover {
-      border-color: var(--brand-2);
-      color: var(--brand);
-      transform: translateY(-1px);
-    }
-    .btn-ghost.active-acc {
-      background: var(--ok-bg);
-      color: var(--ok);
-      border-color: #a7f3d0;
-    }
+    .btn-ghost:hover { border-color: var(--brand-2); color: var(--brand); transform: translateY(-1px); }
+    .btn-ghost.active-acc { background: var(--ok-bg); color: var(--ok); border-color: #a7f3d0; }
 
-    /* HERO con foto de fondo */
+    /* HERO */
     .hero-full {
-      position: relative;
-      min-height: 50vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      background: #0b192c;
-      color: #ffffff;
-      margin-bottom: 28px;
+      position: relative; min-height: 48vh; display: flex; align-items: center;
+      overflow: hidden; background: #0b192c; color: #ffffff; margin-bottom: 28px;
     }
     .hero-bg {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image: url("https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1800&q=80");
-      background-size: cover;
-      background-position: center;
-      filter: brightness(0.45);
+      background-size: cover; background-position: center; filter: brightness(0.45);
       animation: heroZoom 14s var(--ease) forwards;
     }
     .hero-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(120deg, rgba(8, 22, 43, 0.88) 0%, rgba(11, 46, 89, 0.62) 58%, rgba(8, 22, 43, 0.78) 100%);
     }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 60px 0;
-      max-width: 760px;
-      animation: upSoft 0.8s var(--ease) both;
-    }
+    .hero-content { position: relative; z-index: 2; padding: 54px 0; max-width: 760px; animation: upSoft 0.8s var(--ease) both; }
     .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      margin-bottom: 16px;
-      backdrop-filter: blur(6px);
+      display: inline-block; font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; padding: 6px 13px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      margin-bottom: 16px; backdrop-filter: blur(6px);
     }
-    .hero-content h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      margin-bottom: 14px;
-    }
-    .hero-content p {
-      font-size: 1.02rem;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 620px;
-      margin-bottom: 22px;
-    }
-    .hero-btns {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .hero-content h1 { font-size: clamp(2.05rem, 4.5vw, 3.25rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 14px; }
+    .hero-content p { font-size: 1rem; color: rgba(255, 255, 255, 0.88); max-width: 620px; margin-bottom: 22px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .btn-hero-main {
-      background: #ffffff;
-      color: var(--brand);
-      border: none;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
+      background: #ffffff; color: var(--brand); border: none; padding: 12px 22px;
+      border-radius: 12px; font-size: 0.92rem; font-weight: 800; cursor: pointer; text-decoration: none;
       transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
     }
-    .btn-hero-main:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-    }
+    .btn-hero-main:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24); }
     .btn-hero-sec {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      backdrop-filter: blur(8px);
-      transition: all 0.22s var(--ease);
+      background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 12px 20px; border-radius: 12px; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; backdrop-filter: blur(8px); transition: all 0.22s var(--ease);
     }
-    .btn-hero-sec:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-2px);
-    }
+    .btn-hero-sec:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
     .hero-status-pill {
-      margin-top: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.92);
+      margin-top: 18px; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
     }
+
+    /* TARJETAS DE CATEGORÍAS CON ÍCONOS */
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .section-head h2 { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; }
+    .section-head p { font-size: 0.9rem; color: var(--muted); }
+    .cat-cards {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px; margin-bottom: 24px;
+    }
+    .cat-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 14px; cursor: pointer; display: flex; flex-direction: column;
+      gap: 6px; transition: all 0.24s var(--ease); text-align: left;
+    }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--brand-2); }
+    .cat-card.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+    .cat-card .cat-ico { font-size: 1.6rem; line-height: 1; }
+    .cat-card strong { font-size: 0.9rem; font-weight: 800; line-height: 1.2; }
+    .cat-card span { font-size: 0.78rem; opacity: 0.75; }
 
     /* Buscador y filtros */
     .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
-    .search-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .search-input {
-      flex: 1 1 280px;
-      padding: 12px 16px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      font-size: 0.95rem;
-      color: var(--ink);
-      transition: all 0.2s var(--ease);
+      flex: 1 1 280px; padding: 12px 16px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface-alt); font-size: 0.95rem; color: var(--ink); transition: all 0.2s var(--ease);
     }
-    .search-input:focus {
-      outline: none;
-      background: #ffffff;
-      border-color: var(--brand-2);
-      box-shadow: 0 0 0 3px rgba(22, 82, 150, 0.12);
-    }
+    .search-input:focus { outline: none; background: #ffffff; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(22, 82, 150, 0.12); }
     .select-cat {
-      padding: 12px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
+      padding: 12px 14px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface-alt); font-size: 0.9rem; font-weight: 700; color: var(--ink); cursor: pointer;
     }
-    .chips-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-top: 12px;
-      padding-bottom: 2px;
-    }
+    .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 2px; }
     .chip {
-      flex: 0 0 auto;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); font-size: 0.82rem; font-weight: 700; cursor: pointer;
       transition: all 0.2s var(--ease);
     }
-    .chip:hover {
-      border-color: var(--brand-2);
-      transform: translateY(-1px);
-    }
-    .chip.active {
-      background: var(--brand);
-      color: #ffffff;
-      border-color: var(--brand);
-    }
+    .chip:hover { border-color: var(--brand-2); transform: translateY(-1px); }
+    .chip.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
 
     .catalog-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 600;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; font-size: 0.88rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; gap: 8px;
     }
 
-    /* Grilla de productos */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
-      gap: 16px;
-    }
+    /* Grilla */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 16px; }
     .item-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
       transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease), border-color 0.26s var(--ease);
     }
-    .item-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-      border-color: #cbd5e1;
-    }
-    .meta-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .pill {
-      font-size: 0.69rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
+    .item-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #cbd5e1; }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .pill { font-size: 0.69rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.02em; }
     .pill-cat { background: #e8f1fb; color: var(--brand); }
     .pill-brand { background: var(--surface-alt); color: #334155; }
     .pill-qual { background: #e0f2fe; color: var(--accent); }
-    .item-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-    .item-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-    .price-strike {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-    .price-now {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--ink);
-    }
+    .item-title { font-size: 0.96rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .price-strike { display: block; font-size: 0.78rem; color: var(--muted); text-decoration: line-through; }
+    .price-now { font-size: 1.2rem; font-weight: 900; color: var(--ink); }
     .btn-add {
-      background: var(--brand);
-      color: #ffffff;
-      border: none;
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--brand); color: #ffffff; border: none; padding: 10px 15px;
+      border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
       transition: background 0.2s var(--ease), transform 0.16s var(--ease);
     }
     .btn-add:hover { background: var(--brand-2); }
     .btn-add:active { transform: scale(0.96); }
 
+    /* ESTADÍSTICAS ANIMADAS */
+    .stats-band {
+      margin-top: 52px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 36px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(11, 46, 89, 0.22);
+    }
+    .stat-item {
+      padding: 8px;
+      transition: transform 0.3s var(--ease);
+    }
+    .stat-item:hover { transform: translateY(-4px); }
+    .stat-num {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.86);
+      font-weight: 600;
+    }
+
     /* Redes Sociales */
     .section-space { margin-top: 52px; }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .section-head h2 {
-      font-size: 1.5rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-    .section-head p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
     .social-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: var(--ink);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
       transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
     }
-    .social-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-      border-color: var(--brand-2);
-    }
+    .social-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--brand-2); }
     .social-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 12px; background: var(--surface-alt);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
     }
-    .social-card strong {
-      display: block;
-      font-size: 0.96rem;
-      font-weight: 800;
-    }
-    .social-card span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .social-card strong { display: block; font-size: 0.96rem; font-weight: 800; }
+    .social-card span { font-size: 0.82rem; color: var(--muted); }
 
-    /* PANEL ADMIN (OCULTO HASTA 5 CLICS EN DERECHOS RESERVADOS O /2009 + PIN) */
+    /* PANEL ADMIN */
     #adminBox {
-      display: none;
-      background: var(--surface);
-      border: 2px solid var(--brand);
-      border-radius: 18px;
-      padding: 24px;
-      margin: 26px 0;
-      box-shadow: 0 18px 42px rgba(11, 46, 89, 0.14);
-      animation: upSoft 0.3s var(--ease) both;
+      display: none; background: var(--surface); border: 2px solid var(--brand);
+      border-radius: 18px; padding: 24px; margin: 26px 0;
+      box-shadow: 0 18px 42px rgba(11, 46, 89, 0.14); animation: upSoft 0.3s var(--ease) both;
     }
-    .admin-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-    }
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .atab {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .atab.active {
-      background: var(--brand);
-      color: #ffffff;
-      border-color: var(--brand);
-    }
-    .fgrid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .admin-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .atab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-alt); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .atab.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+    .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 12px; }
     .fld { display: flex; flex-direction: column; gap: 5px; }
     .fld label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
-    .fld input, .fld select, .fld textarea {
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--ink);
-      background: #ffffff;
-    }
-    .fld input[type="color"] {
-      padding: 3px;
-      height: 40px;
-      cursor: pointer;
-    }
-    .btn-p {
-      background: var(--brand);
-      color: #ffffff;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-s {
-      background: var(--surface-alt);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 9px 13px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-d {
-      background: var(--err-bg);
-      color: var(--err);
-      border: 1px solid #fecaca;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tbl-wrap {
-      overflow-x: auto;
-      max-height: 360px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
+    .fld input, .fld select, .fld textarea { padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); font-size: 0.9rem; font-family: inherit; color: var(--ink); background: #ffffff; }
+    .fld input[type="color"] { padding: 3px; height: 40px; cursor: pointer; }
+    .btn-p { background: var(--brand); color: #ffffff; border: none; padding: 9px 15px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .btn-s { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--line); padding: 9px 13px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .btn-d { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .tbl-wrap { overflow-x: auto; max-height: 390px; border: 1px solid var(--line); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; }
-    th { background: var(--surface-alt); position: sticky; top: 0; }
-    .card-box {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      background: var(--bg);
-      margin-bottom: 14px;
-    }
+    th { background: var(--surface-alt); position: sticky; top: 0; z-index: 2; }
+    .card-box { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--bg); margin-bottom: 14px; }
 
     /* Footer */
-    footer {
-      margin-top: 56px;
-      border-top: 1px solid var(--line);
-      background: var(--surface);
-    }
+    footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--surface); }
     .footer-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 26px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: var(--muted);
+      max-width: 1240px; margin: 0 auto; padding: 26px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      font-size: 0.86rem; color: var(--muted);
     }
-    #secretTrigger {
-      user-select: none;
-      cursor: default;
-    }
+    #secretTrigger { user-select: none; cursor: default; }
 
-    /* Barra flotante de carrito */
+    /* Dock */
     .dock {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 13px 20px;
-      z-index: 80;
-      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.22);
+      position: fixed; left: 0; right: 0; bottom: 0; background: #0f172a; color: #ffffff;
+      padding: 13px 20px; z-index: 80; box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.22);
     }
-    .dock-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn-light {
-      background: #ffffff;
-      color: var(--ink);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-wa {
-      background: #16a34a;
-      color: #ffffff;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .dock-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .btn-light { background: #ffffff; color: var(--ink); border: none; padding: 9px 14px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .btn-wa { background: #16a34a; color: #ffffff; border: none; padding: 9px 15px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
 
     /* Modales */
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.56);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 120;
-      backdrop-filter: blur(3px);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      z-index: 120; backdrop-filter: blur(3px);
     }
     .modal-bg.open { display: flex; }
     .modal-card {
-      background: var(--surface);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 540px;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24);
-      animation: upSoft 0.24s var(--ease) both;
+      background: var(--surface); border-radius: 18px; width: 100%; max-width: 540px;
+      max-height: 86vh; overflow-y: auto; padding: 22px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24); animation: upSoft 0.24s var(--ease) both;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-    .x-btn {
-      width: 32px; height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .x-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-alt); font-weight: 800; cursor: pointer; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
     .qty-ctrl { display: flex; align-items: center; gap: 6px; }
-    .qbtn {
-      width: 26px; height: 26px;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .empty-box {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: 16px;
-      color: var(--muted);
-    }
+    .qbtn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface-alt); font-weight: 800; cursor: pointer; }
+    .empty-box { grid-column: 1 / -1; text-align: center; padding: 40px 16px; background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -732,12 +323,11 @@
     <div class="container nav-inner">
       <a href="#" class="logo-wrap">
         <img id="navLogo" class="logo-img" alt="Logo" />
-        <div id="navBrandText">
+        <div>
           <span class="logo-title" id="brandNameText">ONTECH</span>
           <span class="logo-sub" id="brandSubText">Repuestos y módulos</span>
         </div>
       </a>
-
       <div class="nav-actions">
         <a href="#catalogo" class="btn-ghost">Catálogo</a>
         <a href="#redes" class="btn-ghost">Redes</a>
@@ -747,7 +337,7 @@
     </div>
   </header>
 
-  <!-- HERO CON FOTO DE FONDO -->
+  <!-- HERO -->
   <section class="hero-full">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-overlay"></div>
@@ -798,14 +388,14 @@
         <div class="fgrid">
           <div class="fld">
             <label for="pName">Nombre</label>
-            <input type="text" id="pName" placeholder="Ej: Módulo Moto E13" />
+            <input type="text" id="pName" placeholder="Ej: Tapa trasera Samsung A52" />
           </div>
           <div class="fld">
             <label for="pBrand">Marca</label>
-            <input type="text" id="pBrand" placeholder="Motorola, Samsung, iPhone..." />
+            <input type="text" id="pBrand" placeholder="Auto (o escribí)" />
           </div>
           <div class="fld">
-            <label for="pCat">Categoría</label>
+            <label for="pCat">Categoría (auto-detecta si dejás Automático)</label>
             <select id="pCat"></select>
           </div>
           <div class="fld">
@@ -819,15 +409,21 @@
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
           <button type="button" class="btn-p" onclick="addProd()">Agregar producto</button>
-          <button type="button" class="btn-s" onclick="bulkPrice()">Ajuste masivo</button>
+          <button type="button" class="btn-s" onclick="reCategorizeAll()">🤖 Reordenar categorías automáticamente</button>
+          <button type="button" class="btn-s" onclick="bulkPrice()">Ajuste masivo $</button>
+          <button type="button" class="btn-d" onclick="deleteSelectedProds()">🗑 Eliminar seleccionados</button>
+          <button type="button" class="btn-d" onclick="deleteByCategory()">Vaciar categoría...</button>
         </div>
         <div class="fld" style="margin-bottom: 10px;">
-          <input type="text" id="admSearch" placeholder="Filtrar productos..." oninput="renderAdmProds()" />
+          <input type="text" id="admSearch" placeholder="Filtrar productos para editar o borrar..." oninput="renderAdmProds()" />
         </div>
         <div class="tbl-wrap">
           <table>
             <thead>
-              <tr><th>Producto</th><th>Marca</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr>
+              <tr>
+                <th style="width:36px;"><input type="checkbox" id="chkAll" onchange="toggleSelectAll(this.checked)" /></th>
+                <th>Producto</th><th>Marca</th><th>Categoría</th><th>Precio</th><th>Acciones</th>
+              </tr>
             </thead>
             <tbody id="admProdRows"></tbody>
           </table>
@@ -839,15 +435,13 @@
         <div class="card-box">
           <h3 style="font-size: 0.96rem; margin-bottom: 8px;">Agregar nueva categoría</h3>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <input type="text" id="newCatName" placeholder="Ej: Tapas traseras, Cámaras, Flex..." style="flex:1; padding:9px 11px; border-radius:9px; border:1px solid var(--line);" />
+            <input type="text" id="newCatName" placeholder="Ej: Tapas Traseras, Cámaras, Flex..." style="flex:1; padding:9px 11px; border-radius:9px; border:1px solid var(--line);" />
             <button type="button" class="btn-p" onclick="addCategory()">Agregar categoría</button>
           </div>
         </div>
         <div class="tbl-wrap">
           <table>
-            <thead>
-              <tr><th>Categoría</th><th>Productos</th><th>Acciones</th></tr>
-            </thead>
+            <thead><tr><th>Categoría</th><th>Productos</th><th>Acciones</th></tr></thead>
             <tbody id="catRows"></tbody>
           </table>
         </div>
@@ -858,26 +452,15 @@
         <div class="card-box">
           <h3 style="font-size: 0.96rem; margin-bottom: 10px;">Registrar venta rápida</h3>
           <div class="fgrid">
-            <div class="fld">
-              <label for="saleSelect">Producto</label>
-              <select id="saleSelect"></select>
-            </div>
-            <div class="fld">
-              <label for="saleQty">Cantidad</label>
-              <input type="number" id="saleQty" min="1" value="1" />
-            </div>
-            <div class="fld">
-              <label for="saleNote">Cliente / Nota (opcional)</label>
-              <input type="text" id="saleNote" placeholder="Ej: Juan / Efectivo" />
-            </div>
+            <div class="fld"><label for="saleSelect">Producto</label><select id="saleSelect"></select></div>
+            <div class="fld"><label for="saleQty">Cantidad</label><input type="number" id="saleQty" min="1" value="1" /></div>
+            <div class="fld"><label for="saleNote">Cliente / Nota</label><input type="text" id="saleNote" placeholder="Ej: Juan / Efectivo" /></div>
           </div>
           <button type="button" class="btn-p" onclick="registerSale()">Registrar venta</button>
         </div>
         <div class="tbl-wrap">
           <table>
-            <thead>
-              <tr><th>Hora</th><th>Producto</th><th>Cant.</th><th>Total</th><th>Nota</th><th>Acción</th></tr>
-            </thead>
+            <thead><tr><th>Hora</th><th>Producto</th><th>Cant.</th><th>Total</th><th>Nota</th><th>Acción</th></tr></thead>
             <tbody id="salesRows"></tbody>
           </table>
         </div>
@@ -886,26 +469,15 @@
       <!-- TAB: CARGAR PDF -->
       <div id="tabPdf" class="tpane" style="display: none;">
         <div class="fgrid">
-          <div class="fld">
-            <label for="pdfFile">Archivo PDF</label>
-            <input type="file" id="pdfFile" accept="application/pdf" onchange="readPdf(event)" />
-          </div>
-          <div class="fld">
-            <label for="pdfPct">Aumento %</label>
-            <input type="number" id="pdfPct" value="0" />
-          </div>
-          <div class="fld">
-            <label for="pdfAdd">Suma fija $</label>
-            <input type="number" id="pdfAdd" value="0" />
-          </div>
+          <div class="fld"><label for="pdfFile">Archivo PDF</label><input type="file" id="pdfFile" accept="application/pdf" onchange="readPdf(event)" /></div>
+          <div class="fld"><label for="pdfPct">Aumento %</label><input type="number" id="pdfPct" value="0" /></div>
+          <div class="fld"><label for="pdfAdd">Suma fija $</label><input type="number" id="pdfAdd" value="0" /></div>
         </div>
         <div id="pdfPreview" style="display: none;">
           <p id="pdfSummary" style="font-weight: 700; font-size: 0.88rem; margin-bottom: 8px;"></p>
           <div class="tbl-wrap" style="margin-bottom: 10px;">
             <table>
-              <thead>
-                <tr><th>Producto</th><th>Marca</th><th>Categoría</th><th>Precio</th></tr>
-              </thead>
+              <thead><tr><th>Producto</th><th>Marca</th><th>Categoría detectada</th><th>Precio</th></tr></thead>
               <tbody id="pdfRows"></tbody>
             </table>
           </div>
@@ -916,32 +488,18 @@
       <!-- TAB: REDES SOCIALES -->
       <div id="tabSocial" class="tpane" style="display: none;">
         <div class="card-box">
-          <h3 style="font-size: 0.96rem; margin-bottom: 10px;">Agregar o editar red social</h3>
+          <h3 style="font-size: 0.96rem; margin-bottom: 10px;">Agregar red social</h3>
           <div class="fgrid">
-            <div class="fld">
-              <label for="socName">Nombre (Ej: Instagram)</label>
-              <input type="text" id="socName" placeholder="Instagram, TikTok, Facebook..." />
-            </div>
-            <div class="fld">
-              <label for="socUser">Usuario / Descripción</label>
-              <input type="text" id="socUser" placeholder="@ontech.tuc" />
-            </div>
-            <div class="fld">
-              <label for="socUrl">Link completo</label>
-              <input type="url" id="socUrl" placeholder="https://instagram.com/..." />
-            </div>
-            <div class="fld">
-              <label for="socIcon">Ícono (emoji)</label>
-              <input type="text" id="socIcon" placeholder="📸" />
-            </div>
+            <div class="fld"><label for="socName">Nombre</label><input type="text" id="socName" placeholder="Instagram, TikTok..." /></div>
+            <div class="fld"><label for="socUser">Usuario / Descripción</label><input type="text" id="socUser" placeholder="@ontech.tuc" /></div>
+            <div class="fld"><label for="socUrl">Link completo</label><input type="url" id="socUrl" placeholder="https://instagram.com/..." /></div>
+            <div class="fld"><label for="socIcon">Ícono (emoji)</label><input type="text" id="socIcon" placeholder="📸" /></div>
           </div>
           <button type="button" class="btn-p" onclick="addSocial()">Agregar red</button>
         </div>
         <div class="tbl-wrap">
           <table>
-            <thead>
-              <tr><th>Red</th><th>Usuario</th><th>Link</th><th>Acción</th></tr>
-            </thead>
+            <thead><tr><th>Red</th><th>Usuario</th><th>Link</th><th>Acción</th></tr></thead>
             <tbody id="socialAdmRows"></tbody>
           </table>
         </div>
@@ -991,7 +549,6 @@
               <button type="button" class="btn-d" onclick="removeLogo()">Quitar</button>
             </div>
           </div>
-
           <div class="card-box">
             <h3 style="font-size: 0.96rem; margin-bottom: 8px;">Foto de fondo del Hero</h3>
             <input type="file" id="heroBgInput" accept="image/*" style="width:100%; margin-bottom:10px;" />
@@ -1006,21 +563,13 @@
       <!-- TAB: CLAVES -->
       <div id="tabKeys" class="tpane" style="display: none;">
         <div class="fgrid">
-          <div class="fld">
-            <label for="newKey">Clave cliente</label>
-            <input type="text" id="newKey" placeholder="Ej: 3395" />
-          </div>
-          <div class="fld">
-            <label for="newHolder">Nombre / Cliente</label>
-            <input type="text" id="newHolder" placeholder="Ej: Cliente #3395" />
-          </div>
+          <div class="fld"><label for="newKey">Clave cliente</label><input type="text" id="newKey" placeholder="Ej: 3395" /></div>
+          <div class="fld"><label for="newHolder">Nombre / Cliente</label><input type="text" id="newHolder" placeholder="Ej: Cliente #3395" /></div>
         </div>
         <button type="button" class="btn-p" style="margin-bottom: 12px;" onclick="addKey()">Agregar clave</button>
         <div class="tbl-wrap">
           <table>
-            <thead>
-              <tr><th>Clave</th><th>Cliente</th><th>Acción</th></tr>
-            </thead>
+            <thead><tr><th>Clave</th><th>Cliente</th><th>Acción</th></tr></thead>
             <tbody id="keysRows"></tbody>
           </table>
         </div>
@@ -1029,26 +578,11 @@
       <!-- TAB: AJUSTES -->
       <div id="tabSet" class="tpane" style="display: none;">
         <div class="fgrid">
-          <div class="fld">
-            <label for="cfgWa">WhatsApp (ej: 5493815677493)</label>
-            <input type="text" id="cfgWa" />
-          </div>
-          <div class="fld">
-            <label for="cfgPin">Clave del panel</label>
-            <input type="text" id="cfgPin" value="2009" />
-          </div>
-          <div class="fld">
-            <label for="cfgMin">Mínimo 1ª compra ($)</label>
-            <input type="number" id="cfgMin" value="60000" step="1000" />
-          </div>
-          <div class="fld">
-            <label for="cfgMax">Tope descuento ($)</label>
-            <input type="number" id="cfgMax" value="2000" step="100" />
-          </div>
-          <div class="fld">
-            <label for="cfgPct">% descuento ítems chicos</label>
-            <input type="number" id="cfgPct" value="10" min="0" max="50" />
-          </div>
+          <div class="fld"><label for="cfgWa">WhatsApp (ej: 5493815677493)</label><input type="text" id="cfgWa" /></div>
+          <div class="fld"><label for="cfgPin">Clave del panel</label><input type="text" id="cfgPin" value="2009" /></div>
+          <div class="fld"><label for="cfgMin">Mínimo 1ª compra ($)</label><input type="number" id="cfgMin" value="60000" step="1000" /></div>
+          <div class="fld"><label for="cfgMax">Tope descuento ($)</label><input type="number" id="cfgMax" value="2000" step="100" /></div>
+          <div class="fld"><label for="cfgPct">% descuento ítems chicos</label><input type="number" id="cfgPct" value="10" min="0" max="50" /></div>
         </div>
         <div class="fld" style="margin-bottom: 12px;">
           <label for="cfgPromo">Texto de promoción</label>
@@ -1058,17 +592,28 @@
       </div>
     </section>
 
+    <!-- CATEGORÍAS CON ÍCONOS -->
+    <section id="catalogo" class="fade-item">
+      <div class="section-head">
+        <div>
+          <h2>Elegí una categoría</h2>
+          <p>Tocá una categoría o buscá directamente tu repuesto.</p>
+        </div>
+      </div>
+      <div id="catCards" class="cat-cards"></div>
+    </section>
+
     <!-- BUSCADOR Y FILTROS -->
-    <section id="catalogo" class="toolbar fade-item">
+    <section class="toolbar fade-item">
       <div class="search-row">
         <input
           type="search"
           id="qInput"
           class="search-input"
-          placeholder="Buscar repuesto o modelo (ej: moto e13, samsung a15, bateria, placa de carga)..."
+          placeholder="Buscar repuesto o modelo (ej: modulo a13, tapa, camara, bateria, moto e13)..."
           oninput="renderGrid()"
         />
-        <select id="catSelect" class="select-cat" onchange="renderGrid()">
+        <select id="catSelect" class="select-cat" onchange="syncCatCards(); renderGrid();">
           <option value="ALL">Todas las categorías</option>
         </select>
       </div>
@@ -1076,14 +621,34 @@
     </section>
 
     <div class="catalog-meta fade-item">
-      <span id="totalLabel">Mostrando todo el catálogo</span>
-      <span>Catálogo completo disponible</span>
+      <span id="totalLabel">Lo más vendido</span>
+      <button type="button" class="btn-ghost" id="btnToggleAll" onclick="toggleShowAll()">Ver todo el catálogo</button>
     </div>
 
-    <!-- GRILLA DE PRODUCTOS -->
+    <!-- GRILLA (POR DEFECTO: 10 MÁS VENDIDOS) -->
     <section class="grid" id="prodGrid"></section>
 
-    <!-- SECCIÓN DE REDES SOCIALES -->
+    <!-- ESTADÍSTICAS ANIMADAS -->
+    <section class="stats-band fade-item" id="statsBand">
+      <div class="stat-item">
+        <div class="stat-num" data-target="1200" data-prefix="+" data-suffix="">+1.200</div>
+        <div class="stat-label">Productos en el catálogo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="800" data-prefix="+" data-suffix="">+800</div>
+        <div class="stat-label">Ventas garantizadas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="4.9" data-prefix="" data-suffix=" ★">4.9 ★</div>
+        <div class="stat-label">Calificación de clientes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="24" data-prefix="" data-suffix=" hs">24 hs</div>
+        <div class="stat-label">Atención y envíos rápidos</div>
+      </div>
+    </section>
+
+    <!-- REDES SOCIALES -->
     <section id="redes" class="section-space">
       <div class="section-head fade-item">
         <div>
@@ -1130,10 +695,7 @@
       <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
         Ingresá tu clave si ya superaste los $60.000 en tu primera compra para aplicar descuentos en tu segunda compra.
       </p>
-      <div class="fld" style="margin-bottom: 12px;">
-        <label for="accKeyInput">Clave</label>
-        <input type="text" id="accKeyInput" placeholder="Ej: 3395" />
-      </div>
+      <div class="fld" style="margin-bottom: 12px;"><label for="accKeyInput">Clave</label><input type="text" id="accKeyInput" placeholder="Ej: 3395" /></div>
       <div id="accErr" style="font-size: 0.84rem; color: var(--err); margin-bottom: 10px;"></div>
       <div style="display: flex; gap: 8px;">
         <button type="button" class="btn-p" onclick="activateAcc()">Activar</button>
@@ -1149,10 +711,7 @@
         <h3 style="font-size: 1.06rem; font-weight: 800;">Acceso Administrador</h3>
         <button type="button" class="x-btn" onclick="closeModal('pinModal')">✕</button>
       </div>
-      <div class="fld" style="margin-bottom: 12px;">
-        <label for="pinInput">Clave</label>
-        <input type="password" id="pinInput" placeholder="Ingresá la clave" />
-      </div>
+      <div class="fld" style="margin-bottom: 12px;"><label for="pinInput">Clave</label><input type="password" id="pinInput" placeholder="Ingresá la clave" /></div>
       <div id="pinMsg" style="font-size: 0.84rem; color: var(--err); margin-bottom: 10px;"></div>
       <button type="button" class="btn-p" onclick="verifyPin()">Entrar</button>
     </div>
@@ -1168,8 +727,7 @@
       <div id="cartItems"></div>
       <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);">
         <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; margin-bottom: 12px;">
-          <span>Total:</span>
-          <span id="cartModalTotal">$0</span>
+          <span>Total:</span><span id="cartModalTotal">$0</span>
         </div>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="btn-s" onclick="copyCart()">Copiar</button>
@@ -1180,9 +738,7 @@
   </div>
 
   <script>
-    firebase.initializeApp({
-      databaseURL: "https://ontech-75b6a-default-rtdb.firebaseio.com"
-    });
+    firebase.initializeApp({ databaseURL: "https://ontech-75b6a-default-rtdb.firebaseio.com" });
     const db = firebase.database();
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1192,17 +748,12 @@
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1800&q=80";
 
     const DEFAULT_THEME = {
-      brand: "#0b2e59",
-      brand2: "#165296",
-      accent: "#0ea5e9",
-      bg: "#f6f8fb",
-      ink: "#0f172a",
-      logoSize: 38
+      brand: "#0b2e59", brand2: "#165296", accent: "#0ea5e9",
+      bg: "#f6f8fb", ink: "#0f172a", logoSize: 38
     };
 
     const DEFAULT_TEXTS = {
-      brandName: "ONTECH",
-      brandSub: "Repuestos y módulos",
+      brandName: "ONTECH", brandSub: "Repuestos y módulos",
       eyebrow: "Repuestos & Servicio Técnico",
       heroTitle: "Catálogo de repuestos para celulares",
       socialTitle: "Seguinos en redes",
@@ -1211,24 +762,23 @@
     };
 
     const INIT_SETTINGS = {
-      whatsapp: "5493815677493",
-      pin: "2009",
-      minFirstBuy: 60000,
-      maxDiscount: 2000,
-      lowDiscountPct: 10,
-      promoText:
-        "Comprando $60.000 o más en tu primera compra, activás tu cuenta con clave personal y obtenés descuentos en cualquier producto a partir de tu segunda compra (hasta $2.000 de descuento)."
+      whatsapp: "5493815677493", pin: "2009",
+      minFirstBuy: 60000, maxDiscount: 2000, lowDiscountPct: 10,
+      promoText: "Comprando $60.000 o más en tu primera compra, activás tu cuenta con clave personal y obtenés descuentos en cualquier producto a partir de tu segunda compra (hasta $2.000 de descuento)."
     };
 
     const INIT_CATEGORIES = [
       "Módulos de Pantalla",
       "Baterías",
       "Placas de Carga",
+      "Tapas Traseras",
+      "Cámaras y Lentes",
+      "Pines de Carga",
       "Flex Main",
       "Flex Power, Volumen y Flash",
       "Flex Proximidad, Speaker y NFC",
       "Flex Huella Digital y Home",
-      "Pines de Carga, Audio y Varios"
+      "Varios"
     ];
 
     const INIT_SOCIALS = [
@@ -1245,284 +795,24 @@
     ];
 
     const INIT_PRODUCTS = [
-      { id: "m-sam-1", name: "Módulo Samsung A01 Core", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 21530.80 },
-      { id: "m-sam-2", name: "Módulo Samsung A01 M (Flex Ancho)", brand: "Samsung", category: "Módulos de Pantalla", quality: "Flex Ancho", price: 21014.21 },
-      { id: "m-sam-3", name: "Módulo Samsung A01 Versión «B» Flex Fino", brand: "Samsung", category: "Módulos de Pantalla", quality: "Flex Fino", price: 24774.97 },
-      { id: "m-sam-4", name: "Módulo Samsung A03 - A03S - A02S - A04E Universal X10 5% - X20 7% - X30 10%", brand: "Samsung", category: "Módulos de Pantalla", quality: "Universal", price: 21014.21 },
-      { id: "m-sam-5", name: "Módulo Samsung A03 Core", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 21014.21 },
-      { id: "m-sam-6", name: "Módulo Samsung A04", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 21716.77 },
-      { id: "m-sam-7", name: "Módulo Samsung A04S", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 22150.70 },
-      { id: "m-sam-8", name: "Módulo Samsung A05 / A055", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-sam-9", name: "Módulo Samsung A05S (A057F)", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 26071.40 },
-      { id: "m-sam-10", name: "Módulo Samsung A06", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 24630.33 },
-      { id: "m-sam-11", name: "Módulo Samsung A07", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 25870.14 },
-      { id: "m-sam-12", name: "Módulo Samsung A10", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 20518.29 },
-      { id: "m-sam-13", name: "Módulo Samsung A10S", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 21117.53 },
-      { id: "m-sam-14", name: "Módulo Samsung A11", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 20910.89 },
-      { id: "m-sam-15", name: "Módulo Samsung A12 / M12 Universal (F12 M12 A02 M127)", brand: "Samsung", category: "Módulos de Pantalla", quality: "Universal", price: 21117.53 },
       { id: "m-sam-16", name: "Módulo Samsung A13 4G Flex M336B Original", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 23597.15 },
-      { id: "m-sam-17", name: "Módulo Samsung A14 5G 146B / 145F", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 22646.63 },
-      { id: "m-sam-18", name: "Módulo Samsung A14 5G 146P", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 35561.32 },
-      { id: "m-sam-19", name: "Módulo Incell Samsung A15 4G-5G S/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 26696.68 },
-      { id: "m-sam-20", name: "Módulo Samsung A15 4G-5G S/M OLED Pantalla Grande", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 85339.69 },
-      { id: "m-sam-21", name: "Módulo Incell Samsung A16 C/M Pantalla Grande", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 31655.92 },
-      { id: "m-sam-22", name: "Módulo Samsung A16 OLED S/M Pantalla Chica", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 73651.38 },
-      { id: "m-sam-23", name: "Módulo Incell Samsung A17", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 30209.47 },
-      { id: "m-sam-24", name: "Módulo Incell Samsung A17 con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 35581.98 },
-      { id: "m-sam-25", name: "Módulo Samsung A17 C/M Original", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 120302.33 },
-      { id: "m-sam-26", name: "Módulo Samsung A20 OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 57278.66 },
-      { id: "m-sam-27", name: "Módulo Samsung A20S C/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 25663.50 },
-      { id: "m-sam-28", name: "Módulo Samsung A21S", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 21117.53 },
-      { id: "m-sam-29", name: "Módulo Samsung A22 4G con Marco OLED", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 68017.27 },
-      { id: "m-sam-30", name: "Módulo Samsung A22 5G", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 25043.60 },
-      { id: "m-sam-31", name: "Módulo Incell Samsung A25", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 28969.66 },
-      { id: "m-sam-32", name: "Módulo Samsung A30 / A50 / A50S OLED S/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 56658.75 },
-      { id: "m-sam-33", name: "Módulo Samsung A30S OLED C/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 55625.58 },
-      { id: "m-sam-34", name: "Módulo Samsung A31 OLED C/M Pantalla Chica", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 65130.78 },
-      { id: "m-sam-35", name: "Módulo Samsung A32 4G OLED C/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 70833.91 },
-      { id: "m-sam-36", name: "Módulo Samsung A33 5G OLED C/M Pantalla Chica", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 79704.75 },
-      { id: "m-sam-37", name: "Módulo Samsung A34 5G Pantalla Chica OLED C/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 87654.00 },
-      { id: "m-sam-38", name: "Módulo Samsung A35 OLED C/M Pantalla Chica", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 87240.73 },
-      { id: "m-sam-39", name: "Módulo Samsung A36 Original 100%", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 176899.66 },
-      { id: "m-sam-40", name: "Módulo Samsung A51 Incell con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 29796.20 },
-      { id: "m-sam-41", name: "Módulo Samsung A51 OLED Pantalla Completa C/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 71908.41 },
-      { id: "m-sam-42", name: "Módulo Samsung A52 / A52S OLED C/M Pantalla Grande", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 79388.60 },
-      { id: "m-sam-43", name: "Módulo Samsung A53 OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 82968.55 },
-      { id: "m-sam-44", name: "Módulo Samsung A54 5G OLED C/M Pantalla Completa", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 81558.27 },
-      { id: "m-sam-45", name: "Módulo Samsung A70 Incell con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 29796.20 },
-      { id: "m-sam-46", name: "Módulo Samsung A8 Plus", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 70618.30 },
-      { id: "m-sam-47", name: "Módulo Samsung J2 Core", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 22721.02 },
-      { id: "m-sam-48", name: "Módulo Samsung J3 Pro Original Negro Oferta", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 21530.80 },
-      { id: "m-sam-49", name: "Módulo Samsung J4 Plus / J6 Plus / J4 Core Original Negro", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 22026.72 },
-      { id: "m-sam-50", name: "Módulo Samsung J5 Prime Blanco", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 15988.39 },
-      { id: "m-sam-51", name: "Módulo Samsung J5 Prime Negro", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 15988.39 },
-      { id: "m-sam-52", name: "Módulo Samsung J7 Prime Blanco", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 20782.78 },
-      { id: "m-sam-53", name: "Módulo Samsung J7 Prime Negro", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 20782.78 },
-      { id: "m-sam-54", name: "Módulo Samsung Note 20 Ultra Original con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 376943.00 },
-      { id: "m-sam-55", name: "Módulo Samsung S20 Plus OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 128567.73 },
-      { id: "m-sam-56", name: "Módulo Samsung S20 Ultra Original con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 476127.80 },
-      { id: "m-sam-57", name: "Módulo Samsung S20FE OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 82632.77 },
-      { id: "m-sam-58", name: "Módulo Samsung S22 OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 242444.28 },
-      { id: "m-sam-59", name: "Módulo Samsung S22 Plus OLED", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 147578.15 },
-      { id: "m-sam-60", name: "Módulo Samsung S22 Ultra OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 169706.28 },
-      { id: "m-sam-61", name: "Módulo Samsung S23 Ultra OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 165142.13 },
-      { id: "m-sam-62", name: "Módulo Samsung S24 Plus OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 164935.49 },
-      { id: "m-sam-63", name: "Módulo Samsung S24 Ultra OLED", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 170349.33 },
-      { id: "m-sam-64", name: "Módulo Samsung S24 Ultra Original", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 533985.60 },
-      { id: "m-sam-65", name: "Módulo Samsung S25 Ultra OLED con Marco", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 232091.87 },
-      { id: "m-sam-66", name: "Módulo Samsung S25 Ultra Original", brand: "Samsung", category: "Módulos de Pantalla", quality: "Original", price: 442342.98 },
-      { id: "m-mot-1", name: "Módulo Moto E5 / G6 Play Negro", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23183.88 },
-      { id: "m-mot-2", name: "Módulo Moto E6 Play", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22832.60 },
-      { id: "m-mot-3", name: "Módulo Moto E6 Plus Negro", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22956.58 },
-      { id: "m-mot-4", name: "Módulo Moto E6S / E6I", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22977.25 },
-      { id: "m-mot-5", name: "Módulo Moto E7 i Power / E7 Power", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 21799.43 },
-      { id: "m-mot-6", name: "Módulo Moto E7 Plus / G9 Play", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22625.97 },
       { id: "m-mot-7", name: "Módulo Moto E13", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22977.25 },
-      { id: "m-mot-8", name: "Módulo Moto E14 / G04 / G04S / G24 XT2421", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-mot-9", name: "Módulo Moto E20", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22770.61 },
-      { id: "m-mot-10", name: "Módulo Moto E22 / E22i / E22s", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 21902.74 },
-      { id: "m-mot-11", name: "Módulo Moto E22 / E22i con Marco", brand: "Motorola", category: "Módulos de Pantalla", quality: "Con Marco", price: 26097.43 },
-      { id: "m-mot-12", name: "Módulo Moto E32 / G22", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22977.25 },
-      { id: "m-mot-13", name: "Módulo Moto E40 / E30", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23576.49 },
-      { id: "m-mot-14", name: "Módulo Moto Edge / Edge Plus", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 64334.62 },
-      { id: "m-mot-15", name: "Módulo Moto Edge 20 Lite", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 37594.19 },
-      { id: "m-mot-16", name: "Módulo Moto Edge 30 Fusion Incell", brand: "Motorola", category: "Módulos de Pantalla", quality: "Incell", price: 75565.85 },
-      { id: "m-mot-17", name: "Módulo Moto Edge 30 Fusion Original", brand: "Motorola", category: "Módulos de Pantalla", quality: "Original", price: 120550.29 },
-      { id: "m-mot-18", name: "Módulo Moto Edge 30 Neo OLED con Huella", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 109536.65 },
-      { id: "m-mot-19", name: "Módulo Moto Edge 30 Ultra", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 76512.24 },
-      { id: "m-mot-20", name: "Módulo OLED Moto Edge 40 / Edge 40 Neo", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 79704.75 },
-      { id: "m-mot-21", name: "Módulo Moto Edge 50 / Edge 50 Pro Original", brand: "Motorola", category: "Módulos de Pantalla", quality: "Original", price: 76692.01 },
-      { id: "m-mot-22", name: "Módulo Moto Edge 50 Ultra Original", brand: "Motorola", category: "Módulos de Pantalla", quality: "Original", price: 154273.12 },
-      { id: "m-mot-23", name: "Módulo OLED Moto Edge 60 / 60 Fusion", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 76887.28 },
-      { id: "m-mot-24", name: "Módulo OLED Moto Edge 60 Pro", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 80111.82 },
-      { id: "m-mot-25", name: "Módulo Moto G04 C/M", brand: "Motorola", category: "Módulos de Pantalla", quality: "Con Marco", price: 29072.98 },
-      { id: "m-mot-26", name: "Módulo Moto G05 / E15", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 25456.87 },
-      { id: "m-mot-27", name: "Módulo Moto G06", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 26283.41 },
-      { id: "m-mot-28", name: "Módulo Moto G7 / G7 Plus", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 26490.04 },
-      { id: "m-mot-29", name: "Módulo Moto G7 Play Negro", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-mot-30", name: "Módulo Moto G7 Power", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23390.52 },
-      { id: "m-mot-31", name: "Módulo Moto G8", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 25353.55 },
-      { id: "m-mot-32", name: "Módulo Moto G8 Play / One Macro", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22956.58 },
-      { id: "m-mot-33", name: "Módulo Moto G8 Plus", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 25250.23 },
-      { id: "m-mot-34", name: "Módulo Moto G8 Power", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 28349.76 },
-      { id: "m-mot-35", name: "Módulo Moto G8 Power Lite", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 24836.96 },
-      { id: "m-mot-36", name: "Módulo Moto G9", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 20063.69 },
-      { id: "m-mot-37", name: "Módulo Moto G9 Plus", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 25870.14 },
-      { id: "m-mot-38", name: "Módulo Moto G9 Power", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 25043.60 },
-      { id: "m-mot-39", name: "Módulo Moto G10 / Moto G30", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 24485.68 },
-      { id: "m-mot-40", name: "Módulo Moto G13 / G23", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22977.25 },
-      { id: "m-mot-41", name: "Módulo Moto G14", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 26696.68 },
-      { id: "m-mot-42", name: "Módulo Moto G17", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 36635.82 },
-      { id: "m-mot-43", name: "Módulo Moto G20", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23080.56 },
-      { id: "m-mot-44", name: "Módulo Moto G22 con Marco", brand: "Motorola", category: "Módulos de Pantalla", quality: "Con Marco", price: 25870.14 },
-      { id: "m-mot-45", name: "Módulo Moto G23 con Marco", brand: "Motorola", category: "Módulos de Pantalla", quality: "Con Marco", price: 26614.02 },
-      { id: "m-mot-46", name: "Módulo Incell Moto G31 / G41 sin Marco", brand: "Motorola", category: "Módulos de Pantalla", quality: "Incell", price: 24217.06 },
-      { id: "m-mot-47", name: "Módulo Moto G31 / G41 / G71 OLED Pantalla Completa", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 70028.03 },
-      { id: "m-mot-48", name: "Módulo Moto G32 / G73", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 27109.95 },
-      { id: "m-mot-49", name: "Módulo Moto G34", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 30788.05 },
-      { id: "m-mot-50", name: "Módulo Moto G35", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 25870.14 },
-      { id: "m-mot-51", name: "Módulo Moto G42 Incell", brand: "Motorola", category: "Módulos de Pantalla", quality: "Incell", price: 26035.44 },
-      { id: "m-mot-52", name: "Módulo Moto G42 OLED", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 73835.08 },
-      { id: "m-mot-53", name: "Módulo Moto G47", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 35458.00 },
-      { id: "m-mot-54", name: "Módulo Moto G50 4G", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 48186.72 },
-      { id: "m-mot-55", name: "Módulo Moto G51 (V1)", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 26490.04 },
-      { id: "m-mot-56", name: "Módulo Moto G56", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 27109.95 },
-      { id: "m-mot-57", name: "Módulo Moto G72 OLED", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 89720.35 },
-      { id: "m-mot-58", name: "Módulo Moto G75 Original", brand: "Motorola", category: "Módulos de Pantalla", quality: "Original", price: 50246.87 },
-      { id: "m-mot-59", name: "Módulo Moto G77 / G67 / G87 OLED", brand: "Motorola", category: "Módulos de Pantalla", quality: "OLED", price: 75007.94 },
-      { id: "m-mot-60", name: "Módulo Moto G84", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 78272.77 },
-      { id: "m-mot-61", name: "Módulo Incell Motorola G85 / Edge 50 Fusion", brand: "Motorola", category: "Módulos de Pantalla", quality: "Incell", price: 43062.17 },
-      { id: "m-mot-62", name: "Módulo Moto G85 / Edge 50 Fusion", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 76887.28 },
-      { id: "m-mot-63", name: "Módulo Moto G100 XT2125-4", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 31449.28 },
-      { id: "m-mot-64", name: "Módulo Moto G200 5G", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 35375.35 },
-      { id: "m-mot-65", name: "Módulo Moto One Fusion", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-mot-66", name: "Módulo Moto One Hyper", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 23803.79 },
-      { id: "m-ip-1", name: "Módulo iPhone 6G Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23390.52 },
-      { id: "m-ip-2", name: "Módulo iPhone 6G Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 21324.16 },
-      { id: "m-ip-3", name: "Módulo iPhone 6G Plus Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 24630.33 },
-      { id: "m-ip-4", name: "Módulo iPhone 6G Plus Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-ip-5", name: "Módulo iPhone 6S Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 19464.45 },
-      { id: "m-ip-6", name: "Módulo iPhone 6S Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 19464.45 },
-      { id: "m-ip-7", name: "Módulo iPhone 6S Plus Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 20497.63 },
-      { id: "m-ip-8", name: "Módulo iPhone 6S Plus Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 20497.63 },
-      { id: "m-ip-9", name: "Módulo iPhone 7G Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-ip-10", name: "Módulo iPhone 7G Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-ip-11", name: "Módulo iPhone 7G Plus Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-ip-12", name: "Módulo iPhone 7G Plus Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-ip-13", name: "Módulo iPhone 8 / SE 2020 Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 22563.98 },
-      { id: "m-ip-14", name: "Módulo iPhone 8 / SE 2020 Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 22563.98 },
-      { id: "m-ip-15", name: "Módulo iPhone 8 Plus Blanco", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-ip-16", name: "Módulo iPhone 8 Plus Negro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
-      { id: "m-ip-17", name: "Módulo iPhone X", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 30932.69 },
-      { id: "m-ip-18", name: "Módulo iPhone XR Original", brand: "iPhone", category: "Módulos de Pantalla", quality: "Original", price: 41850.25 },
-      { id: "m-ip-19", name: "Módulo iPhone XS Max GX OLED", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 82720.38 },
-      { id: "m-ip-20", name: "Módulo iPhone 11 IC Remov Mecánico", brand: "iPhone", category: "Módulos de Pantalla", quality: "IC Remov", price: 29796.20 },
-      { id: "m-ip-21", name: "Módulo iPhone 11 Sin IC Gold Edition", brand: "iPhone", category: "Módulos de Pantalla", quality: "Gold Edition", price: 58725.10 },
-      { id: "m-ip-22", name: "Módulo iPhone 11 Pro", brand: "iPhone", category: "Módulos de Pantalla", quality: "", price: 66783.87 },
-      { id: "m-ip-23", name: "Módulo iPhone 11 Pro Incell", brand: "iPhone", category: "Módulos de Pantalla", quality: "Incell", price: 35912.60 },
-      { id: "m-ip-24", name: "Módulo iPhone 11 Pro Max GX OLED", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 93667.08 },
-      { id: "m-ip-25", name: "Módulo iPhone 12 / 12 Pro Incell HD", brand: "iPhone", category: "Módulos de Pantalla", quality: "Incell", price: 41850.25 },
-      { id: "m-ip-26", name: "Módulo iPhone 12 / 12 Pro Original Sin IC", brand: "iPhone", category: "Módulos de Pantalla", quality: "Original", price: 87654.00 },
-      { id: "m-ip-27", name: "Módulo de Diagnóstico JC OLED iPhone 12 / 12 Pro", brand: "iPhone", category: "Módulos de Pantalla", quality: "JC OLED", price: 151710.85 },
-      { id: "m-ip-28", name: "Módulo iPhone 12 Pro Max Copia", brand: "iPhone", category: "Módulos de Pantalla", quality: "Copia", price: 39094.78 },
-      { id: "m-ip-29", name: "Módulo iPhone 12 Pro Max OLED con IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 149644.50 },
-      { id: "m-ip-30", name: "Módulo iPhone 13 Incell HD IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "Incell", price: 59386.33 },
-      { id: "m-ip-31", name: "Módulo iPhone 13 Incell IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "Incell", price: 39094.78 },
+      { id: "m-sam-15", name: "Módulo Samsung A12 / M12 Universal (F12 M12 A02 M127)", brand: "Samsung", category: "Módulos de Pantalla", quality: "Universal", price: 21117.53 },
+      { id: "m-sam-19", name: "Módulo Incell Samsung A15 4G-5G S/M", brand: "Samsung", category: "Módulos de Pantalla", quality: "Incell", price: 26696.68 },
       { id: "m-ip-32", name: "Módulo iPhone 13 OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 82473.04 },
-      { id: "m-ip-33", name: "Módulo de Diagnóstico JC OLED iPhone 13", brand: "iPhone", category: "Módulos de Pantalla", quality: "JC OLED", price: 164520.35 },
-      { id: "m-ip-34", name: "Módulo iPhone 13 Pro OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 96332.67 },
-      { id: "m-ip-35", name: "Módulo de Diagnóstico JC OLED iPhone 13 Pro", brand: "iPhone", category: "Módulos de Pantalla", quality: "JC OLED", price: 213701.35 },
-      { id: "m-ip-36", name: "Módulo de Diagnóstico JC OLED iPhone 13 Pro Max", brand: "iPhone", category: "Módulos de Pantalla", quality: "JC OLED", price: 228165.80 },
-      { id: "m-ip-37", name: "Módulo iPhone 14 Orig", brand: "iPhone", category: "Módulos de Pantalla", quality: "Original", price: 157909.90 },
-      { id: "m-ip-38", name: "Módulo de Diagnóstico JC OLED iPhone 14", brand: "iPhone", category: "Módulos de Pantalla", quality: "JC OLED", price: 164315.59 },
-      { id: "m-ip-39", name: "Módulo de Diagnóstico JC OLED iPhone 14 Plus", brand: "iPhone", category: "Módulos de Pantalla", quality: "JC OLED", price: 210601.83 },
-      { id: "m-ip-40", name: "Módulo iPhone 14 Pro OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 95169.93 },
-      { id: "m-ip-41", name: "Módulo iPhone 14 Pro Max OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 97159.21 },
-      { id: "m-ip-42", name: "Módulo de Diagnóstico JC OLED iPhone 14 Pro Max", brand: "iPhone", category: "Módulos de Pantalla", quality: "JC OLED", price: 357312.68 },
-      { id: "m-ip-43", name: "Módulo iPhone 15 Incell IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "Incell", price: 48971.93 },
-      { id: "m-ip-44", name: "Módulo iPhone 15 Pro Max OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 290156.30 },
-      { id: "m-ip-45", name: "Módulo iPhone 16 Pro OLED IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 128981.00 },
-      { id: "m-ip-46", name: "Módulo iPhone 16 Pro Max Incell", brand: "iPhone", category: "Módulos de Pantalla", quality: "Incell", price: 86184.00 },
-      { id: "m-ip-47", name: "Módulo iPhone 16 Pro Max OLED Gold Edition IC Removible", brand: "iPhone", category: "Módulos de Pantalla", quality: "OLED", price: 211635.00 },
-      { id: "m-xia-1", name: "Módulo Xiaomi Incell Note 12 Pro 5G / Note 12 Pro Plus / X5 Pro", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 31862.55 },
-      { id: "m-xia-2", name: "Módulo Xiaomi Incell Redmi Note 11 4G / Note 11S 4G / Poco M4 Pro 4G / Note 12S", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 26696.68 },
-      { id: "m-xia-3", name: "Módulo Incell Xiaomi Redmi Note 14 Pro 4G", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 40437.90 },
-      { id: "m-xia-4", name: "Módulo Xiaomi Mi 8 Oferta", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 46327.00 },
-      { id: "m-xia-5", name: "Módulo Xiaomi Mi 8 Pro OLED", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "OLED", price: 47360.18 },
-      { id: "m-xia-6", name: "Módulo Xiaomi Mi 12 Lite Original", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Original", price: 78355.43 },
-      { id: "m-xia-7", name: "Módulo Xiaomi Note 8", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 25456.87 },
-      { id: "m-xia-8", name: "Módulo Xiaomi Note 9 4G / Poco M3 / Redmi 9T", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 26586.33 },
-      { id: "m-xia-9", name: "Módulo Xiaomi Note 10 Lite / Mi Note 10 (Curvo)", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 81454.95 },
-      { id: "m-xia-10", name: "Módulo Xiaomi Note 11 5G / Note 11S 5G / Poco M4 Pro 5G", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 35995.25 },
+      { id: "m-sam-4", name: "Módulo Samsung A03 - A03S - A02S - A04E Universal", brand: "Samsung", category: "Módulos de Pantalla", quality: "Universal", price: 21014.21 },
+      { id: "m-mot-12", name: "Módulo Moto E32 / G22", brand: "Motorola", category: "Módulos de Pantalla", quality: "", price: 22977.25 },
       { id: "m-xia-11", name: "Módulo Xiaomi Note 13 4G Incell", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Incell", price: 32346.49 },
-      { id: "m-xia-12", name: "Módulo Xiaomi Note 13 4G Note / Note 14 4G OLED", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "OLED", price: 68726.23 },
-      { id: "m-xia-13", name: "Módulo Xiaomi OLED Redmi Note 11 4G / Note 11S 4G / Poco M4 Pro 4G / Note 12S", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "OLED", price: 71391.83 },
-      { id: "m-xia-14", name: "Módulo Xiaomi Pocophone M2 / Redmi 9", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 27969.55 },
-      { id: "m-xia-15", name: "Módulo Xiaomi Redmi 3X", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 25663.50 },
-      { id: "m-xia-16", name: "Módulo Xiaomi Redmi 5", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 35995.25 },
-      { id: "m-xia-17", name: "Módulo Xiaomi Redmi 7A", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 24415.42 },
-      { id: "m-xia-18", name: "Módulo Xiaomi Redmi 8 / Redmi 8A", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 26957.04 },
-      { id: "m-xia-19", name: "Módulo Xiaomi Redmi 9A / 9C / 9I / Poco C3", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 24498.08 },
-      { id: "m-xia-20", name: "Módulo Xiaomi Redmi 10 / Redmi 10 Prime", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 25822.20 },
-      { id: "m-xia-21", name: "Módulo Xiaomi Redmi 10 5G / Poco M5 / Poco M4", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 29651.56 },
-      { id: "m-xia-22", name: "Módulo Xiaomi Redmi 13C C/M", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Con Marco", price: 28246.44 },
-      { id: "m-xia-23", name: "Módulo Xiaomi Redmi 15C", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 27095.48 },
-      { id: "m-xia-24", name: "Módulo Xiaomi Redmi A1 / A1 Plus / A2 / A2Plus", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 24603.46 },
-      { id: "m-xia-25", name: "Módulo Xiaomi Redmi A3 / A3X / Poco C61 C/M", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Con Marco", price: 28258.84 },
-      { id: "m-xia-26", name: "Módulo Xiaomi Redmi A3 / A3X / Poco C61 S/M", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 27729.85 },
-      { id: "m-xia-27", name: "Módulo Xiaomi Redmi A5", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 25146.91 },
-      { id: "m-xia-28", name: "Módulo Xiaomi Redmi Mi 9 OLED con Huella", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "OLED", price: 48393.35 },
-      { id: "m-xia-29", name: "Módulo Xiaomi Redmi Note 7 / Note 7 Pro", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 24712.98 },
-      { id: "m-xia-30", name: "Módulo Xiaomi Redmi Note 9 / Redmi 10X", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 25374.21 },
-      { id: "m-xia-31", name: "Módulo Xiaomi Redmi Note 9 Pro / 9S", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 25477.53 },
-      { id: "m-xia-32", name: "Módulo Xiaomi Redmi Note 10 5G / M3 Pro 5G", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 31428.62 },
-      { id: "m-xia-33", name: "Módulo Xiaomi Redmi Note 12 Pro 4G / Note 10 Pro 4G", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 28246.44 },
-      { id: "m-xia-34", name: "Módulo Xiaomi Redmi Note 13 Pro 5G / Poco X6 Original", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "Original", price: 33722.27 },
-      { id: "m-xia-35", name: "Módulo Xiaomi X4 GT / Redmi Note 11T Pro", brand: "Xiaomi", category: "Módulos de Pantalla", quality: "", price: 43330.79 },
-      { id: "m-taz-1", name: "Módulo Alcatel 1 / 1 Plus 5033", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 24022.41 },
-      { id: "m-taz-2", name: "Módulo Alcatel 1B / TCL L7 Plus", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 34962.07 },
-      { id: "m-taz-3", name: "Módulo Alcatel 1L", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 30168.14 },
-      { id: "m-taz-4", name: "Módulo Alcatel 1SE 5032 / TCL L10 Plus 5130 / 1L Open", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 25870.14 },
-      { id: "m-taz-5", name: "Módulo Alcatel 1V Plus 5007 / 1S 5028", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 25296.10 },
-      { id: "m-taz-6", name: "Módulo Alcatel 3H / 5H / TCL 20E / 20Y", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 27316.58 },
-      { id: "m-taz-7", name: "Módulo Alcatel 3X 2019", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 33763.59 },
-      { id: "m-taz-8", name: "Módulo Alcatel 3X 2020", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 31965.87 },
-      { id: "m-taz-9", name: "Módulo Alcatel 5X OT5061 / TCL 10SE", brand: "Alcatel", category: "Módulos de Pantalla", quality: "", price: 26514.42 },
-      { id: "m-taz-10", name: "Módulo TCL 20B / 20R 5G / 30XE 5", brand: "TCL", category: "Módulos de Pantalla", quality: "", price: 28286.53 },
-      { id: "m-taz-11", name: "Módulo TCL 20SE", brand: "TCL", category: "Módulos de Pantalla", quality: "", price: 28618.38 },
-      { id: "m-taz-12", name: "Módulo TCL 30SE / 30E / 3H Plus / 5H Plus / 305I / 6027", brand: "TCL", category: "Módulos de Pantalla", quality: "", price: 26928.11 },
-      { id: "m-taz-13", name: "Módulo TCL 405 / 406 / 408 / 40S", brand: "TCL", category: "Módulos de Pantalla", quality: "", price: 28246.44 },
-      { id: "m-taz-14", name: "Módulo TCL 40SE", brand: "TCL", category: "Módulos de Pantalla", quality: "", price: 28439.85 },
-      { id: "m-taz-15", name: "Módulo TCL 50 5G", brand: "TCL", category: "Módulos de Pantalla", quality: "", price: 29858.19 },
-      { id: "m-taz-16", name: "Módulo TCL 50SE", brand: "TCL", category: "Módulos de Pantalla", quality: "", price: 51027.95 },
-      { id: "m-taz-17", name: "Módulos TCL / ZTE 30 Plus - 30 5G Copia Nuevo", brand: "TCL", category: "Módulos de Pantalla", quality: "Copia", price: 39156.77 },
-      { id: "m-taz-18", name: "Módulos TCL / ZTE 30 Plus - 30 5G OLED Nuevo", brand: "TCL", category: "Módulos de Pantalla", quality: "OLED", price: 79388.60 },
-      { id: "m-taz-19", name: "Módulo XTE Blade V60", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 42640.63 },
-      { id: "m-taz-20", name: "Módulo ZTE A33 Plus", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 51502.17 },
-      { id: "m-taz-21", name: "Módulo ZTE A53", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 34259.52 },
-      { id: "m-taz-22", name: "Módulo ZTE A75 5G", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 34798.83 },
-      { id: "m-taz-23", name: "Módulo ZTE Blade A35 / A55", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 30457.43 },
-      { id: "m-taz-24", name: "Módulo ZTE Blade A51 / A71", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 27729.85 },
-      { id: "m-taz-25", name: "Módulo ZTE Blade A52", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 33453.64 },
-      { id: "m-taz-26", name: "Módulo ZTE Blade V50 Desing", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 28246.44 },
-      { id: "m-taz-27", name: "Módulo ZTE Blade V50 Vita", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 31690.63 },
-      { id: "m-taz-28", name: "Módulo ZTE V30 Vita / V20 Smart", brand: "ZTE", category: "Módulos de Pantalla", quality: "", price: 26696.68 },
-      { id: "m-ti-1", name: "Módulo Infinix Hot 40 Pro", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 28349.76 },
-      { id: "m-ti-2", name: "Módulo Infinix Hot 50 5G / 50i", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 28229.91 },
-      { id: "m-ti-3", name: "Módulo Infinix Hot 50 Pro", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 30209.47 },
-      { id: "m-ti-4", name: "Módulo Infinix Note 40 Pro", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 34962.07 },
-      { id: "m-ti-5", name: "Módulo Infinix Note 50 Pro", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 32511.38 },
-      { id: "m-ti-6", name: "Módulo Infinix Smart 8", brand: "Infinix", category: "Módulos de Pantalla", quality: "", price: 25146.91 },
-      { id: "m-ti-7", name: "Módulo Tecno Spark 10 / 10C", brand: "Tecno", category: "Módulos de Pantalla", quality: "", price: 28490.27 },
-      { id: "m-ti-8", name: "Módulo Tecno Spark 20 Go", brand: "Tecno", category: "Módulos de Pantalla", quality: "", price: 29052.31 },
-      { id: "m-ti-9", name: "Módulo Tecno Spark 20C / 20 / A53 / Pop 8 / Hot 40I", brand: "Tecno", category: "Módulos de Pantalla", quality: "", price: 25890.80 },
-      { id: "m-ti-10", name: "Módulo Tecno Spark 30C / Infinix Smart 9", brand: "Tecno", category: "Módulos de Pantalla", quality: "", price: 25250.23 },
-      { id: "m-ti-11", name: "Módulo Tecno Spark Go 1", brand: "Tecno", category: "Módulos de Pantalla", quality: "", price: 29651.56 },
-      { id: "m-lg-1", name: "Módulo LG K8 2018 MX210 / LG K9 SP20 Oferta", brand: "LG", category: "Módulos de Pantalla", quality: "", price: 26572.69 },
-      { id: "m-lg-2", name: "Módulo LG K22 / K22 Plus", brand: "LG", category: "Módulos de Pantalla", quality: "", price: 25456.87 },
-      { id: "m-lg-3", name: "Módulo LG K40 con Marco", brand: "LG", category: "Módulos de Pantalla", quality: "Con Marco", price: 26812.39 },
-      { id: "m-lg-4", name: "Módulo LG K41", brand: "LG", category: "Módulos de Pantalla", quality: "", price: 31965.87 },
-      { id: "m-lg-5", name: "Módulo LG K41S", brand: "LG", category: "Módulos de Pantalla", quality: "", price: 26469.38 },
-      { id: "m-lg-6", name: "Módulo LG K50S", brand: "LG", category: "Módulos de Pantalla", quality: "", price: 26696.68 },
-      { id: "m-lg-7", name: "Módulo LG K51S", brand: "LG", category: "Módulos de Pantalla", quality: "", price: 25663.50 },
-      { id: "m-lg-8", name: "Módulo LG K61", brand: "LG", category: "Módulos de Pantalla", quality: "", price: 26283.41 },
-      { id: "m-nr-1", name: "Módulo Nubia Focus 5G", brand: "Nubia", category: "Módulos de Pantalla", quality: "", price: 33639.61 },
-      { id: "m-nr-2", name: "Módulo Nubia Music", brand: "Nubia", category: "Módulos de Pantalla", quality: "", price: 31449.28 },
-      { id: "m-nr-3", name: "Módulo Nubia Music 2 / Nuvia Focus 2", brand: "Nubia", category: "Módulos de Pantalla", quality: "", price: 30829.38 },
-      { id: "m-nr-4", name: "Módulo Nubia Music Pop Art / Nuvia Focus 4G", brand: "Nubia", category: "Módulos de Pantalla", quality: "", price: 37328.87 },
-      { id: "m-nr-5", name: "Módulo Nubia Neo 2 5G", brand: "Nubia", category: "Módulos de Pantalla", quality: "", price: 44551.18 },
-      { id: "m-nr-6", name: "Módulo Realme C53 / C51", brand: "Realme", category: "Módulos de Pantalla", quality: "", price: 26479.71 },
-      { id: "m-nr-7", name: "Módulo Incell Realme Note 60", brand: "Realme", category: "Módulos de Pantalla", quality: "Incell", price: 30863.68 },
-      { id: "m-nr-8", name: "Módulo Noblex N62", brand: "Noblex", category: "Módulos de Pantalla", quality: "", price: 36908.58 },
-      { id: "m-nr-9", name: "Módulos Varios a Liquidar", brand: "Varios", category: "Módulos de Pantalla", quality: "Liquidación", price: 4893.38 },
       { id: "b-sam-10", name: "Bateria Royal Samsung A10 / M10 / A7 2018", brand: "Samsung", category: "Baterías", quality: "Royal", price: 17000.00 },
+      { id: "m-sam-8", name: "Módulo Samsung A05 / A055", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 23597.15 },
+      { id: "m-sam-1", name: "Módulo Samsung A01 Core", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 21530.80 },
+      { id: "m-sam-17", name: "Módulo Samsung A14 5G 146B / 145F", brand: "Samsung", category: "Módulos de Pantalla", quality: "", price: 22646.63 },
+      { id: "m-sam-20", name: "Módulo Samsung A15 4G-5G S/M OLED Pantalla Grande", brand: "Samsung", category: "Módulos de Pantalla", quality: "OLED", price: 85339.69 },
+      { id: "m-ip-20", name: "Módulo iPhone 11 IC Remov Mecánico", brand: "iPhone", category: "Módulos de Pantalla", quality: "IC Remov", price: 29796.20 },
       { id: "fh-sam-6", name: "Flex Sensor de Huella Samsung A50", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8000.00 },
       { id: "fh-sam-7", name: "Flex Sensor de Huella Samsung A52", brand: "Samsung", category: "Flex Huella Digital y Home", quality: "", price: 8000.00 },
       { id: "fp-sam-23", name: "Flex Volumen Samsung A22 4G", brand: "Samsung", category: "Flex Power, Volumen y Flash", quality: "", price: 905.08 },
-      { id: "va-1", name: "Pin de Carga c/Placa Moto G3", brand: "Motorola", category: "Pines de Carga, Audio y Varios", quality: "", price: 1449.26 },
-      { id: "va-2", name: "Flex Microfono Jack J6 / J8 / A6 / A6 Plus", brand: "Samsung", category: "Pines de Carga, Audio y Varios", quality: "", price: 3494.18 },
-      { id: "va-3", name: "Cable Flex 12 o 14 Pines para Joystick PS4", brand: "PlayStation", category: "Pines de Carga, Audio y Varios", quality: "", price: 3325.04 },
-      { id: "va-4", name: "Balde de Albañil 8,5", brand: "Varios", category: "Pines de Carga, Audio y Varios", quality: "", price: 5373.91 }
+      { id: "va-1", name: "Pin de Carga c/Placa Moto G3", brand: "Motorola", category: "Pines de Carga", quality: "", price: 1449.26 }
     ];
 
     let app = {
@@ -1536,21 +826,64 @@
       cart: [],
       sales: {},
       brand: "ALL",
+      showAll: false,
       activeKey: localStorage.getItem("ontech_key") || "",
       pdfItems: []
     };
 
-    // Disparador secreto: 5 clics en derechos reservados
-    let secretClicks = 0;
-    let secretTimer = null;
+    /* Clasificación inteligente */
+    function autoCategorize(name) {
+      const s = normTxt(name);
+      if (/\b(tapa|back cover|tapa trasera|vidrio trasero|carcasa trasera)\b/.test(s)) return "Tapas Traseras";
+      if (/\b(camara|lente|vidrio camara|lens)\b/.test(s)) return "Cámaras y Lentes";
+      if (/\b(bateria|pila|royal)\b/.test(s)) return "Baterías";
+      if (/\b(modulo|pantalla|display|incell|oled|lcd|amoled|touch)\b/.test(s)) return "Módulos de Pantalla";
+      if (/\b(placa de carga|placa carga|subplaca|sub placa)\b/.test(s)) return "Placas de Carga";
+      if (/\b(pin de carga|pin carga|pines|conector carga|fpc)\b/.test(s)) return "Pines de Carga";
+      if (/\b(huella|home|lector de huella|fingerprint)\b/.test(s)) return "Flex Huella Digital y Home";
+      if (/\b(power|volumen|encendido|flash|boton|botones)\b/.test(s)) return "Flex Power, Volumen y Flash";
+      if (/\b(flex main|interconexion|cable coaxial)\b/.test(s)) return "Flex Main";
+      if (/\b(proximidad|speaker|parlante|buzzer|auricular|microfono|nfc|antena|vibrador)\b/.test(s)) return "Flex Proximidad, Speaker y NFC";
+      return "Varios";
+    }
+
+    function autoBrand(name) {
+      const s = normTxt(name);
+      if (s.includes("samsung") || /\ba\d{2}\b/.test(s)) return "Samsung";
+      if (s.includes("moto")) return "Motorola";
+      if (s.includes("iphone") || s.includes("apple")) return "iPhone";
+      if (s.includes("xiaomi") || s.includes("redmi") || s.includes("poco")) return "Xiaomi";
+      if (s.includes("lg")) return "LG";
+      if (s.includes("alcatel")) return "Alcatel";
+      if (s.includes("tcl")) return "TCL";
+      if (s.includes("zte")) return "ZTE";
+      if (s.includes("infinix")) return "Infinix";
+      if (s.includes("tecno")) return "Tecno";
+      return "Varios";
+    }
+
+    function catIcon(cat) {
+      const s = normTxt(cat);
+      if (s.includes("modulo") || s.includes("pantalla")) return "📱";
+      if (s.includes("bateria")) return "🔋";
+      if (s.includes("placa")) return "🔌";
+      if (s.includes("tapa")) return "🛡️";
+      if (s.includes("camara") || s.includes("lente")) return "📷";
+      if (s.includes("pin")) return "⚡";
+      if (s.includes("huella") || s.includes("home")) return "👆";
+      if (s.includes("power") || s.includes("volumen")) return "🔘";
+      if (s.includes("speaker") || s.includes("proximidad")) return "🔊";
+      if (s.includes("flex main")) return "🧵";
+      return "🧩";
+    }
+
+    /* Disparador secreto: 5 clics en derechos reservados */
+    let secretClicks = 0, secretTimer = null;
     function handleSecretClick() {
       secretClicks++;
       clearTimeout(secretTimer);
       secretTimer = setTimeout(() => { secretClicks = 0; }, 2200);
-      if (secretClicks >= 5) {
-        secretClicks = 0;
-        openPin();
-      }
+      if (secretClicks >= 5) { secretClicks = 0; openPin(); }
     }
 
     window.addEventListener("scroll", () => {
@@ -1561,6 +894,7 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
+          if (entry.target.id === "statsBand") animateStats();
           fadeObserver.unobserve(entry.target);
         }
       });
@@ -1570,28 +904,44 @@
       document.querySelectorAll(".fade-item:not(.visible)").forEach((el) => fadeObserver.observe(el));
     }
 
+    /* Animación de contadores */
+    let statsAnimated = false;
+    function animateStats() {
+      if (statsAnimated) return;
+      statsAnimated = true;
+      document.querySelectorAll(".stat-num").forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+        const isFloat = target % 1 !== 0;
+        const duration = 1100;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = target * eased;
+          el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.round(val).toLocaleString("es-AR")) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
     function todayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function fmtMoney(v) {
-      return new Intl.NumberFormat("es-AR", {
-        style: "currency",
-        currency: "ARS",
-        maximumFractionDigits: 0
-      }).format(Math.round(Number(v) || 0));
+      return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Math.round(Number(v) || 0));
     }
 
     function normTxt(s) {
-      return (s || "").toString().toLowerCase().normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ").trim();
+      return (s || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
 
     function escH(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function escJ(s) {
@@ -1599,8 +949,7 @@
     }
 
     function keyValid() {
-      if (!app.activeKey) return false;
-      return app.keys.some((k) => String(k.key).trim() === String(app.activeKey).trim());
+      return Boolean(app.activeKey && app.keys.some((k) => String(k.key).trim() === String(app.activeKey).trim()));
     }
 
     function itemDisc(price) {
@@ -1619,17 +968,16 @@
       return Math.max(0, (Number(prod.price) || 0) - itemDisc(prod.price));
     }
 
-    /* Aplicar tema y textos */
+    /* Tema y textos */
     function applyTheme() {
       const t = { ...DEFAULT_THEME, ...app.theme };
-      const root = document.documentElement;
-      root.style.setProperty("--brand", t.brand);
-      root.style.setProperty("--brand-2", t.brand2);
-      root.style.setProperty("--accent", t.accent);
-      root.style.setProperty("--bg", t.bg);
-      root.style.setProperty("--ink", t.ink);
-      root.style.setProperty("--logo-size", (t.logoSize || 38) + "px");
-
+      const r = document.documentElement;
+      r.style.setProperty("--brand", t.brand);
+      r.style.setProperty("--brand-2", t.brand2);
+      r.style.setProperty("--accent", t.accent);
+      r.style.setProperty("--bg", t.bg);
+      r.style.setProperty("--ink", t.ink);
+      r.style.setProperty("--logo-size", (t.logoSize || 38) + "px");
       document.getElementById("colBrand").value = t.brand;
       document.getElementById("colBrand2").value = t.brand2;
       document.getElementById("colAccent").value = t.accent;
@@ -1647,20 +995,11 @@
         ink: document.getElementById("colInk").value,
         logoSize: Number(document.getElementById("logoSizeRange").value) || 38
       };
-      applyTheme();
-      pushCloudNow();
-      alert("Colores guardados.");
+      applyTheme(); pushCloudNow(); alert("Colores guardados.");
     }
 
-    function resetTheme() {
-      app.theme = { ...DEFAULT_THEME };
-      applyTheme();
-      pushCloudNow();
-    }
-
-    function previewLogoSize(val) {
-      document.documentElement.style.setProperty("--logo-size", val + "px");
-    }
+    function resetTheme() { app.theme = { ...DEFAULT_THEME }; applyTheme(); pushCloudNow(); }
+    function previewLogoSize(val) { document.documentElement.style.setProperty("--logo-size", val + "px"); }
 
     function applyTexts() {
       const tx = { ...DEFAULT_TEXTS, ...app.texts };
@@ -1673,7 +1012,6 @@
       document.getElementById("footerBrandText").textContent = tx.brandName;
       document.getElementById("secretTrigger").textContent = tx.footer;
       document.title = `${tx.brandName} — Catálogo`;
-
       document.getElementById("txtBrand").value = tx.brandName;
       document.getElementById("txtSub").value = tx.brandSub;
       document.getElementById("txtEyebrow").value = tx.eyebrow;
@@ -1693,9 +1031,7 @@
         socialSub: document.getElementById("txtSocialSub").value.trim(),
         footer: document.getElementById("txtFooter").value.trim() || DEFAULT_TEXTS.footer
       };
-      applyTexts();
-      pushCloudNow();
-      alert("Textos guardados.");
+      applyTexts(); pushCloudNow(); alert("Textos guardados.");
     }
 
     function syncHeader() {
@@ -1706,25 +1042,51 @@
       document.getElementById("cfgMax").value = app.settings.maxDiscount || 2000;
       document.getElementById("cfgPct").value = app.settings.lowDiscountPct ?? 10;
       document.getElementById("cfgPromo").value = app.settings.promoText || INIT_SETTINGS.promoText;
-
       const badge = document.getElementById("accBadge");
       const btn = document.getElementById("btnAccount");
       if (keyValid()) {
         badge.textContent = `Cuenta activa #${app.activeKey} — descuentos aplicados`;
-        btn.classList.add("active-acc");
-        btn.textContent = `✓ Cuenta #${app.activeKey}`;
+        btn.classList.add("active-acc"); btn.textContent = `✓ Cuenta #${app.activeKey}`;
       } else {
         badge.textContent = "Estado: sin clave activa";
-        btn.classList.remove("active-acc");
-        btn.textContent = "🔑 Ya tengo cuenta";
+        btn.classList.remove("active-acc"); btn.textContent = "🔑 Ya tengo cuenta";
       }
     }
 
-    /* Categorías editables */
+    /* Categorías */
     function getAllCategories() {
       const fromProds = app.products.map((p) => p.category).filter(Boolean);
       return Array.from(new Set([...(app.categories || []), ...fromProds])).sort();
     }
+
+    function renderCatCards() {
+      const box = document.getElementById("catCards");
+      const curCat = document.getElementById("catSelect").value || "ALL";
+      const cats = getAllCategories();
+      const allCard = `
+        <button type="button" class="cat-card ${curCat === "ALL" ? "active" : ""}" onclick="selectCatCard('ALL')">
+          <span class="cat-ico">🔥</span>
+          <strong>Todo / Destacados</strong>
+          <span>${app.products.length} productos</span>
+        </button>`;
+      box.innerHTML = allCard + cats.map((c) => {
+        const count = app.products.filter((p) => p.category === c).length;
+        return `
+          <button type="button" class="cat-card ${curCat === c ? "active" : ""}" onclick="selectCatCard('${escJ(c)}')">
+            <span class="cat-ico">${catIcon(c)}</span>
+            <strong>${escH(c)}</strong>
+            <span>${count} productos</span>
+          </button>`;
+      }).join("");
+    }
+
+    function selectCatCard(c) {
+      document.getElementById("catSelect").value = c;
+      renderCatCards();
+      renderGrid();
+    }
+
+    function syncCatCards() { renderCatCards(); }
 
     function buildFilterBars() {
       const cats = getAllCategories();
@@ -1737,18 +1099,16 @@
       const pCat = document.getElementById("pCat");
       if (pCat) {
         const pPrev = pCat.value;
-        pCat.innerHTML = cats.map((c) => `<option value="${escH(c)}">${escH(c)}</option>`).join("");
-        if (cats.includes(pPrev)) pCat.value = pPrev;
+        pCat.innerHTML = `<option value="AUTO">🤖 Detectar automáticamente</option>` +
+          cats.map((c) => `<option value="${escH(c)}">${escH(c)}</option>`).join("");
+        if (pPrev && (pPrev === "AUTO" || cats.includes(pPrev))) pCat.value = pPrev;
       }
 
-      // CORREGIDO: Array.from(new Set(...)).sort()
       const brands = ["ALL", ...Array.from(new Set(app.products.map((p) => p.brand).filter(Boolean))).sort()];
       document.getElementById("brandList").innerHTML = brands
-        .map((b) => {
-          const label = b === "ALL" ? "Todas las marcas" : b;
-          const act = app.brand === b ? "active" : "";
-          return `<button type="button" class="chip ${act}" onclick="setBrand('${escJ(b)}')">${escH(label)}</button>`;
-        }).join("");
+        .map((b) => `<button type="button" class="chip ${app.brand === b ? "active" : ""}" onclick="setBrand('${escJ(b)}')">${escH(b === "ALL" ? "Todas las marcas" : b)}</button>`)
+        .join("");
+      renderCatCards();
     }
 
     function renderCatsAdmin() {
@@ -1757,7 +1117,7 @@
         const count = app.products.filter((p) => p.category === c).length;
         return `
           <tr>
-            <td><strong>${escH(c)}</strong></td>
+            <td>${catIcon(c)} <strong>${escH(c)}</strong></td>
             <td>${count}</td>
             <td style="white-space:nowrap;">
               <button type="button" class="btn-s" style="padding:4px 8px; font-size:0.78rem;" onclick="renameCategory('${escJ(c)}')">Renombrar</button>
@@ -1770,13 +1130,9 @@
     function addCategory() {
       const name = document.getElementById("newCatName").value.trim();
       if (!name) return alert("Escribí el nombre de la categoría.");
-      if (!app.categories.includes(name)) {
-        app.categories.push(name);
-      }
+      if (!app.categories.includes(name)) app.categories.push(name);
       document.getElementById("newCatName").value = "";
-      buildFilterBars();
-      renderCatsAdmin();
-      pushCloudNow();
+      buildFilterBars(); renderCatsAdmin(); pushCloudNow();
     }
 
     function renameCategory(oldName) {
@@ -1790,31 +1146,30 @@
     }
 
     function deleteCategory(name) {
-      if (!confirm(`¿Eliminar la categoría "${name}"? Los productos pasarán a "General".`)) return;
+      if (!confirm(`¿Eliminar la categoría "${name}"? Los productos pasarán a "Varios".`)) return;
       app.categories = app.categories.filter((c) => c !== name);
-      app.products.forEach((p) => { if (p.category === name) p.category = "General"; });
+      app.products.forEach((p) => { if (p.category === name) p.category = "Varios"; });
       buildFilterBars(); renderGrid(); renderAdmProds(); renderCatsAdmin(); pushCloudNow();
     }
 
-    function setBrand(b) {
-      app.brand = b;
-      buildFilterBars();
+    function setBrand(b) { app.brand = b; buildFilterBars(); renderGrid(); }
+
+    function toggleShowAll() {
+      app.showAll = !app.showAll;
       renderGrid();
     }
 
+    /* Render grilla: por defecto SOLO 10 más vendidos */
     function renderGrid() {
       const inputEl = document.getElementById("qInput");
       const q = inputEl.value;
-      if (q.trim() === "/2009") {
-        inputEl.value = "";
-        openPin();
-        return;
-      }
+      if (q.trim() === "/2009") { inputEl.value = ""; openPin(); return; }
 
       const cat = document.getElementById("catSelect").value;
       const words = normTxt(q).split(" ").filter(Boolean);
+      const isFiltering = words.length > 0 || cat !== "ALL" || app.brand !== "ALL";
 
-      const list = app.products.filter((p) => {
+      const matched = app.products.filter((p) => {
         if (app.brand !== "ALL" && p.brand !== app.brand) return false;
         if (cat !== "ALL" && p.category !== cat) return false;
         if (!words.length) return true;
@@ -1822,7 +1177,21 @@
         return words.every((w) => hay.includes(w));
       });
 
-      document.getElementById("totalLabel").textContent = `${list.length} repuestos en catálogo`;
+      const list = (!isFiltering && !app.showAll) ? matched.slice(0, 10) : matched;
+      const btnAll = document.getElementById("btnToggleAll");
+
+      if (!isFiltering && !app.showAll) {
+        document.getElementById("totalLabel").textContent = `🔥 Lo más vendido (${list.length} destacados de ${app.products.length})`;
+        btnAll.style.display = "inline-block";
+        btnAll.textContent = "Ver todo el catálogo";
+      } else if (!isFiltering && app.showAll) {
+        document.getElementById("totalLabel").textContent = `${matched.length} repuestos en catálogo`;
+        btnAll.style.display = "inline-block";
+        btnAll.textContent = "Ver solo los 10 más vendidos";
+      } else {
+        document.getElementById("totalLabel").textContent = `${matched.length} resultados encontrados`;
+        btnAll.style.display = "none";
+      }
 
       const grid = document.getElementById("prodGrid");
       if (!list.length) {
@@ -1836,11 +1205,11 @@
         const now = itemFinal(p);
         const art = document.createElement("article");
         art.className = "item-card fade-item";
-        if (idx < 16) art.style.transitionDelay = `${(idx % 4) * 35}ms`;
+        if (idx < 12) art.style.transitionDelay = `${(idx % 4) * 35}ms`;
         art.innerHTML = `
           <div>
             <div class="meta-tags">
-              <span class="pill pill-cat">${escH(p.category)}</span>
+              <span class="pill pill-cat">${catIcon(p.category)} ${escH(p.category)}</span>
               <span class="pill pill-brand">${escH(p.brand)}</span>
               ${p.quality ? `<span class="pill pill-qual">${escH(p.quality)}</span>` : ""}
             </div>
@@ -1852,11 +1221,9 @@
               <span class="price-now">${fmtMoney(now)}</span>
             </div>
             <button type="button" class="btn-add" onclick="addCart('${escJ(p.id)}')">Agregar</button>
-          </div>
-        `;
+          </div>`;
         frag.appendChild(art);
       });
-
       grid.innerHTML = "";
       grid.appendChild(frag);
       observeFades();
@@ -1867,23 +1234,16 @@
       const pub = document.getElementById("publicSocialGrid");
       const adm = document.getElementById("socialAdmRows");
       const list = Array.isArray(app.socials) ? app.socials : [];
-
       if (!list.length) {
         pub.innerHTML = `<div class="empty-box fade-item">Próximamente agregaremos nuestras redes sociales.</div>`;
         adm.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Sin redes cargadas.</td></tr>`;
-        observeFades();
-        return;
+        observeFades(); return;
       }
-
       pub.innerHTML = list.map((s) => `
         <a href="${escH(s.url)}" target="_blank" rel="noopener" class="social-card fade-item">
           <div class="social-icon">${escH(s.icon || "🔗")}</div>
-          <div>
-            <strong>${escH(s.name)}</strong>
-            <span>${escH(s.user || "Abrir enlace")}</span>
-          </div>
+          <div><strong>${escH(s.name)}</strong><span>${escH(s.user || "Abrir enlace")}</span></div>
         </a>`).join("");
-
       adm.innerHTML = list.map((s, idx) => `
         <tr>
           <td>${escH(s.icon || "🔗")} <strong>${escH(s.name)}</strong></td>
@@ -1891,7 +1251,6 @@
           <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escH(s.url)}</td>
           <td><button type="button" class="btn-d" onclick="deleteSocial(${idx})">Eliminar</button></td>
         </tr>`).join("");
-
       observeFades();
     }
 
@@ -1906,34 +1265,28 @@
       document.getElementById("socUser").value = "";
       document.getElementById("socUrl").value = "";
       document.getElementById("socIcon").value = "";
-      renderSocials();
-      pushCloudNow();
+      renderSocials(); pushCloudNow();
     }
 
     function deleteSocial(idx) {
       if (!confirm("¿Eliminar esta red social?")) return;
       app.socials.splice(idx, 1);
-      renderSocials();
-      pushCloudNow();
+      renderSocials(); pushCloudNow();
     }
 
     /* Carrito */
     function addCart(id) {
       const found = app.cart.find((x) => x.id === id);
-      if (found) found.qty += 1;
-      else app.cart.push({ id, qty: 1 });
+      if (found) found.qty += 1; else app.cart.push({ id, qty: 1 });
       renderDock();
     }
-
     function modQty(id, d) {
       const i = app.cart.findIndex((x) => x.id === id);
       if (i === -1) return;
       app.cart[i].qty += d;
       if (app.cart[i].qty <= 0) app.cart.splice(i, 1);
-      renderDock();
-      renderCartModal();
+      renderDock(); renderCartModal();
     }
-
     function getCartSummary() {
       let qty = 0, rawSum = 0, finalSum = 0;
       app.cart.forEach((c) => {
@@ -1945,16 +1298,13 @@
       });
       return { qty, total: finalSum, saved: Math.max(0, rawSum - finalSum) };
     }
-
     function renderDock() {
       const { qty, total, saved } = getCartSummary();
       document.getElementById("cartQtyLabel").textContent = `${qty} ${qty === 1 ? "repuesto" : "repuestos"}`;
       document.getElementById("cartTotalLabel").textContent = fmtMoney(total);
       document.getElementById("cartDiscLabel").textContent = saved > 0 ? `(-${fmtMoney(saved)} con clave)` : "";
     }
-
     function openCart() { renderCartModal(); openModal("cartModal"); }
-
     function renderCartModal() {
       const box = document.getElementById("cartItems");
       const { total } = getCartSummary();
@@ -1964,25 +1314,20 @@
         box.innerHTML = app.cart.map((c) => {
           const p = app.products.find((x) => x.id === c.id);
           if (!p) return "";
-          const line = itemFinal(p) * c.qty;
           return `
             <div class="cart-row">
-              <div>
-                <div style="font-weight: 700; font-size: 0.9rem;">${escH(p.name)}</div>
-                <div style="font-size: 0.8rem; color: var(--muted);">${fmtMoney(itemFinal(p))} c/u</div>
-              </div>
+              <div><div style="font-weight:700; font-size:0.9rem;">${escH(p.name)}</div><div style="font-size:0.8rem; color:var(--muted);">${fmtMoney(itemFinal(p))} c/u</div></div>
               <div class="qty-ctrl">
                 <button type="button" class="qbtn" onclick="modQty('${escJ(p.id)}', -1)">-</button>
-                <span style="min-width: 18px; text-align: center; font-weight: 700;">${c.qty}</span>
+                <span style="min-width:18px; text-align:center; font-weight:700;">${c.qty}</span>
                 <button type="button" class="qbtn" onclick="modQty('${escJ(p.id)}', 1)">+</button>
-                <strong style="margin-left: 6px; min-width: 76px; text-align: right;">${fmtMoney(line)}</strong>
+                <strong style="margin-left:6px; min-width:76px; text-align:right;">${fmtMoney(itemFinal(p) * c.qty)}</strong>
               </div>
             </div>`;
         }).join("");
       }
       document.getElementById("cartModalTotal").textContent = fmtMoney(total);
     }
-
     function buildWaText() {
       if (!app.cart.length) return "";
       const { total, saved } = getCartSummary();
@@ -1997,113 +1342,60 @@
       lines.push(`*Total: ${fmtMoney(total)}*`);
       return lines.join("\n");
     }
-
-    function copyCart() {
-      const t = buildWaText();
-      if (!t) return alert("El pedido está vacío.");
-      navigator.clipboard.writeText(t).then(() => alert("Pedido copiado."));
-    }
-
+    function copyCart() { const t = buildWaText(); if (t) navigator.clipboard.writeText(t).then(() => alert("Pedido copiado.")); }
     function sendWa() {
-      const t = buildWaText();
-      if (!t) return alert("Agregá un repuesto primero.");
+      const t = buildWaText(); if (!t) return alert("Agregá un repuesto primero.");
       const num = (app.settings.whatsapp || "").replace(/\D/g, "");
-      const url = num ? `https://wa.me/${num}?text=${encodeURIComponent(t)}` : `https://wa.me/?text=${encodeURIComponent(t)}`;
-      window.open(url, "_blank", "noopener");
+      window.open(num ? `https://wa.me/${num}?text=${encodeURIComponent(t)}` : `https://wa.me/?text=${encodeURIComponent(t)}`, "_blank", "noopener");
     }
 
     function downloadPdf() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: "pt", format: "a4" });
-      const w = doc.internal.pageSize.getWidth();
-      const h = doc.internal.pageSize.getHeight();
-
-      doc.setFillColor(11, 46, 89);
-      doc.rect(0, 0, w, 72, "F");
-      doc.setTextColor(255, 255, 255);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(17);
+      const w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight();
+      doc.setFillColor(11, 46, 89); doc.rect(0, 0, w, 72, "F");
+      doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(17);
       doc.text(`${app.texts.brandName || "ONTECH"} — Catálogo Completo`, 36, 35);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10);
       doc.text(`Actualizado: ${new Date().toLocaleDateString("es-AR")} · ${app.products.length} productos`, 36, 54);
-
-      let y = 96;
-      const groups = {};
-      app.products.forEach((p) => {
-        const k = p.category || "General";
-        if (!groups[k]) groups[k] = [];
-        groups[k].push(p);
-      });
-
+      let y = 96; const groups = {};
+      app.products.forEach((p) => { const k = p.category || "Varios"; if (!groups[k]) groups[k] = []; groups[k].push(p); });
       Object.keys(groups).forEach((cat) => {
         if (y > h - 56) { doc.addPage(); y = 44; }
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(11.5);
-        doc.setTextColor(11, 46, 89);
-        doc.text(cat, 36, y);
-        y += 15;
-
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(9.5);
-        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.setTextColor(11, 46, 89); doc.text(cat, 36, y); y += 15;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(15, 23, 42);
         groups[cat].forEach((p) => {
           if (y > h - 34) { doc.addPage(); y = 44; }
           doc.text(`${p.name} (${p.brand})`.slice(0, 76), 40, y);
-          doc.text(fmtMoney(itemFinal(p)), w - 40, y, { align: "right" });
-          y += 14;
-        });
-        y += 8;
+          doc.text(fmtMoney(itemFinal(p)), w - 40, y, { align: "right" }); y += 14;
+        }); y += 8;
       });
-
       doc.save("Catalogo-ONTECH.pdf");
     }
 
+    /* Admin y borrado fácil */
     function activateAcc() {
       const code = document.getElementById("accKeyInput").value.trim();
-      if (!app.keys.some((k) => String(k.key).trim() === code)) {
-        document.getElementById("accErr").textContent = "Clave no válida.";
-        return;
-      }
-      app.activeKey = code;
-      localStorage.setItem("ontech_key", code);
+      if (!app.keys.some((k) => String(k.key).trim() === code)) { document.getElementById("accErr").textContent = "Clave no válida."; return; }
+      app.activeKey = code; localStorage.setItem("ontech_key", code);
       syncHeader(); renderGrid(); renderDock(); closeModal("accModal");
     }
-
-    function clearAcc() {
-      app.activeKey = "";
-      localStorage.removeItem("ontech_key");
-      syncHeader(); renderGrid(); renderDock(); closeModal("accModal");
-    }
-
-    function openPin() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinMsg").textContent = "";
-      openModal("pinModal");
-    }
-
+    function clearAcc() { app.activeKey = ""; localStorage.removeItem("ontech_key"); syncHeader(); renderGrid(); renderDock(); closeModal("accModal"); }
+    function openPin() { document.getElementById("pinInput").value = ""; document.getElementById("pinMsg").textContent = ""; openModal("pinModal"); }
     function verifyPin() {
-      const entered = document.getElementById("pinInput").value.trim();
-      const valid = String(app.settings.pin || "2009").trim();
-      if (entered !== valid) {
-        document.getElementById("pinMsg").textContent = "Clave incorrecta.";
-        return;
+      if (document.getElementById("pinInput").value.trim() !== String(app.settings.pin || "2009").trim()) {
+        document.getElementById("pinMsg").textContent = "Clave incorrecta."; return;
       }
       closeModal("pinModal");
       document.getElementById("adminBox").style.display = "block";
       renderAdmProds(); renderCatsAdmin(); renderSales(); renderKeys(); renderSocials();
       document.getElementById("adminBox").scrollIntoView({ behavior: "smooth" });
     }
-
-    function hideAdmin() {
-      document.getElementById("adminBox").style.display = "none";
-    }
-
+    function hideAdmin() { document.getElementById("adminBox").style.display = "none"; }
     function switchTab(id) {
       document.querySelectorAll(".atab").forEach((b) => b.classList.toggle("active", b.dataset.t === id));
       document.querySelectorAll(".tpane").forEach((p) => (p.style.display = p.id === id ? "block" : "none"));
     }
-
     function saveSettings() {
       app.settings.whatsapp = document.getElementById("cfgWa").value.trim();
       app.settings.pin = document.getElementById("cfgPin").value.trim() || "2009";
@@ -2111,66 +1403,87 @@
       app.settings.maxDiscount = Number(document.getElementById("cfgMax").value) || 2000;
       app.settings.lowDiscountPct = Number(document.getElementById("cfgPct").value) || 0;
       app.settings.promoText = document.getElementById("cfgPromo").value.trim() || INIT_SETTINGS.promoText;
-      syncHeader(); renderGrid(); renderDock(); pushCloudNow();
-      alert("Ajustes guardados.");
+      syncHeader(); renderGrid(); renderDock(); pushCloudNow(); alert("Ajustes guardados.");
     }
-
     function renderKeys() {
-      document.getElementById("keysRows").innerHTML = app.keys
-        .map((k, idx) => `
-          <tr>
-            <td><strong>${escH(k.key)}</strong></td>
-            <td>${escH(k.holder)}</td>
-            <td><button type="button" class="btn-d" onclick="delKey(${idx})">Quitar</button></td>
-          </tr>`).join("");
+      document.getElementById("keysRows").innerHTML = app.keys.map((k, idx) => `
+        <tr><td><strong>${escH(k.key)}</strong></td><td>${escH(k.holder)}</td><td><button type="button" class="btn-d" onclick="delKey(${idx})">Quitar</button></td></tr>`).join("");
     }
-
     function addKey() {
       const key = document.getElementById("newKey").value.trim();
       const holder = document.getElementById("newHolder").value.trim() || `Cliente #${key}`;
-      if (!key) return alert("Ingresá una clave.");
-      if (app.keys.some((k) => String(k.key) === key)) return alert("Ya existe.");
-      app.keys.push({ key, holder });
-      document.getElementById("newKey").value = "";
-      document.getElementById("newHolder").value = "";
+      if (!key || app.keys.some((k) => String(k.key) === key)) return;
+      app.keys.push({ key, holder }); document.getElementById("newKey").value = ""; document.getElementById("newHolder").value = "";
       renderKeys(); pushCloudNow();
     }
-
-    function delKey(i) {
-      app.keys.splice(i, 1);
-      renderKeys(); pushCloudNow();
-    }
+    function delKey(i) { app.keys.splice(i, 1); renderKeys(); pushCloudNow(); }
 
     function renderAdmProds() {
       const q = normTxt(document.getElementById("admSearch").value);
       const list = app.products.filter((p) => !q || normTxt(`${p.name} ${p.brand} ${p.category}`).includes(q));
-      document.getElementById("admProdRows").innerHTML = list.slice(0, 150).map((p) => `
+      document.getElementById("admProdRows").innerHTML = list.slice(0, 200).map((p) => `
         <tr>
+          <td><input type="checkbox" class="prod-chk" value="${escH(p.id)}" /></td>
           <td>${escH(p.name)}</td>
           <td>${escH(p.brand)}</td>
           <td>${escH(p.category)}</td>
           <td><strong>${fmtMoney(p.price)}</strong></td>
-          <td style="white-space: nowrap;">
-            <button type="button" class="btn-s" style="padding: 4px 8px; font-size: 0.78rem;" onclick="editPrice('${escJ(p.id)}')">Editar $</button>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-s" style="padding:4px 8px; font-size:0.78rem;" onclick="editPrice('${escJ(p.id)}')">Editar $</button>
             <button type="button" class="btn-d" onclick="delProd('${escJ(p.id)}')">Eliminar</button>
           </td>
         </tr>`).join("");
-
       const sel = document.getElementById("saleSelect");
-      if (sel) {
-        sel.innerHTML = app.products.map((p) =>
-          `<option value="${escH(p.id)}">${escH(p.name)} — ${fmtMoney(p.price)}</option>`
-        ).join("");
-      }
+      if (sel) sel.innerHTML = app.products.map((p) => `<option value="${escH(p.id)}">${escH(p.name)} — ${fmtMoney(p.price)}</option>`).join("");
+      const chkAll = document.getElementById("chkAll");
+      if (chkAll) chkAll.checked = false;
+    }
+
+    function toggleSelectAll(state) {
+      document.querySelectorAll(".prod-chk").forEach((c) => { c.checked = state; });
+    }
+
+    function deleteSelectedProds() {
+      const ids = Array.from(document.querySelectorAll(".prod-chk:checked")).map((c) => c.value);
+      if (!ids.length) return alert("Marcá primero los productos que querés eliminar.");
+      if (!confirm(`¿Eliminar los ${ids.length} productos seleccionados?`)) return;
+      const set = new Set(ids);
+      app.products = app.products.filter((p) => !set.has(p.id));
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderDock(); renderCatsAdmin(); pushCloudNow();
+    }
+
+    function deleteByCategory() {
+      const cats = getAllCategories();
+      const target = prompt("Escribí el nombre exacto de la categoría a vaciar:\n\n" + cats.join("\n"));
+      if (!target || !target.trim()) return;
+      const c = target.trim();
+      const count = app.products.filter((p) => p.category.toLowerCase() === c.toLowerCase()).length;
+      if (!count) return alert("No hay productos en esa categoría.");
+      if (!confirm(`¿Eliminar los ${count} productos de "${c}"?`)) return;
+      app.products = app.products.filter((p) => p.category.toLowerCase() !== c.toLowerCase());
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderDock(); renderCatsAdmin(); pushCloudNow();
+    }
+
+    function reCategorizeAll() {
+      let changed = 0;
+      app.products.forEach((p) => {
+        const nextCat = autoCategorize(p.name);
+        if (nextCat !== p.category) { p.category = nextCat; changed++; }
+        if (!app.categories.includes(nextCat)) app.categories.push(nextCat);
+      });
+      buildFilterBars(); renderGrid(); renderAdmProds(); renderCatsAdmin(); pushCloudNow();
+      alert(`Listo. Se reubicaron ${changed} productos en su categoría correcta.`);
     }
 
     function addProd() {
       const name = document.getElementById("pName").value.trim();
-      const brand = document.getElementById("pBrand").value.trim() || "Varios";
-      const category = document.getElementById("pCat").value || "General";
+      const brand = document.getElementById("pBrand").value.trim() || autoBrand(name);
+      const rawCat = document.getElementById("pCat").value;
+      const category = (!rawCat || rawCat === "AUTO") ? autoCategorize(name) : rawCat;
       const quality = document.getElementById("pQual").value.trim();
       const price = Number(document.getElementById("pPrice").value);
       if (!name || !price) return alert("Completá nombre y precio.");
+      if (!app.categories.includes(category)) app.categories.push(category);
       app.products.unshift({ id: "c-" + Date.now(), name, brand, category, quality, price });
       document.getElementById("pName").value = "";
       document.getElementById("pPrice").value = "";
@@ -2178,18 +1491,14 @@
     }
 
     function editPrice(id) {
-      const p = app.products.find((x) => x.id === id);
-      if (!p) return;
+      const p = app.products.find((x) => x.id === id); if (!p) return;
       const next = prompt(`Nuevo precio para "${p.name}":`, Math.round(p.price));
       if (next === null) return;
-      const v = Number(next);
-      if (isNaN(v) || v < 0) return;
-      p.price = v;
-      renderGrid(); renderAdmProds(); renderDock(); pushCloudNow();
+      const v = Number(next); if (isNaN(v) || v < 0) return;
+      p.price = v; renderGrid(); renderAdmProds(); renderDock(); pushCloudNow();
     }
 
     function delProd(id) {
-      if (!confirm("¿Eliminar este producto del catálogo?")) return;
       app.products = app.products.filter((x) => x.id !== id);
       buildFilterBars(); renderGrid(); renderAdmProds(); renderDock(); renderCatsAdmin(); pushCloudNow();
     }
@@ -2199,12 +1508,10 @@
       if (!v) return;
       const t = v.trim();
       if (t.endsWith("%")) {
-        const pct = Number(t.replace("%", ""));
-        if (isNaN(pct)) return;
+        const pct = Number(t.replace("%", "")); if (isNaN(pct)) return;
         app.products.forEach((p) => { p.price = Math.max(0, Math.round(p.price * (1 + pct / 100))); });
       } else {
-        const add = Number(t.replace("+", ""));
-        if (isNaN(add)) return;
+        const add = Number(t.replace("+", "")); if (isNaN(add)) return;
         app.products.forEach((p) => { p.price = Math.max(0, Math.round(p.price + add)); });
       }
       renderGrid(); renderAdmProds(); renderDock(); pushCloudNow();
@@ -2215,57 +1522,28 @@
       const id = document.getElementById("saleSelect").value;
       const qty = Math.max(1, Number(document.getElementById("saleQty").value) || 1);
       const note = document.getElementById("saleNote").value.trim();
-      const p = app.products.find((x) => x.id === id);
-      if (!p) return alert("Elegí un producto.");
-      const dk = todayKey();
-      const sid = "s-" + Date.now();
+      const p = app.products.find((x) => x.id === id); if (!p) return;
+      const dk = todayKey(), sid = "s-" + Date.now();
       if (!app.sales[dk]) app.sales[dk] = {};
-      app.sales[dk][sid] = {
-        time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }),
-        name: p.name,
-        qty,
-        total: p.price * qty,
-        note
-      };
-      document.getElementById("saleQty").value = "1";
-      document.getElementById("saleNote").value = "";
-      renderSales();
-      pushCloudNow();
+      app.sales[dk][sid] = { time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), name: p.name, qty, total: p.price * qty, note };
+      document.getElementById("saleQty").value = "1"; document.getElementById("saleNote").value = "";
+      renderSales(); pushCloudNow();
     }
-
     function deleteSale(sid) {
-      if (!confirm("¿Eliminar esta venta del día?")) return;
       const dk = todayKey();
-      if (app.sales[dk] && app.sales[dk][sid]) {
-        delete app.sales[dk][sid];
-        renderSales();
-        pushCloudNow();
-      }
+      if (app.sales[dk] && app.sales[dk][sid]) { delete app.sales[dk][sid]; renderSales(); pushCloudNow(); }
     }
-
     function renderSales() {
       const tbody = document.getElementById("salesRows");
-      const day = app.sales[todayKey()] || {};
-      const entries = Object.entries(day).reverse();
-      if (!entries.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No hay ventas registradas hoy.</td></tr>`;
-        return;
-      }
+      const entries = Object.entries(app.sales[todayKey()] || {}).reverse();
+      if (!entries.length) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No hay ventas registradas hoy.</td></tr>`; return; }
       tbody.innerHTML = entries.map(([sid, s]) => `
-        <tr>
-          <td>${escH(s.time)}</td>
-          <td>${escH(s.name)}</td>
-          <td>${s.qty}</td>
-          <td><strong>${fmtMoney(s.total)}</strong></td>
-          <td>${escH(s.note || "—")}</td>
-          <td><button type="button" class="btn-d" onclick="deleteSale('${escJ(sid)}')">Eliminar</button></td>
-        </tr>`).join("");
+        <tr><td>${escH(s.time)}</td><td>${escH(s.name)}</td><td>${s.qty}</td><td><strong>${fmtMoney(s.total)}</strong></td><td>${escH(s.note || "—")}</td><td><button type="button" class="btn-d" onclick="deleteSale('${escJ(sid)}')">Eliminar</button></td></tr>`).join("");
     }
 
-    /* Lectura de PDF */
+    /* PDF con clasificación inteligente */
     async function readPdf(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
+      const file = ev.target.files?.[0]; if (!file) return;
       const buf = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
       let lines = [];
@@ -2283,131 +1561,70 @@
           if (line) lines.push(line);
         });
       }
-
       const pct = Number(document.getElementById("pdfPct").value) || 0;
       const add = Number(document.getElementById("pdfAdd").value) || 0;
       const re = /\$?\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d{4,7}(?:\.\d{1,2})?)\s*$/;
       const out = [];
-
       lines.forEach((ln) => {
-        const m = ln.match(re);
-        if (!m) return;
-        const name = ln.replace(re, "").replace(/[-–—•·]+$/, "").trim();
-        if (name.length < 4) return;
-        const num = Number(m[1].replace(/\./g, "").replace(",", "."));
-        if (!num || num < 300) return;
-        const low = name.toLowerCase();
-        let brand = "Varios";
-        if (low.includes("samsung")) brand = "Samsung";
-        else if (low.includes("moto")) brand = "Motorola";
-        else if (low.includes("iphone")) brand = "iPhone";
-        else if (low.includes("xiaomi") || low.includes("redmi")) brand = "Xiaomi";
-        let cat = "Pines de Carga, Audio y Varios";
-        if (low.includes("modulo") || low.includes("módulo")) cat = "Módulos de Pantalla";
-        else if (low.includes("bateria") || low.includes("batería")) cat = "Baterías";
-        else if (low.includes("placa")) cat = "Placas de Carga";
-        else if (low.includes("flex main")) cat = "Flex Main";
-        else if (low.includes("power") || low.includes("volumen")) cat = "Flex Power, Volumen y Flash";
-        else if (low.includes("huella")) cat = "Flex Huella Digital y Home";
+        const m = ln.match(re); if (!m) return;
+        const name = ln.replace(re, "").replace(/[-–—•·]+$/, "").trim(); if (name.length < 4) return;
+        const num = Number(m[1].replace(/\./g, "").replace(",", ".")); if (!num || num < 300) return;
         out.push({
           id: "pdf-" + Date.now() + "-" + out.length,
-          name, brand, category: cat, quality: "",
+          name,
+          brand: autoBrand(name),
+          category: autoCategorize(name),
+          quality: "",
           price: Math.max(0, Math.round(num * (1 + pct / 100) + add))
         });
       });
-
       app.pdfItems = out;
       document.getElementById("pdfPreview").style.display = "block";
-      document.getElementById("pdfSummary").textContent = `${out.length} repuestos detectados en ${pdf.numPages} páginas.`;
+      document.getElementById("pdfSummary").textContent = `${out.length} repuestos detectados y clasificados automáticamente.`;
       document.getElementById("pdfRows").innerHTML = out.slice(0, 60)
-        .map((x) => `<tr><td>${escH(x.name)}</td><td>${escH(x.brand)}</td><td>${escH(x.category)}</td><td>${fmtMoney(x.price)}</td></tr>`)
-        .join("");
+        .map((x) => `<tr><td>${escH(x.name)}</td><td>${escH(x.brand)}</td><td>${catIcon(x.category)} ${escH(x.category)}</td><td>${fmtMoney(x.price)}</td></tr>`).join("");
     }
-
     function importPdf() {
       if (!app.pdfItems.length) return;
+      app.pdfItems.forEach((p) => { if (!app.categories.includes(p.category)) app.categories.push(p.category); });
       app.products = app.pdfItems.concat(app.products);
       app.pdfItems = [];
       document.getElementById("pdfPreview").style.display = "none";
       buildFilterBars(); renderGrid(); renderAdmProds(); renderCatsAdmin(); pushCloudNow();
-      alert("Productos sumados al catálogo.");
+      alert("Productos sumados y clasificados.");
     }
 
-    /* Logo y fondo Hero */
-    function fileToDataUrl(file) {
-      return new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = rej;
-        r.readAsDataURL(file);
-      });
-    }
-
+    /* Branding */
+    function fileToDataUrl(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); }
     function applyBranding() {
       const logo = localStorage.getItem("ontech_logo") || "";
-      const navLogo = document.getElementById("navLogo");
-      const footerLogo = document.getElementById("footerLogo");
-      if (logo) {
-        navLogo.src = logo; navLogo.style.display = "block";
-        footerLogo.src = logo; footerLogo.style.display = "block";
-      } else {
-        navLogo.style.display = "none";
-        footerLogo.style.display = "none";
-      }
-      const bg = localStorage.getItem("ontech_hero_bg") || DEFAULT_HERO_BG;
-      document.getElementById("heroBg").style.backgroundImage = `url("${bg}")`;
+      const nl = document.getElementById("navLogo"), fl = document.getElementById("footerLogo");
+      if (logo) { nl.src = logo; nl.style.display = "block"; fl.src = logo; fl.style.display = "block"; }
+      else { nl.style.display = "none"; fl.style.display = "none"; }
+      document.getElementById("heroBg").style.backgroundImage = `url("${localStorage.getItem("ontech_hero_bg") || DEFAULT_HERO_BG}")`;
     }
-
     async function uploadLogo() {
-      const f = document.getElementById("logoInput").files[0];
-      if (!f) return alert("Elegí una imagen.");
-      const dataUrl = await fileToDataUrl(f);
-      localStorage.setItem("ontech_logo", dataUrl);
-      applyBranding();
-      db.ref("ontech/branding/logo").set(dataUrl).catch(() => {});
-      alert("Logo guardado.");
+      const f = document.getElementById("logoInput").files[0]; if (!f) return alert("Elegí una imagen.");
+      const dataUrl = await fileToDataUrl(f); localStorage.setItem("ontech_logo", dataUrl); applyBranding();
+      db.ref("ontech/branding/logo").set(dataUrl).catch(() => {}); alert("Logo guardado.");
     }
-
-    function removeLogo() {
-      localStorage.removeItem("ontech_logo");
-      applyBranding();
-      db.ref("ontech/branding/logo").remove().catch(() => {});
-    }
-
+    function removeLogo() { localStorage.removeItem("ontech_logo"); applyBranding(); db.ref("ontech/branding/logo").remove().catch(() => {}); }
     async function uploadHeroBg() {
-      const f = document.getElementById("heroBgInput").files[0];
-      if (!f) return alert("Elegí una imagen.");
-      const dataUrl = await fileToDataUrl(f);
-      localStorage.setItem("ontech_hero_bg", dataUrl);
-      applyBranding();
-      db.ref("ontech/branding/heroBg").set(dataUrl).catch(() => {});
-      alert("Fondo actualizado.");
+      const f = document.getElementById("heroBgInput").files[0]; if (!f) return alert("Elegí una imagen.");
+      const dataUrl = await fileToDataUrl(f); localStorage.setItem("ontech_hero_bg", dataUrl); applyBranding();
+      db.ref("ontech/branding/heroBg").set(dataUrl).catch(() => {}); alert("Fondo actualizado.");
     }
-
-    function resetHeroBg() {
-      localStorage.removeItem("ontech_hero_bg");
-      applyBranding();
-      db.ref("ontech/branding/heroBg").remove().catch(() => {});
-    }
+    function resetHeroBg() { localStorage.removeItem("ontech_hero_bg"); applyBranding(); db.ref("ontech/branding/heroBg").remove().catch(() => {}); }
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function pushCloudNow() {
       return db.ref("ontech").update({
-        products: app.products,
-        categories: app.categories,
-        socials: app.socials,
-        theme: app.theme,
-        texts: app.texts,
-        settings: app.settings,
-        keys: app.keys,
-        sales: app.sales
-      }).then(() => {
-        document.getElementById("adminCloudMsg").textContent = "Guardado en la nube ✓";
-      }).catch(() => {
-        document.getElementById("adminCloudMsg").textContent = "Guardado localmente";
-      });
+        products: app.products, categories: app.categories, socials: app.socials,
+        theme: app.theme, texts: app.texts, settings: app.settings, keys: app.keys, sales: app.sales
+      }).then(() => { document.getElementById("adminCloudMsg").textContent = "Guardado en la nube ✓"; })
+        .catch(() => { document.getElementById("adminCloudMsg").textContent = "Guardado localmente"; });
     }
 
     function initCloud() {
@@ -2424,23 +1641,16 @@
           if (d.sales) app.sales = d.sales;
           if (d.branding?.logo) localStorage.setItem("ontech_logo", d.branding.logo);
           if (d.branding?.heroBg) localStorage.setItem("ontech_hero_bg", d.branding.heroBg);
-          applyTheme(); applyTexts(); applyBranding();
-          syncHeader(); buildFilterBars(); renderGrid(); renderDock(); renderSocials();
+          applyTheme(); applyTexts(); applyBranding(); syncHeader();
+          buildFilterBars(); renderGrid(); renderDock(); renderSocials();
           renderAdmProds(); renderCatsAdmin(); renderSales(); renderKeys();
         }
       }, () => {});
     }
 
-    applyTheme();
-    applyTexts();
-    applyBranding();
-    syncHeader();
-    buildFilterBars();
-    renderGrid();
-    renderDock();
-    renderSocials();
-    observeFades();
-    initCloud();
+    applyTheme(); applyTexts(); applyBranding(); syncHeader();
+    buildFilterBars(); renderGrid(); renderDock(); renderSocials();
+    observeFades(); initCloud();
   </script>
 </body>
 </html>
